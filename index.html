@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بريسولا | Brisola — مطعم إيطالي</title>
-<meta name="description" content="منيو مطعم بريسولا الإيطالي — باستا وبيتزا وريزوتو وسلطات وحلى. اطلب عبر واتساب 0579818202">
+<meta name="description" content="منيو مطعم بريسولا الإيطالي — فرع جازان، كادي مول. باستا وبيتزا وريزوتو وسلطات وحلى. اطلب عبر واتساب 0579818202">
 <meta name="theme-color" content="#23260f">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon-512.png?v=1">
-<link rel="apple-touch-icon" href="assets/icon-512.png?v=1">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" href="assets/icon-512.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-512.png?v=2">
 <style>
 :root{--navy:#23260f;--navy2:#2f3319;--navy3:#171a0b;--gold:#d9c9a3;--gold2:#f3ead8;--orange:#b01e24;--red:#b01e24;--cream:#f7f1e3;--muted:#cfc7ae;--card:rgba(255,255,255,.08);--line:rgba(217,201,163,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,32 +16,34 @@ html{scroll-behavior:smooth}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--navy2),var(--navy) 30%,var(--navy3));color:var(--cream);min-height:100vh;padding-bottom:74px}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:980px;margin:0 auto;padding:0 14px 90px}
-.hero{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;text-align:right;padding:16px 4px 6px}
-.logo{width:112px;height:auto;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
-.hero h1{font-size:28px;color:var(--gold2);margin-top:2px;letter-spacing:.5px}
-.hero .en{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
-.slogan{font-size:15px;color:var(--cream);margin:5px 0 8px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start;margin-bottom:10px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--cream);background:rgba(0,0,0,.18)}
-.cta{display:flex;gap:9px;justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 4px 8px}
+.logo{width:min(280px,72vw);height:auto;object-fit:contain;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.branch{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:21px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
+.branch::before,.branch::after{content:"";width:34px;height:2px;background:linear-gradient(90deg,transparent,var(--red));border-radius:2px}
+.branch::after{background:linear-gradient(90deg,var(--red),transparent)}
+.slogan{font-size:14.5px;color:var(--muted);margin:7px 0 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--cream);background:rgba(0,0,0,.18)}
+.cta{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .btn{border:none;cursor:pointer;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;font-family:inherit}
 .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2703}
 .btn-ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold2)}
 .food{grid-column:1/-1;width:100%;height:auto;border-radius:16px;border:2px solid var(--line);display:block}
-.searchbar{position:sticky;top:0;z-index:30;background:rgba(13,9,6,.96);padding:10px 0 8px;margin-top:10px}
+.searchbar{position:sticky;top:0;z-index:30;background:rgba(23,26,11,.96);padding:10px 0 8px;margin-top:10px}
 .searchbar input{width:100%;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:#123;font-size:15px;font-family:inherit;outline:none}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .catbtn{flex:0 0 auto;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .catbtn.active{background:var(--gold);color:#3a2703;border-color:var(--gold)}
-section{margin-top:20px;scroll-margin-top:130px}
-.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.sec-title h2{font-size:21px;color:var(--gold2)}
-.sec-title .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+section{margin-top:26px;scroll-margin-top:130px}
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sec-title h2{font-size:21px;color:var(--gold2);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:999px;padding:6px 18px;white-space:nowrap}
+.sec-title .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
 .sec-note{color:var(--muted);font-size:13px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:1fr;gap:9px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
 .card-text{flex:1;min-width:0}
 .card-imgwrap{width:78px;height:78px;flex:0 0 auto;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;position:relative}
 .card-imgwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -55,7 +57,7 @@ section{margin-top:20px;scroll-margin-top:130px}
 .pill-price{background:var(--orange);color:#fff}
 .pill-cal{border:1px solid var(--line);color:var(--muted)}
 .addrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.addbtn{background:linear-gradient(180deg,#ff8a3d,var(--orange));color:#fff;border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.addbtn{background:linear-gradient(180deg,#c93a3a,var(--red));color:#fff;border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .qty{display:flex;align-items:center;gap:8px;justify-content:center}
 .qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px;cursor:pointer}
 .qty b{min-width:18px;text-align:center}
@@ -67,14 +69,14 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13.5px;lin
 footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;display:inline-block}
 .wave{display:block;width:100%;height:34px;margin-top:18px}
 .cartbar{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);width:min(94vw,560px);z-index:50}
-.cartbar button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(180deg,#ff8a3d,var(--orange));color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.5)}
-.bottom-actions{position:fixed;bottom:0;inset-inline:0;z-index:55;background:rgba(6,50,94,.97);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center}
+.cartbar button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(180deg,#c93a3a,var(--red));color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.bottom-actions{position:fixed;bottom:0;inset-inline:0;z-index:55;background:rgba(23,26,11,.97);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center}
 .bottom-actions a{flex:1;max-width:270px;text-align:center;border-radius:999px;padding:12px 10px;font-weight:900;font-size:15px}
 .bottom-wa{background:#0a7a3d;color:#fff}
 .bottom-call{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
-.sheet{background:#0a4d8c;width:min(96vw,620px);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;border:1.5px solid var(--line);border-bottom:none;padding:18px}
+.sheet{background:#2c3016;width:min(96vw,620px);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;border:1.5px solid var(--line);border-bottom:none;padding:18px}
 .sheet h2{color:var(--gold2);font-size:20px;margin-bottom:12px}
 .citem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(245,168,0,.35);font-size:14px}
 .citem .sub{color:var(--muted);font-size:12.5px}
@@ -115,13 +117,11 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 <body>
 <div class="wrap">
   <header class="hero">
-    <img class="logo" src="assets/logo.png?v=1" alt="شعار بريسولا">
-    <div class="hero-text">
-    <h1>بريسولا</h1>
-    <div class="en">Brisola — Italian Restaurant</div>
+    <h1 class="sr-only">بريسولا — مطعم إيطالي</h1>
+    <img class="logo" src="assets/logo.png?v=2" alt="شعار بريسولا">
+    <div class="branch">فرع جازان .. كادي مول</div>
     <div class="slogan">حيث تتحول كل وجبة إلى تجربة فريدة</div>
     <div class="chips">
-      <span class="chip">🍝 مطعم إيطالي</span>
       <span class="chip">📞 <span dir="ltr">0579 818 202</span></span>
     </div>
     <div class="cta">
@@ -129,8 +129,6 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
       <a class="btn btn-ghost" href="tel:+966579818202">اتصال بالمطعم</a>
       <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
     </div>
-    </div>
-    
   </header>
 
   <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
@@ -145,11 +143,12 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 
   <footer>
     <div>بريسولا — مطعم إيطالي</div>
+    <div>فرع جازان .. كادي مول</div>
     <a class="phone" href="tel:+966579818202">0579 818 202</a>
     <div>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
     <div class="version">منيو سريع — بريسولا</div>
     <button class="adminlink" id="openAdmin">لوحة التحكم</button>
-    <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#f97316" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#f97316" stroke-width="1" opacity=".6"/></svg>
+    <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#d9c9a3" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#b01e24" stroke-width="1" opacity=".7"/></svg>
   </footer>
 </div>
 
