@@ -115,46 +115,250 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .version{font-size:12px;color:var(--muted);opacity:.85}
 .offers-sec{margin:14px 0 4px}.offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#07182e}.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}.offer-price{font-weight:900;color:#fff;font-size:18px}.offer-actions{margin-top:10px}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-admin h3{color:var(--gold2);margin:0 0 10px}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
 </style>
-<style>body,button,input,textarea,select,h1,h2,h3,h4,p,a,span,div{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif!important}html,body{overflow-x:hidden!important;max-width:100%!important}body{padding-bottom:92px!important}.cats{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important}.grid{grid-template-columns:1fr!important}.card{display:block!important}.card img,.thumb{width:auto!important;max-width:100%!important;height:auto!important;max-height:320px!important;object-fit:contain!important;display:block!important;margin:0 auto 10px!important}.overlay{z-index:90!important}.sheet{padding-bottom:110px!important}#sendOrder{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:95!important;min-height:54px!important}.appbar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(6,24,46,.97);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(245,197,24,.35)}.appbar a,.appbar button{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.appbar .ic{font-size:20px;line-height:1}.appbar .on{color:#f5c518}</style><style>.appbar{background:#171a0b!important;border-top:1px solid #d9c9a3!important}.appbar .on{color:#f3ead8!important}.card img,.thumb{max-height:210px!important}</style><style>html,body{background:var(--navy3)!important}</style></head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <h1 class="sr-only">بريسولا — مطعم إيطالي</h1>
-    <img class="logo" src="assets/logo.png?v=3" alt="شعار بريسولا">
-    <div class="rest-name">بريسولا</div>
-    <div class="rest-en">BRISOLA</div>
-    <div class="branch">فرع جازان .. كادي مول</div>
-    <div class="slogan">حيث تتحول كل وجبة إلى تجربة فريدة</div>
-    <div class="chips">
-      <span class="chip">📞 <span dir="ltr">0579 818 202</span></span>
+<style>body,button,input,textarea,select,h1,h2,h3,h4,p,a,span,div{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif!important}html,body{overflow-x:hidden!important;max-width:100%!important}body{padding-bottom:92px!important}.cats{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important}.grid{grid-template-columns:1fr!important}.card{display:block!important}.card img,.thumb{width:auto!important;max-width:100%!important;height:auto!important;max-height:320px!important;object-fit:contain!important;display:block!important;margin:0 auto 10px!important}.overlay{z-index:90!important}.sheet{padding-bottom:110px!important}#sendOrder{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:95!important;min-height:54px!important}.appbar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(6,24,46,.97);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(245,197,24,.35)}.appbar a,.appbar button{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.appbar .ic{font-size:20px;line-height:1}.appbar .on{color:#f5c518}</style><style>.appbar{background:#171a0b!important;border-top:1px solid #d9c9a3!important}.appbar .on{color:#f3ead8!important}.card img,.thumb{max-height:210px!important}</style><style>html,body{background:var(--navy3)!important}</style><style>
+/* === Brisola showcase layout, Brisola identity === */
+.site-header{position:fixed;top:0;right:0;left:0;z-index:80;transition:background .3s,box-shadow .3s}
+.site-header .hwrap{max-width:980px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.site-header .brand{display:flex;align-items:center;gap:10px;color:#f3ead8}
+.site-header .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d9c9a3}
+.site-header .brand b{font-size:19px;font-weight:900}
+.site-header .brand small{display:block;font-size:10px;letter-spacing:3px;color:#cfc7ae;font-weight:800}
+.main-nav{display:flex;gap:4px}
+.main-nav a{color:#f7f1e3;font-weight:700;font-size:15px;padding:8px 10px;border-bottom:2px solid transparent;text-decoration:none}
+.main-nav a:hover{color:#fff}
+.main-nav a.active{color:#fff;border-bottom-color:#d9c9a3}
+.nav-toggle{display:none;background:transparent;border:1.5px solid #d9c9a3;color:#f3ead8;border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
+.site-header.scrolled{background:rgba(23,26,11,.97);box-shadow:0 4px 18px rgba(0,0,0,.35);border-bottom:1px solid rgba(217,201,163,.35)}
+.mobile-nav{position:fixed;inset:0;z-index:85;background:rgba(23,26,11,.98);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:#f3ead8;font-size:24px;font-weight:900;text-decoration:none}
+.mobile-nav .mn-close{position:absolute;top:18px;inset-inline-end:18px;background:transparent;border:1.5px solid #d9c9a3;color:#f3ead8;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:720px){.main-nav{display:none}.nav-toggle{display:block}}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 16px 48px;position:relative;overflow:hidden;background:radial-gradient(900px 480px at 50% -10%,rgba(217,201,163,.16),transparent 60%),radial-gradient(700px 420px at 85% 110%,rgba(176,30,36,.28),transparent 60%),linear-gradient(180deg,#2f3319,#23260f 45%,#171a0b)}
+.hero-wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,110vw);height:auto;opacity:.07;pointer-events:none;border-radius:50%}
+.hero-logo{width:min(210px,56vw);height:min(210px,56vw);border-radius:50%;object-fit:cover;display:block;border:5px solid #d9c9a3;box-shadow:0 0 0 7px rgba(217,201,163,.18),0 16px 30px rgba(0,0,0,.45);position:relative}
+.hero-badge{display:inline-block;margin-top:20px;font-size:13px;font-weight:800;color:#3a2703;background:linear-gradient(180deg,#f3ead8,#d9c9a3);border-radius:999px;padding:6px 16px;position:relative}
+.hero h1{font-size:clamp(34px,8vw,58px);font-weight:900;color:#f3ead8;line-height:1.25;margin-top:16px;position:relative}
+.hero h1 span{color:#d9c9a3}
+.hero-sub{font-size:16px;color:#cfc7ae;max-width:560px;line-height:1.9;margin-top:12px;position:relative}
+.hero-actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:22px;position:relative}
+.hero-actions .btn{border-radius:10px;padding:13px 26px;font-size:16px}
+.hero-link{color:#f3ead8;font-weight:800;font-size:16px;text-decoration:none}
+.hero-phone{margin-top:18px;color:#cfc7ae;font-size:15px;font-weight:700;position:relative}
+.hero-phone a{color:#f3ead8;direction:ltr;font-weight:900}
+.hero-branch{margin-top:6px;color:#cfc7ae;font-size:14px;font-weight:700;position:relative}
+.inner{max-width:980px;margin:0 auto;padding:0 14px}
+.menu-preview,.menu-sec,.branches-sec,.gallery-sec,.about-sec{margin-top:0}
+#menuSec,#about,#branches,#contact,#menuPreview{scroll-margin-top:70px}
+.menu-preview{background:#fff;color:#23260f;padding:56px 0 48px}
+.menu-preview .sec-h{font-size:30px;font-weight:900;color:#23260f;text-align:center}
+.menu-preview .pv-sub{text-align:center;color:#6b6b52;margin:8px 0 22px;font-size:15px}
+.pv-track{display:flex;gap:14px;overflow-x:auto;padding:6px 14px 16px;scroll-snap-type:x mandatory}
+.pv-track::-webkit-scrollbar{display:none}
+.pv-card{flex:0 0 200px;scroll-snap-align:start;background:linear-gradient(180deg,#f3ead8,#d9c9a3);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 8px 18px rgba(35,38,15,.14);display:flex;flex-direction:column;gap:8px;align-items:center}
+.pv-card .pv-cat{font-size:12px;font-weight:800;color:#6b5a1e}
+.pv-card h3{font-size:17px;font-weight:900;color:#23260f;line-height:1.5}
+.pv-card .pv-price{font-size:18px;font-weight:900;color:#b01e24}
+.pv-card .addbtn{width:100%}
+.pv-more{display:block;width:max-content;margin:8px auto 0}
+.menu-sec{background:#fdfdf8;color:#23260f;padding:40px 0 60px}
+.menu-sec .searchbar{position:sticky;top:64px;z-index:30;background:#fdfdf8;border-bottom:1px solid #e8ddb0}
+.menu-sec .catbtn{background:#fff;border-color:#d9c9a3;color:#23260f}
+.menu-sec .catbtn.active{background:#d9c9a3;color:#3a2703}
+.menu-sec section{scroll-margin-top:170px}
+.menu-sec .sec-title h2{background:#fff;color:#23260f;border-color:#d9c9a3}
+.menu-sec .card{background:#fff;border:1.5px solid #e3d9b8;box-shadow:0 4px 12px rgba(35,38,15,.06)}
+.menu-sec .card h3{color:#23260f}
+.menu-sec .card p{color:#5a6b52}
+.menu-sec .card .pill-cal{color:#5a6b52;border-color:#d9c9a3}
+.menu-sec .card .price-line{color:#b01e24}
+.menu-sec .card .qty button{border-color:#d9c9a3;color:#3a2703}
+.menu-sec .card .qty b{color:#23260f}
+.menu-sec .card .sauce-note{color:#8a7a4a}
+.menu-sec .sec-note{color:#5a6b52}
+.menu-sec .noresult{color:#5a6b52}
+.menu-sec .offer-card{background:#fff;border:1px solid #e3c96a}
+.menu-sec .offer-card h3{color:#23260f}
+.menu-sec .offer-card p{color:#5a6b52}
+.menu-sec .offer-card .offer-price{color:#b01e24}
+.menu-sec .offers-sec{margin:0 0 4px}
+.dark-band{background:#171a0b;text-align:center;padding:44px 16px;position:relative;overflow:hidden}
+.dark-band .wm{font-size:clamp(48px,14vw,150px);font-weight:900;letter-spacing:6px;color:rgba(217,201,163,.07);line-height:1;direction:ltr;white-space:nowrap}
+.dark-band p{color:#d9c9a3;font-weight:800;font-size:17px;margin-top:-8px;position:relative}
+.branches-sec{background:#23260f;padding:52px 0}
+.branches-sec h2,.gallery-sec h2,.about-sec h2{font-size:28px;font-weight:900;color:#f3ead8;text-align:center;margin-bottom:8px}
+.branches-sec .br-sub,.gallery-sec .gal-sub,.about-sec p{text-align:center;color:#cfc7ae;line-height:1.9;max-width:640px;margin:0 auto}
+.branch-card{max-width:560px;margin:24px auto 0;background:rgba(255,255,255,.06);border:1.5px solid rgba(217,201,163,.45);border-radius:18px;padding:22px;text-align:center;color:#f7f1e3}
+.branch-card h3{font-size:21px;color:#f3ead8;margin-bottom:6px}
+.branch-card p{color:#cfc7ae;line-height:1.9}
+.branch-card .bc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.branch-card .bc-btns .btn{border-radius:10px}
+.gallery-sec{background:#171a0b;padding:52px 0}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+@media(max-width:640px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+.gal-tile{border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#2f3319,#171a0b);border:1.5px solid rgba(217,201,163,.4);min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;position:relative;text-align:right}
+.gal-tile img.tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal-tile.hasimg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.65))}
+.gal-tile .gt-body{position:relative}
+.gal-tile h3{font-size:15px;color:#fff;line-height:1.5}
+.gal-tile .gt-price{font-weight:900;color:#f3ead8}
+.gal-tile .addbtn{margin-top:8px;width:100%;padding:8px}
+.about-sec{background:#23260f;padding:52px 0}
+.about-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.about-chips span{border:1px solid rgba(217,201,163,.45);border-radius:999px;padding:6px 14px;font-size:13.5px;color:#f7f1e3;background:rgba(0,0,0,.18)}
+.site-footer{background:#171a0b;border-top:1px solid rgba(217,201,163,.35);padding:44px 0 56px;text-align:center;color:#cfc7ae}
+.site-footer .f-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #d9c9a3;display:block;margin:0 auto 12px}
+.site-footer h2{color:#f3ead8;font-size:26px;font-weight:900}
+.site-footer .f-en{letter-spacing:4px;color:#cfc7ae;font-weight:800;font-size:13px;direction:ltr}
+.site-footer nav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.site-footer nav a{color:#f7f1e3;font-weight:700;padding:6px 10px;text-decoration:none}
+.site-footer .phone{font-size:20px;color:#f3ead8;font-weight:900;direction:ltr}
+.site-footer .f-note{line-height:2;font-size:13.5px}
+.site-footer .f-btns{margin-top:14px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.site-footer .f-btns .btn{border-radius:10px}
+
+</style></head>
+<body id="top">
+<header class="site-header" id="siteHeader">
+  <div class="hwrap">
+    <a class="brand" href="#top"><img src="assets/logo.png?v=3" alt="شعار بريسولا"><span><b>بريسولا</b><small>BRISOLA • جازان</small></span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#top" class="active">الرئيسية</a>
+      <a href="#menuSec">القائمة</a>
+      <a href="#about">من نحن</a>
+      <a href="#branches">الفروع</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mn-close" id="mobileNavClose" aria-label="إغلاق">✕</button>
+  <a href="#top">الرئيسية</a>
+  <a href="#menuSec">القائمة</a>
+  <a href="#about">من نحن</a>
+  <a href="#branches">الفروع</a>
+  <a href="#contact">اتصل بنا</a>
+</div>
+
+<section class="hero">
+  <img class="hero-wm" src="assets/logo.png?v=3" alt="" aria-hidden="true">
+  <img class="hero-logo" src="assets/logo.png?v=3" alt="شعار بريسولا">
+  <h1 class="sr-only">بريسولا — مطعم إيطالي</h1>
+  <span class="hero-badge">مطعم إيطالي • جازان — كادي مول</span>
+  <h1>مذاق إيطاليا<br><span>في جازان</span></h1>
+  <p class="hero-sub">بريسولا — باستا وبيتزا وريزوتو وسلطات وحلى على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية. اختر من المنيو واطلب عبر واتساب.</p>
+  <div class="hero-actions">
+    <a class="btn btn-gold" href="#menuSec">تفقد القائمة</a>
+    <a class="hero-link" href="#about">من نحن ←</a>
+    <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
+  </div>
+  <div class="hero-phone">للطلب والاستفسار: <a href="tel:+966579818202">0579 818 202</a></div>
+  <div class="hero-branch">📍 فرع جازان .. كادي مول</div>
+</section>
+
+<section class="menu-preview" id="menuPreview">
+  <div class="inner">
+    <h2 class="sec-h">قائمة الطعام</h2>
+    <p class="pv-sub">مختارات من أشهر أطباقنا — اضغط [+] لإضافتها إلى السلة</p>
+    <div class="pv-track">
+      <article class="pv-card"><span class="pv-cat">البيتزا</span><h3>بيتزا بريسولا</h3><div class="pv-price">78 ريال</div><button class="addbtn" data-pv-add="بيتزا بريسولا">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">البيتزا</span><h3>ترافل بيتزا</h3><div class="pv-price">68 ريال</div><button class="addbtn" data-pv-add="ترافل بيتزا">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">الباستا</span><h3>فوتتشيني ألفريدو</h3><div class="pv-price">39 ريال</div><button class="addbtn" data-pv-add="فوتتشيني ألفريدو">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">الباستا</span><h3>فرتو دي ماري</h3><div class="pv-price">44 ريال</div><button class="addbtn" data-pv-add="فرتو دي ماري">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">ريزوتو</span><h3>ريزوتو ترافل ماشروم</h3><div class="pv-price">39 ريال</div><button class="addbtn" data-pv-add="ريزوتو ترافل ماشروم">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">الشوربة والمقبلات</span><h3>شوربة بريسولا ماشروم</h3><div class="pv-price">28 ريال</div><button class="addbtn" data-pv-add="شوربة بريسولا ماشروم">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">السلطات</span><h3>بريسولا سلاط بوراتا</h3><div class="pv-price">46 ريال</div><button class="addbtn" data-pv-add="بريسولا سلاط بوراتا">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">الشوربة والمقبلات</span><h3>أصابع موزاريلا</h3><div class="pv-price">34 ريال</div><button class="addbtn" data-pv-add="أصابع موزاريلا">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">الحلى</span><h3>تيراميسو</h3><div class="pv-price">38 ريال</div><button class="addbtn" data-pv-add="تيراميسو">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">البيتزا</span><h3>مارغريتا نوبوليتانا</h3><div class="pv-price">52 ريال</div><button class="addbtn" data-pv-add="مارغريتا نوبوليتانا">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">البيتزا</span><h3>بيستو بيتزا</h3><div class="pv-price">62 ريال</div><button class="addbtn" data-pv-add="بيستو بيتزا">+ إضافة</button></article>
+      <article class="pv-card"><span class="pv-cat">البيتزا</span><h3>بيتزا الأجبان الأربعة</h3><div class="pv-price">59 ريال</div><button class="addbtn" data-pv-add="بيتزا الأجبان الأربعة">+ إضافة</button></article>
     </div>
-    <div class="cta">
+    <a class="btn btn-gold pv-more" href="#menuSec">شاهد القائمة الكاملة</a>
+  </div>
+</section>
+
+<section class="menu-sec" id="menuSec">
+  <div class="inner">
+    <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
+
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="ابحث عن صنف… مثال: بيتزا، باستا، ريزوتو">
+      <nav class="cats" id="cats"></nav>
+    </div>
+
+    <main id="menu"></main>
+    <div class="noresult" id="noresult">لا توجد نتائج مطابقة لبحثك — جرّب كلمة أخرى.</div>
+  </div>
+</section>
+
+<div class="dark-band"><div class="wm">BRISOLA</div><p>باستا • بيتزا • ريزوتو • سلطات • حلويات</p></div>
+
+<section class="branches-sec" id="branches">
+  <div class="inner">
+    <h2>الفروع</h2>
+    <p class="br-sub">زورنا في فرعنا أو اطلب عبر واتساب</p>
+    <div class="branch-card">
+      <h3>📍 فرع جازان .. كادي مول</h3>
+      <p>بريسولا — مطعم إيطالي<br>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</p>
+      <div class="bc-btns">
+        <a class="btn btn-gold" href="https://wa.me/966579818202?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D8%B1%D9%8A%D8%B3%D9%88%D9%84%D8%A7" target="_blank" rel="noopener">اطلب واتساب</a>
+        <a class="btn btn-ghost" href="tel:+966579818202">اتصال بالمطعم</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec" id="gallerySec">
+  <div class="inner">
+    <h2>من أطباقنا</h2>
+    <p class="gal-sub">أطباق حقيقية من منيو بريسولا — الصور تظهر هنا عند إضافتها من لوحة التحكم</p>
+    <div class="gal-grid">
+      <article class="gal-tile" data-tile="ريجاتوني بسكيولا"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>ريجاتوني بسكيولا</h3><div class="gt-price">40 ريال</div><button class="addbtn" data-pv-add="ريجاتوني بسكيولا">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="ريزوتو الزعفران"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>ريزوتو الزعفران</h3><div class="gt-price">39 ريال</div><button class="addbtn" data-pv-add="ريزوتو الزعفران">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="بيستو"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>بيستو</h3><div class="gt-price">42 ريال</div><button class="addbtn" data-pv-add="بيستو">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="هوت بريسولا بيتزا"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>هوت بريسولا بيتزا</h3><div class="gt-price">66 ريال</div><button class="addbtn" data-pv-add="هوت بريسولا بيتزا">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="بيبروني بيتزا"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>بيبروني بيتزا</h3><div class="gt-price">58 ريال</div><button class="addbtn" data-pv-add="بيبروني بيتزا">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="سيزار سلاط"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>سيزار سلاط</h3><div class="gt-price">28 ريال</div><button class="addbtn" data-pv-add="سيزار سلاط">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="ارنشينو بورشيني"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>ارنشينو بورشيني</h3><div class="gt-price">37 ريال</div><button class="addbtn" data-pv-add="ارنشينو بورشيني">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="تشيز فرايز"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>تشيز فرايز</h3><div class="gt-price">19 ريال</div><button class="addbtn" data-pv-add="تشيز فرايز">+ إضافة</button></div></article>
+      <article class="gal-tile" data-tile="فيجيتالي"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>فيجيتالي</h3><div class="gt-price">58 ريال</div><button class="addbtn" data-pv-add="فيجيتالي">+ إضافة</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="about-sec" id="about">
+  <div class="inner">
+    <h2>من نحن</h2>
+    <p>بريسولا مطعم إيطالي في جازان — كادي مول. نقدّم الباستا والبيتزا والريزوتو والسلطات والحلى على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية، ونوصل طلبك لباب البيت أو تستلمه من الفرع.</p>
+    <div class="about-chips"><span>باستا إيطالية</span><span>بيتزا نابولية</span><span>ريزوتو</span><span>سلطات طازجة</span><span>حلويات إيطالية</span></div>
+  </div>
+</section>
+
+<footer class="site-footer" id="contact">
+  <div class="inner">
+    <img class="f-logo" src="assets/logo.png?v=3" alt="شعار بريسولا">
+    <h2>بريسولا</h2>
+    <div class="f-en">BRISOLA</div>
+    <nav>
+      <a href="#top">الرئيسية</a>
+      <a href="#menuSec">القائمة</a>
+      <a href="#about">من نحن</a>
+      <a href="#branches">الفروع</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <div><a class="phone" href="tel:+966579818202">0579 818 202</a></div>
+    <div class="f-note">بريسولا — مطعم إيطالي<br>فرع جازان .. كادي مول<br>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
+    <div class="f-btns">
       <a class="btn btn-gold" href="https://wa.me/966579818202?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D8%B1%D9%8A%D8%B3%D9%88%D9%84%D8%A7" target="_blank" rel="noopener">اطلب واتساب</a>
       <a class="btn btn-ghost" href="tel:+966579818202">اتصال بالمطعم</a>
-      <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
     </div>
-  </header>
-
-  <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
-
-  <div class="searchbar">
-    <input id="search" type="search" placeholder="ابحث عن صنف… مثال: بيتزا، باستا، ريزوتو">
-    <nav class="cats" id="cats"></nav>
-  </div>
-
-  <main id="menu"></main>
-  <div class="noresult" id="noresult">لا توجد نتائج مطابقة لبحثك — جرّب كلمة أخرى.</div>
-
-  <footer>
-    <div>بريسولا — مطعم إيطالي</div>
-    <div>فرع جازان .. كادي مول</div>
-    <a class="phone" href="tel:+966579818202">0579 818 202</a>
-    <div>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
-    <div class="version">منيو سريع — بريسولا</div>
-    <button class="adminlink" id="openAdmin">لوحة التحكم</button>
+    <div style="margin-top:16px"><button class="adminlink" id="openAdmin">لوحة التحكم</button></div>
     <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#d9c9a3" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#b01e24" stroke-width="1" opacity=".7"/></svg>
-  </footer>
-</div>
+    <div class="version">© 2026 بريسولا — جميع الحقوق محفوظة • منيو سريع — بريسولا</div>
+  </div>
+</footer>
 
 <div class="cartbar" id="cartbar" style="display:none"><button id="openCart"></button></div>
 <div class="bottom-actions"><a class="bottom-wa" href="https://wa.me/966579818202?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D8%B1%D9%8A%D8%B3%D9%88%D9%84%D8%A7" target="_blank" rel="noopener">طلب عبر واتساب</a><a class="bottom-call" href="tel:+966579818202">مكالمة هاتفية</a></div>
@@ -558,6 +762,51 @@ $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();a
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 renderCats();renderOffers();renderMenu();loadOnline();
 </script>
+<script>
+/* showcase helpers: header, mobile nav, preview/gallery add, tile photos */
+(function(){
+  var header=document.getElementById('siteHeader');
+  function onScroll(){if(header)header.classList.toggle('scrolled',window.scrollY>10)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var mn=document.getElementById('mobileNav');
+  var tg=document.getElementById('navToggle');
+  if(tg&&mn)tg.onclick=function(){mn.classList.add('open')};
+  var cl=document.getElementById('mobileNavClose');
+  if(cl&&mn)cl.onclick=function(){mn.classList.remove('open')};
+  if(mn)mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open')})});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-pv-add]'):null;
+    if(b&&typeof addItem==='function'){addItem(b.getAttribute('data-pv-add'))}
+  });
+  var links=document.querySelectorAll('#mainNav a');
+  var secs=['top','menuSec','about','branches','contact'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+  function spy(){
+    var y=window.scrollY+90,cur='top';
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  function syncTiles(){
+    try{
+      var menu=window.brisolaGetMenu?window.brisolaGetMenu():[];
+      var map={};
+      menu.forEach(function(s){s.items.forEach(function(it){if(it.img)map[it.n]=it.img})});
+      document.querySelectorAll('[data-tile]').forEach(function(el){
+        var img=map[el.getAttribute('data-tile')];
+        if(img&&!el.getAttribute('data-hasimg')){
+          el.setAttribute('data-hasimg','1');
+          el.classList.add('hasimg');
+          var im=el.querySelector('img.tile-img');
+          if(im){im.src=img;im.style.display='block'}
+        }
+      });
+    }catch(e){}
+  }
+  syncTiles();
+  var n=0;var iv=setInterval(function(){syncTiles();if(++n>=10)clearInterval(iv)},3000);
+})();
+</script>
+
 <!-- shahino-visitor-order-counters -->
 
 <script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-brisola',ordersKey='shahino-apps-2026-brisola-orders',c=false;function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-brisola').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('admin-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}}).catch(function(){});function refreshOrders(){fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){})}refreshOrders();setInterval(refreshOrders,5000);var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
