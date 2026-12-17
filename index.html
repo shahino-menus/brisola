@@ -99,6 +99,8 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#fff;color:#123;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:70;display:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .noresult{text-align:center;color:var(--muted);padding:30px 0;display:none}
 .adminlink{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer}
+.admin-fab{position:fixed;bottom:150px;inset-inline-start:14px;z-index:80;display:none;align-items:center;gap:6px;background:#b01e24;color:#fff;border:2px solid #f3ead8;border-radius:999px;padding:11px 18px;font-family:inherit;font-weight:900;font-size:14.5px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.admin-fab.show{display:inline-flex}
 .admin-note{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:12px}
 .admin-grid{display:grid;gap:10px}
 .admin-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px}
@@ -559,10 +561,13 @@ body[data-view="main"] #menuPreview,body[data-view="main"] #menuHome{display:non
       </div>
     </div>
     <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="closebtn" data-close="adminOverlay" style="flex:1">إغلاق</button>
+      <button class="closebtn" data-close="adminOverlay" style="flex:1">إغلاق — رجوع للمنيو</button>
+      <button class="closebtn" id="adminLogout" style="display:none;border-color:#ff8a8a;color:#ffd7d7">تسجيل خروج</button>
     </div>
   </div>
 </div>
+
+<button class="admin-fab" id="adminFab" type="button">⚙️ لوحة التحكم</button>
 
 <div class="toast" id="toast"></div>
 
@@ -840,9 +845,37 @@ $("openAdmin").onclick=()=>{$("adminOverlay").classList.add("open")};
 $("adminLoginBtn").onclick=async()=>{
   if(!await verifyPin($("adminPin").value)){toast("رمز الدخول غير صحيح");return}
   panelUnlocked=true;
-  $("adminLogin").style.display="none";$("adminPanel").style.display="block";renderAdmin();updateAdminAuthUI();
+  try{localStorage.setItem('brisola_panel_proof',pubProof)}catch(e){}
+  panelUI();
   ensureAnon().then(()=>{let pend=false;try{pend=localStorage.getItem("brisola_pending_publish")==="1"}catch(e){}if(pend)publishOnline(false)});
 };
+function panelUI(){
+  $("adminLogin").style.display=panelUnlocked?"none":"block";
+  $("adminPanel").style.display=panelUnlocked?"block":"none";
+  $("adminFab").classList.toggle("show",panelUnlocked);
+  $("adminLogout").style.display=panelUnlocked?"block":"none";
+  if(panelUnlocked){renderAdmin();updateAdminAuthUI()}
+}
+function lockPanel(){
+  panelUnlocked=false;pubProof='';
+  try{localStorage.removeItem('brisola_panel_proof')}catch(e){}
+  $("adminPin").value='';panelUI();
+  $("adminOverlay").classList.remove("open");
+  toast("تم تسجيل الخروج من لوحة التحكم");
+}
+$("adminLogout").onclick=lockPanel;
+$("adminFab").onclick=()=>{$("adminOverlay").classList.toggle("open")};
+async function restorePanel(){
+  let saved='';try{saved=localStorage.getItem('brisola_panel_proof')||''}catch(e){}
+  if(!saved)return;
+  pubProof=saved;
+  try{
+    if(!db||!auth||!await ensureAnon())throw new Error('auth');
+    await db.collection('publishProofs').doc(MENU_ID).set({pub:pubProof,uid:auth.currentUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    panelUnlocked=true;panelUI();
+  }catch(e){pubProof='';panelUnlocked=false;try{localStorage.removeItem('brisola_panel_proof')}catch(_){}panelUI()}
+}
+restorePanel();
 $("adminNew").onclick=clearAdminForm;
 $("adminPublish").onclick=()=>{publishOnline(false)};
 $("adminSave").onclick=()=>{
