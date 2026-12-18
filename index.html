@@ -285,8 +285,70 @@ body[data-view="breakfast"] .bf-poster{display:block}
 body[data-view="main"] #menuPreview,body[data-view="main"] #menuHome{display:none!important}
 @media(min-width:721px) and (max-width:1180px){.appbar,.bottom-actions{display:none!important}}
 </style>
+
+<style id="rizzo-style">
+:root{--olive:#23260f;--olive2:#2f3319;--goldb:#d9c9a3;--redb:#b01e24;--ink:#14181d;--mut:#6b7280;--line:#e5e7eb}
+body{background:#fff!important;color:var(--ink)!important;padding-bottom:90px!important}
+.site-header,.mobile-nav,.hero,.menu-preview,.dark-band,.branches-sec,.gallery-sec,.about-sec,.appbar,.bottom-actions{display:none!important}
+.menu-sec{background:#fff!important;padding-top:4px!important}
+.menu-sec .inner,.menu-home .inner{max-width:1100px}
+.rz-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:14px 16px 10px;max-width:1100px;margin:0 auto}
+.rz-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rz-brand{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap;font-weight:800;color:var(--ink)}
+.rz-back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.rz-caps{display:flex;gap:10px;align-items:center}
+.rz-cap{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:14px;white-space:nowrap;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.rz-cap .rz-off{color:var(--redb)}
+.rz-cap .rz-sep{color:#cbd5e1;margin:0 8px;font-weight:400}
+.menu-home{background:#fff!important;padding:18px 0 40px!important}
+.menu-home .sec-h{color:var(--ink)!important}
+.mh-box{border:1.5px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;box-shadow:0 6px 18px rgba(0,0,0,.06)!important}
+.mh-box.main{background:linear-gradient(180deg,var(--olive2),#171a0b)!important;color:#f3ead8!important;border-color:var(--goldb)!important}
+.ads-sec h3{color:var(--ink)}
+.ad-square{border-color:#e3d5ae}
+.searchbar{top:74px!important;background:rgba(255,255,255,.97)!important;padding:10px 0 6px!important}
+.searchbar input{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 20px!important;font-size:16px!important;background:#fff!important;color:var(--ink)!important}
+.cats{display:flex;flex-wrap:nowrap!important;gap:10px;overflow-x:auto!important;justify-content:flex-start!important;padding:12px 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.catbtn{flex:0 0 auto;border:1px solid transparent!important;background:#eef1f5!important;color:var(--ink);border-radius:12px;padding:12px 20px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.catbtn.active{background:#fff!important;border:1.5px solid #111!important}
+.sec-title{margin:26px 0 14px}
+.sec-title h2{font-size:28px!important;font-weight:800;color:var(--ink)!important;background:none!important;border:none!important;padding:0!important;white-space:normal!important}
+.sec-title .rule{display:none}
+.grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:26px 18px}
+@media(min-width:721px){.grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)!important}}
+.card{display:flex!important;flex-direction:column;background:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.card-imgwrap{position:relative;width:100%!important;height:auto!important;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,var(--olive2),#171a0b);display:flex;align-items:center;justify-content:center}
+.card-imgwrap img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;margin:0!important}
+.card-imgwrap .rz-tile{position:static!important;object-fit:contain!important;padding:16%;box-sizing:border-box}
+.card-text{padding:12px 2px 0!important}
+.card-text h3{font-size:19px!important;font-weight:700;color:var(--ink)!important;margin:0 0 4px}
+.card-text p{color:var(--mut)!important;font-size:14.5px!important;margin:0 0 6px;line-height:1.45}
+.meta{margin:4px 0}
+.pill-cal{background:#eef1f5!important;color:#374151!important;border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600}
+.card-actions{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 0!important}
+.price-line{font-size:20px!important;font-weight:800;color:var(--ink)!important}
+.addbtn{background:var(--olive)!important;color:#fff!important;border:none;border-radius:999px;padding:9px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.menu-backbar h2{color:var(--ink)!important}
+.offers-sec .sec-title h2{font-size:26px!important}
+.site-footer{background:#fff!important;color:var(--mut)!important;border-top:1px solid var(--line)}
+.site-footer h2,.site-footer .phone{color:var(--ink)!important}
+</style>
 </head>
 <body id="top">
+<div class="rz-head">
+  <div class="rz-row">
+    <div class="rz-caps">
+      <button class="rz-cap" id="rzOffers"><span class="rz-off" data-i18n="offers">🎁 العروض</span><span class="rz-sep">|</span><span data-i18n="signin">تسجيل</span></button>
+      <button class="rz-cap" id="rzLang">EN 🌐</button>
+    </div>
+    <div class="rz-brand"><span id="rzName">بريسولا</span><button class="rz-back" id="rzBack" aria-label="رجوع">›</button></div>
+  </div>
+</div>
+
 <header class="site-header" id="siteHeader">
   <div class="hwrap">
     <a class="brand" href="#top"><img src="assets/logo.png?v=3" alt="شعار بريسولا"><span><b>بريسولا</b><small>BRISOLA • جازان</small></span></a>
@@ -435,6 +497,8 @@ body[data-view="main"] #menuPreview,body[data-view="main"] #menuHome{display:non
   </div>
 </section>
 
+
+
 <footer class="site-footer" id="contact">
   <div class="inner">
     <img class="f-logo" src="assets/logo.png?v=3" alt="شعار بريسولا">
@@ -519,6 +583,7 @@ body[data-view="main"] #menuPreview,body[data-view="main"] #menuHome{display:non
         <button type="button" data-ptab="Offers">🎁 العروض</button>
         <button type="button" data-ptab="Tools">🛠️ أدوات</button>
       </div>
+</div>
       <div class="panel-page" id="pageOffers" style="display:none">
       <div class="offer-admin">
         <h3>العروض</h3>
@@ -1058,6 +1123,91 @@ renderCats();renderOffers();renderMenu();loadOnline();
   });
   setView('home',false);
 })();
+</script>
+
+<script id="rizzo-i18n">
+const RZ_CAT_EN={"breakfast": "Breakfast Menu", "appetizers": "Soups & Appetizers", "salads": "Salads", "risotto": "Risotto", "pasta": "Pasta", "pizza": "Pizza", "sweets": "Desserts", "drinks": "Drinks"};
+const RZ_EN={"ساندويتش حلومي": "Halloumi Sandwich", "ساندويتش تونة": "Tuna Sandwich", "ساندويتش دجاج": "Chicken Sandwich", "ساندويتش تركي مدخن": "Smoked Turkey Sandwich", "ساندويتش روست بيف": "Roast Beef Sandwich", "سكرامبل أفوكادو": "Scrambled Eggs & Avocado", "بيض بروسكيتا": "Egg Bruschetta", "بيض ترافل": "Truffle Eggs", "أومليت فرنسي": "French Omelette", "منقوشة لبنة": "Labneh Manakish", "منقوشة لبنة وزعتر": "Labneh & Zatar Manakish", "منقوشة بوراتا وبيستو": "Burrata & Pesto Manakish", "منقوشة بوراتا وتوت": "Burrata & Berries Manakish", "براد شاي": "Tea Pot", "كوب شاي": "Tea Cup", "شوربة بريسولا ماشروم": "Brisola Mushroom Soup", "أصابع موزاريلا": "Mozzarella Sticks", "ارنشينو بورشيني": "Porcini Arancino", "فرنش فرايز": "French Fries", "تشيز فرايز": "Cheese Fries", "بريسولا سلاط بوراتا": "Brisola Burrata Salad", "سيزار سلاط": "Caesar Salad", "فنسيا سلاط": "Venezia Salad", "تشيكن سيزار سلاط": "Chicken Caesar Salad", "ريزوتو ترافل ماشروم": "Truffle Mushroom Risotto", "ريزوتو الزعفران": "Saffron Risotto", "إضافة دجاج للريزوتو": "Add Chicken to Risotto", "إضافة جمبري للريزوتو": "Add Shrimp to Risotto", "فوتتشيني ألفريدو": "Fettuccine Alfredo", "ريجاتوني بسكيولا": "Rigatoni Boscaiola", "فرتو دي ماري": "Frutti di Mare", "بيستو": "Pesto Pasta", "ريجاتوني لنشينرا": "Rigatoni Lincinera", "مرينار ريجاتوني": "Marinara Rigatoni", "إضافة دجاج للباستا": "Add Chicken to Pasta", "إضافة جمبري للباستا": "Add Shrimp to Pasta", "بيتزا بريسولا": "Brisola Pizza", "مارغريتا نوبوليتانا": "Margherita Napoletana", "ترافل بيتزا": "Truffle Pizza", "فيجيتالي": "Vegetale Pizza", "بيتزا جبنة البوراتا": "Burrata Cheese Pizza", "بيستو بيتزا": "Pesto Pizza", "بيتزا الأجبان الأربعة": "Four Cheese Pizza", "بيبروني بيتزا": "Pepperoni Pizza", "هوت بريسولا بيتزا": "Hot Brisola Pizza", "تيراميسو": "Tiramisu", "عصير برتقال طازج": "Fresh Orange Juice", "بيبسي": "Pepsi", "بيبسي لايت": "Pepsi Light", "سبرايت": "Sprite", "مياه غازية": "Sparkling Water", "مياه": "Water"};
+const RZ_DESC_EN={"شوربة الماشروم الغنية بالكريمة مع قطع الدجاج الطرية ممزوجة بنكهة الفطر الطازج والتوابل الخفيفة بقوام كريمي وغني": "Rich creamy mushroom soup with tender chicken pieces, fresh mushroom flavor and light spices", "جبنة موزاريلا مقلي مقدم بالطريقة الإيطال": "Fried mozzarella served the Italian way", "جبنة موزاريلا مقلي مقدم بالطريقة الإيطالية": "Fried mozzarella served the Italian way", "كرات الريزوتو مع الجبنة والماشروم والأعشاب الإيطالية": "Risotto balls with cheese, mushroom and Italian herbs", "بطاطس مقلية ذهبية ومقرمشة من الخارج، طرية من الداخل، تُقدّم ساخنة لتستمتع بمذاقها اللذيذ": "Golden fries, crispy outside and soft inside, served hot", "بطاطس مقلية ذهبية ومقرمشة، مغطاة بصلصة الجبن الكريمية الغنية لتجربة مليئة بالنكهة واللذة": "Golden crispy fries covered with rich creamy cheese sauce", "جبنة البوراتا الطازجة مع سلطة الطماطم الكرزية وصوص البلسميك والأعشاب الإيطالية مع مزيج من الفواكه": "Fresh burrata with cherry tomato salad, balsamic sauce, Italian herbs and mixed fruits", "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر": "The famous Caesar salad with romaine lettuce, parmesan and Caesar sauce", "سلطة مكونة من خس الرومانو وأوراق الجرجير مع الطماطم الكرزية ممزوجة بصوص سلنترو": "Romaine lettuce and arugula with cherry tomatoes in cilantro sauce", "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر مع قطعة الدجاج المشوي على الفحم": "Caesar salad with romaine, parmesan, Caesar sauce and charcoal-grilled chicken", "الأرز الشهير من إقليم أربوريو الإيطالية المحضر مع كريمة الترافل والفطر الشيتاكي المزين بشرائح الكمأة الإيطالية": "Arborio rice with truffle cream and shiitake mushroom, topped with Italian truffle slices", "بكريمة الزعفران نقدم لكم الأرز الإيطالي الشهير بالزعفران": "Italian saffron rice with saffron cream", "باستا فوتوتشيني بصلصة ألفريدو الكريمية الغنية مع جبنة البارميزان ولمسة زبدة ناعمة": "Fettuccine in rich creamy Alfredo sauce with parmesan and a touch of butter", "باستا الريجاتوني بصوص الكريمة الإيطالي اللذيذ مع جبنة البارميزان والأعشاب الإيطالية مضافاً لها السندرايت توميتو والبيف بيكون": "Rigatoni in Italian cream sauce with parmesan, Italian herbs, sun-dried tomato and beef bacon", "باستا اللاجويني مع الجمبري والكالاماري وبلح البحر بصلصة الطماطم الغنية بالأعشاب الإيطالية وجبنة البارميزان": "Linguine with shrimp, calamari and mussels in tomato sauce with Italian herbs and parmesan", "باستا فوتوتشيني مع صوص الريحان وجبنة البارميزان وبذور اليقطين": "Fettuccine with basil pesto sauce, parmesan and pumpkin seeds", "باستا ريجاتوني المكس صوص (وايت صوص والبنك صوص) صوص الكريمة مع صوص الطماطم الممكس مع الزبدة الناعمة الكريمية وجبنة البارميزان": "Rigatoni with mixed white and pink sauces, creamy butter and parmesan", "باستا ريجاتوني مع صوص الطماطم البنكي والأعشاب الإيطالية الغنية وجبنة البارميزان": "Rigatoni with pink tomato sauce, Italian herbs and parmesan", "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش": "Luxurious cream sauce with tender chicken, green and black olives and ranch drizzle", "بيتزا مارغريتا الشهيرة على الطريقة النابولية مع صوص طماطم سان مارزانو الإيطالي مع أجود أنواع الموزاريلا الإيطالية": "Neapolitan Margherita with San Marzano tomato sauce and fine Italian mozzarella", "صوص كريمة الترافل، شرائح الكمأة الإيطالية مع رشة من زيت الترافل مع خليط الفطر الفاخر": "Truffle cream sauce, Italian truffle slices, truffle oil and premium mushroom mix", "بيتزا نباتية بخضار مشوية طازجة مع صلصة الطماطم والموزاريلا": "Vegetarian pizza with fresh grilled vegetables, tomato sauce and mozzarella", "بيتزا نابولية تقليدية مع صوص الطماطم وجبنة البوراتا الإيطالية": "Traditional Neapolitan pizza with tomato sauce and Italian burrata", "بيتزا نابولية محضرة من صلصة البيستو والريحان مع جبنة الموزاريلا": "Neapolitan pizza with pesto basil sauce and mozzarella", "بيتزا محضرة من الصلصة البيضاء مع مزيج من جبنة الموزاريلا وجبنة القورقونزولا والامنتال وجبنة الماعز مزينة بأوراق الجرجير": "White sauce pizza with mozzarella, gorgonzola, emmental and goat cheese, topped with arugula", "شرائح بيبروني رقيقة مع صلصة طماطم وجبنة موزاريلا وأوراق الأوريغانو": "Thin pepperoni slices with tomato sauce, mozzarella and oregano leaves", "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش مع الصوص الحار": "Luxurious cream sauce with tender chicken, olives, ranch and hot sauce", "طبقات كريمية من الماسكاربوني وبسكويت القهوة يعلوها لمسة من الكاكاو الفاخر": "Creamy mascarpone layers with coffee biscuits and a touch of fine cocoa"};
+let RZ_LANG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("brisola_lang")||"ar";
+const RZ_T={ar:{offers:"🎁 العروض",signin:"تسجيل",search:"بحث",add:"+ إضافة",options:"خيارات",kcal:"سعرة",today:"سعر اليوم",cart:"عرض السلة",sar:"ريال",nooffers:"لا توجد عروض حاليًا",name:"بريسولا",choose:"اختر المنيو",chooseSub:"منيو الفطار لوحده، والمنيو الأساسي لوحده — اضغط على اللي يعجبك",bf:"منيو الفطار",bfSub:"ساندويتشات إيطالية، أطباق بيض، مناقيش، وشاي إيطالي",bfOpen:"افتح منيو الفطار ←",main:"منيو الأساسي",mainSub:"شوربة ومقبلات، سلطات، ريزوتو، باستا، بيتزا، حلى، ومشروبات",mainOpen:"افتح منيو الأساسي ←",ads:"إعلانات",adsSub:"مربعات صغيرة جاهزة للإعلانات — كل إعلان في خانة لوحده",adSpace:"مساحة إعلانية",back:"→ رجوع لاختيار المنيو",toMain:"روح لمنيو الأساسي",toBf:"روح لمنيو الفطار",item:"صنف",cats:"أقسام",hot:"الأكثر طلبًا ⭐"},
+en:{offers:"🎁 Offers",signin:"Sign in",search:"Search",add:"+ Add",options:"Options",kcal:"kcal",today:"Today's price",cart:"View cart",sar:"SAR",nooffers:"No offers right now",name:"Brisola",choose:"Choose the menu",chooseSub:"Breakfast menu on its own, main menu on its own — tap what you like",bf:"Breakfast Menu",bfSub:"Italian sandwiches, egg dishes, manakish, and Italian tea",bfOpen:"Open breakfast menu →",main:"Main Menu",mainSub:"Soups & appetizers, salads, risotto, pasta, pizza, desserts, and drinks",mainOpen:"Open main menu →",ads:"Ads",adsSub:"Small squares ready for ads — each ad in its own slot",adSpace:"Ad space",back:"← Back to menu choice",toMain:"Go to main menu",toBf:"Go to breakfast menu",item:"items",cats:"categories",hot:"Most ordered ⭐"}};
+function rzName(it){return RZ_LANG==="en"?(RZ_EN[it.n]||it.n):it.n}
+function rzSub(it){
+  if(RZ_LANG==="en"){
+    if(!it.d)return it.n;
+    if(RZ_DESC_EN[it.d])return RZ_DESC_EN[it.d];
+    // breakfast descriptions embed the English name + Arabic allergens
+    var m=it.d.match(/—\s*([^—]+?)\s*—\s*مسببات الحساسية:\s*(.+)$/);
+    if(m){var al=m[2].replace(/القمح/g,"Wheat").replace(/الحليب/g,"Milk").replace(/الأسماك/g,"Fish").replace(/البيض/g,"Egg").replace(/السمسم/g,"Sesame").replace(/،/g,",");return m[1].trim()+" — Allergens: "+al}
+    var m2=it.d.match(/—\s*(.+)$/);return m2?m2[1].trim():it.d;
+  }
+  return it.d||(RZ_EN[it.n]||"");
+}
+function rzCatLabel(s){return RZ_LANG==="en"?(RZ_CAT_EN[s.id]||s.name):s.name+" "+(RZ_CAT_EN[s.id]||"")}
+const rzSplitCats=renderCats, rzSplitMenu=renderMenu;
+renderCats=function(){rzSplitCats();document.querySelectorAll(".catbtn").forEach(function(b){var s=MENU.find(function(x){return x.id===b.dataset.cat});if(s)b.textContent=rzCatLabel(s)});var c=$("cats");if(c)c.scrollLeft=RZ_LANG==="ar"?c.scrollWidth:0};
+renderMenu=function(){rzSplitMenu();document.querySelectorAll("section[id^='sec-']").forEach(function(sec){var s=MENU.find(function(x){return "sec-"+x.id===sec.id});var h=sec.querySelector(".sec-title h2");if(s&&h)h.textContent=rzCatLabel(s)});rzHomeTexts()};
+cardHTML=function(it){
+  const q=qtyOf(it.n),t=RZ_T[RZ_LANG];
+  const price=it.p===null?`<div class="price-line">${t.today}</div>`:`<div class="price-line">${Number(it.p).toFixed(2)} ${t.sar}</div>`;
+  const cal=it.c?`<span class="pill pill-cal">🔥 ${it.c} ${t.kcal}</span>`:"";
+  const hot=it.hot?`<span class="pill" style="background:#b01e24;color:#fff">${t.hot}</span>`:"";
+  let action;
+  if(q){action=`<div class="qty"><button data-dec="${it.n}">−</button><b>${q}</b><button data-add="${it.n}">+</button></div>`}
+  else if(it.sauce){action=`<button class="addbtn" data-add="${it.n}">${t.options}</button>`}
+  else{action=`<button class="addbtn" data-add="${it.n}">${t.add}</button>`}
+  const imgBox=`<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+  const sub=rzSub(it);
+  return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${rzName(it)}</h3>${sub?`<p>${sub}</p>`:""}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}${action}</div></article>`;
+};
+const rzOrigCartBar=updateCartBar;
+updateCartBar=function(){rzOrigCartBar();const{total,count,hasToday}=cartTotals();const t=RZ_T[RZ_LANG];$("openCart").textContent=`${t.cart} (${count}) — ${total} ${t.sar}${hasToday?" + "+t.today:""}`};
+function rzHomeTexts(){
+  const t=RZ_T[RZ_LANG];
+  const q=function(sel){return document.querySelector(sel)};
+  var el;
+  if(el=q("#menuHome .sec-h"))el.textContent=t.choose;
+  if(el=q("#menuHome .mh-sub"))el.textContent=t.chooseSub;
+  if(el=q("#openBreakfast h3"))el.textContent=t.bf;
+  if(el=q("#openBreakfast p"))el.textContent=t.bfSub;
+  if(el=q("#openBreakfast .mh-open"))el.textContent=t.bfOpen;
+  if(el=q("#openMain h3"))el.textContent=t.main;
+  if(el=q("#openMain p"))el.textContent=t.mainSub;
+  if(el=q("#openMain .mh-open"))el.textContent=t.mainOpen;
+  if(el=q("#adsSec h3"))el.textContent=t.ads;
+  if(el=q("#adsSec .ads-sub"))el.textContent=t.adsSub;
+  document.querySelectorAll(".ad-square span").forEach(function(s){s.textContent=t.adSpace});
+  var bf=MENU.filter(function(s){return s.id==="breakfast"}).reduce(function(a,s){return a+s.items.length},0);
+  var mn=MENU.filter(function(s){return s.id!=="breakfast"});
+  var mc=mn.reduce(function(a,s){return a+s.items.length},0);
+  if(el=document.getElementById("bfCount"))el.textContent=bf+" "+t.item;
+  if(el=document.getElementById("mainCount"))el.textContent=mc+" "+t.item+" • "+mn.length+" "+t.cats;
+  if(el=document.getElementById("backHome"))el.textContent=t.back;
+  var v=document.body.dataset.view;
+  if(el=document.getElementById("menuViewTitle"))el.textContent=v==="breakfast"?t.bf:(v==="main"?t.main:"");
+  if(el=document.getElementById("switchMenu"))el.textContent=v==="breakfast"?t.toMain:t.toBf;
+}
+function rzApply(){
+  document.documentElement.lang=RZ_LANG;
+  document.documentElement.dir=RZ_LANG==="en"?"ltr":"rtl";
+  document.getElementById("rzName").textContent=RZ_T[RZ_LANG].name;
+  document.getElementById("rzLang").textContent=RZ_LANG==="en"?"AR 🌐":"EN 🌐";
+  document.querySelector('[data-i18n="offers"]').textContent=RZ_T[RZ_LANG].offers;
+  document.querySelector('[data-i18n="signin"]').textContent=RZ_T[RZ_LANG].signin;
+  $("search").placeholder=RZ_T[RZ_LANG].search;
+  localStorage.setItem("brisola_lang",RZ_LANG);
+  renderCats();renderMenu();rzHomeTexts();updateCartBar();
+}
+document.getElementById("rzLang").onclick=function(){RZ_LANG=RZ_LANG==="en"?"ar":"en";rzApply()};
+document.getElementById("rzBack").onclick=function(){if(document.body.dataset.view&&document.body.dataset.view!=="home"&&window.brisolaGoHome){window.brisolaGoHome()}else{window.scrollTo({top:0,behavior:"smooth"})}};
+document.getElementById("rzOffers").onclick=function(e){
+  const list=OFFERS.filter(function(o){return o&&o.title});
+  if(e.target.closest('[data-i18n="signin"]')){document.getElementById("adminOverlay").classList.add("open")}
+  else if(list.length){if(window.brisolaOpenMenu)window.brisolaOpenMenu("main");setTimeout(function(){document.getElementById("offersSec").scrollIntoView({behavior:"smooth"})},350)}
+  else{toast(RZ_T[RZ_LANG].nooffers)}
+};
+rzApply();
 </script>
 </body>
 </html>
