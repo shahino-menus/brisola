@@ -102,7 +102,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .admin-fab{position:fixed;bottom:150px;inset-inline-start:14px;z-index:80;display:none;align-items:center;gap:6px;background:#b01e24;color:#fff;border:2px solid #f3ead8;border-radius:999px;padding:11px 18px;font-family:inherit;font-weight:900;font-size:14.5px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .admin-fab.show{display:inline-flex}
 .panel-tabs{display:flex;gap:8px;margin:2px 0 16px;position:sticky;top:-18px;background:#2c3016;padding:14px 0 10px;z-index:5}
-.panel-tabs button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:11px 6px;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
+.panel-tabs button{flex:1;min-width:0;white-space:nowrap;border:1.5px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:11px 2px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer}
 .panel-tabs button.on{background:#b01e24;border-color:#b01e24;color:#fff}
 .img-hint{font-size:12.5px;color:var(--muted);line-height:1.7}
 .admin-imgprev.offer-prev{width:104px;height:130px;object-fit:cover}
@@ -274,6 +274,15 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .ad-square{aspect-ratio:1/1;border:1.5px dashed #c9b98a;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#8a7a4a;text-align:center;padding:6px}
 .ad-square svg{width:24px;height:24px;color:#b01e24}
 .ad-square span{font-size:11.5px;font-weight:800;line-height:1.5}
+.ad-square.filled{border-style:solid;padding:0;overflow:hidden;position:relative;text-decoration:none}
+.ad-square.filled img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-square.filled .ad-title{position:absolute;left:0;right:0;bottom:0;background:rgba(44,48,22,.82);color:#fff;font-size:11.5px;font-weight:800;padding:4px 6px;line-height:1.4}
+.ads-admin-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:721px){.ads-admin-grid{grid-template-columns:1fr 1fr}}
+.ad-slot{border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.ad-slot h4{margin:0 0 10px;color:var(--gold2)}
+.ad-slot .ad-prev{width:110px;height:110px;border-radius:14px;object-fit:cover;display:none;border:1.5px solid var(--line)}
+.ad-slot .ad-empty{width:110px;height:110px;border-radius:14px;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-weight:800;text-align:center;padding:6px}
 .menu-backbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0 4px}
 .menu-backbar h2{font-size:24px;font-weight:900;color:#23260f}
 .backbtn{border:1.5px solid #d9c9a3;background:#fff;color:#23260f;border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
@@ -423,7 +432,7 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:90px!im
     <div class="ads-sec" id="adsSec">
       <h3>إعلانات</h3>
       <p class="ads-sub">مربعات صغيرة جاهزة للإعلانات — كل إعلان في خانة لوحده</p>
-      <div class="ads-grid"><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div></div>
+      <div class="ads-grid" id="adsGrid"><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div><div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>مساحة إعلانية</span></div></div>
     </div>
   </div>
 </section>
@@ -602,6 +611,7 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:90px!im
       <div class="panel-tabs">
         <button type="button" data-ptab="Items" class="on">🍽️ الأصناف</button>
         <button type="button" data-ptab="Offers">🎁 العروض</button>
+        <button type="button" data-ptab="Ads">📢 الإعلانات</button>
         <button type="button" data-ptab="Tools">🛠️ أدوات</button>
       </div>
 </div>
@@ -656,6 +666,11 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:90px!im
       </div>
       <input id="adminSearch" class="admin-search" type="search" placeholder="🔍 ابحث عن صنف للتعديل… مثال: بيتزا">
       <div class="admin-grid" id="adminList"></div>
+      </div>
+      <div class="panel-page" id="pageAds" style="display:none">
+      <h3>📢 الإعلانات</h3>
+      <p class="admin-note">الـ12 خانة اللي بتظهر في الرئيسية تحت «إعلانات». اختر خانة، ارفع صورة الإعلان (بتتقص مربعة 1:1 تلقائيًا والمعاينة هي الشكل النهائي)، واكتب عنوان ولينك اختياريين، واضغط حفظ — بيتنشر أونلاين فورًا لكل العملاء. اللينك ممكن يكون موقع أو واتساب (مثال: https://wa.me/9665xxxxxxxx).</p>
+      <div class="ads-admin-grid" id="adsAdminGrid"></div>
       </div>
       <div class="panel-page" id="pageTools" style="display:none">
       <p class="admin-note">أدوات النسخ الاحتياطي: صدّر نسخة من المنيو قبل أي تعديل كبير، واستوردها لو حبيت ترجع لها.</p>
@@ -726,6 +741,17 @@ function loadOffers(){try{const s=JSON.parse(localStorage.getItem(OFFERS_KEY)||"
 let OFFERS=loadOffers();let OFFER_IMAGES={};try{OFFER_IMAGES=JSON.parse(localStorage.getItem(OFFER_IMAGES_KEY)||"{}")}catch(e){OFFER_IMAGES={}}
 let knownOfferImgNames=new Set(Object.keys(OFFER_IMAGES));
 function offerImgKey(id){return "__offer__:"+id}
+const ADS_KEY="brisola_ads_v1",AD_SLOTS=12;
+function emptyAds(){return Array.from({length:AD_SLOTS},()=>null)}
+function validAds(a){return Array.isArray(a)&&a.length===AD_SLOTS&&a.every(x=>x===null||(x&&typeof x==="object"))}
+function loadAds(){try{const s=JSON.parse(localStorage.getItem(ADS_KEY)||"null");if(validAds(s))return s}catch(e){}return emptyAds()}
+let ADS=loadAds();let AD_IMAGES={};let knownAdKeys=new Set();
+function adImgKey(i){return "ad-slot-"+(i+1)}
+function adImg(a,i){return a?((AD_IMAGES[adImgKey(i)])||a.imgUrl||""):""}
+function adsMeta(){return ADS.map((a,i)=>a?{title:a.title||"",link:a.link||"",imgKey:AD_IMAGES[adImgKey(i)]?adImgKey(i):"",imgUrl:a.imgUrl||""}:null)}
+function saveAdsLocal(){try{localStorage.setItem(ADS_KEY,JSON.stringify(adsMeta()))}catch(e){}}
+function normAdLink(v){v=String(v||"").trim();if(!v)return "";if(/^\+?[\d\s-]{9,15}$/.test(v))return "https://wa.me/"+v.replace(/\D/g,"").replace(/^0/,"966");if(!/^https?:\/\//i.test(v))v="https://"+v;return v}
+function renderAds(){const g=document.getElementById("adsGrid");if(!g)return;const lang=document.documentElement.lang==="en";g.innerHTML=ADS.map((a,i)=>{const img=adImg(a,i);if(a&&(img||a.title)){const inner=`${img?`<img src="${escOffer(img)}" alt="${escOffer(a.title||"إعلان")}" loading="lazy" onerror="this.remove()">`:""}${a.title?`<span class="ad-title">${escOffer(a.title)}</span>`:""}`;const link=normAdLink(a.link);return link?`<a class="ad-square filled" href="${escOffer(link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="ad-square filled">${inner}</div>`}return `<div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>${lang?"Ad space":"مساحة إعلانية"}</span></div>`}).join("")}
 function offerImg(o){return (o.imgKey&&OFFER_IMAGES[o.imgKey])||o.imgUrl||""}
 function offersForOnline(){return OFFERS.map(o=>({id:o.id,title:o.title,desc:o.desc||"",price:(o.price===""||o.price==null?null:Number(o.price)),imgKey:o.imgKey||"",imgUrl:o.imgUrl||""}))}
 function saveOffersLocal(){try{localStorage.setItem(OFFERS_KEY,JSON.stringify(OFFERS));localStorage.setItem(OFFER_IMAGES_KEY,JSON.stringify(OFFER_IMAGES))}catch(e){}}
@@ -750,6 +776,8 @@ async function publishOnline(silent){
     batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuForOnline()),offersJson:JSON.stringify(offersForOnline()),updatedAt:now});
     MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection('brisolaImages').doc(encodeURIComponent(it.n));if(it.img){batch.set(ref,{name:it.n,img:it.img,updatedAt:now});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){batch.set(ref,{name:it.n,img:'',deleted:true,updatedAt:now});knownImgNames.delete(it.n)}}));
     Object.keys(OFFER_IMAGES).forEach(k=>{batch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:OFFER_IMAGES[k],updatedAt:now});knownOfferImgNames.add(k)});knownOfferImgNames.forEach(k=>{if(!OFFER_IMAGES[k])batch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:'',deleted:true,updatedAt:now})});
+    batch.set(db.collection('brisolaImages').doc(encodeURIComponent('ads-meta')),{name:'ads-meta',img:JSON.stringify(adsMeta()),updatedAt:now});
+    for(let i=0;i<AD_SLOTS;i++){const k=adImgKey(i);const ref=db.collection('brisolaImages').doc(encodeURIComponent(k));if(AD_IMAGES[k]){batch.set(ref,{name:k,img:AD_IMAGES[k],updatedAt:now});knownAdKeys.add(k)}else if(knownAdKeys.has(k)){batch.set(ref,{name:k,img:'',deleted:true,updatedAt:now});knownAdKeys.delete(k)}}
     await batch.commit();
     try{localStorage.removeItem('brisola_pending_publish')}catch(e){}
     if(!silent)toast("تم النشر أونلاين — ظاهر للعملاء الآن");
@@ -766,10 +794,10 @@ async function loadOnline(){
     data=mergeBreakfast(data);
     const off=JSON.parse(snap.data().offersJson||"null");if(validOffers(off))OFFERS=off;
     const imgs=await db.collection("brisolaImages").get();
-    const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
+    const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a))ADS=a}catch(e){}}else if(v.name.startsWith("ad-slot-")){AD_IMAGES[v.name]=v.img;knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
     data.forEach(s=>s.items.forEach(it=>{if(map[it.n])it.img=map[it.n]}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
-    MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();
+    MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();saveAdsLocal();renderAds();
     rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();
     if(document.getElementById("adminPanel").style.display==="block")renderAdmin();
   }catch(e){}
@@ -946,8 +974,14 @@ $("offerImgClear").onclick=()=>{$("offerImgFile").value="";offerImgData="";offer
 $("offerImgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;cropImageFile(f,800,1000,.82,data=>{offerImgData=data;offerImgCleared=false;showOfferPreview(offerImgData);toast("تم تجهيز صورة العرض على مقاس 4:5")})});
 $("offerNew").onclick=()=>clearOfferForm();
 $("offerSave").onclick=()=>{const title=$("offerTitle").value.trim();if(!title){toast("اكتب عنوان العرض");return}const pv=$("offerPrice").value.trim();const price=pv===""?null:Number(pv);if(pv!==""&&(!isFinite(price)||price<0)){toast("سعر العرض غير صحيح");return}const id=offerEditId||("offer-"+Date.now().toString(36));const old=OFFERS.find(x=>x.id===id);let imgKey=old?old.imgKey||"":"",imgUrl=old?old.imgUrl||"":"";if(offerImgData){imgKey=offerImgKey(id);OFFER_IMAGES[imgKey]=offerImgData;imgUrl=""}else if(offerImgCleared){if(imgKey)delete OFFER_IMAGES[imgKey];imgKey="";imgUrl=""}const o={id,title,desc:$("offerDesc").value.trim(),price,imgKey,imgUrl};if(old)OFFERS=OFFERS.map(x=>x.id===id?o:x);else OFFERS.unshift(o);clearOfferForm();saveMenu();toast("تم حفظ العرض")};
+let adDraftImg={};
+function renderAdminAds(){const box=document.getElementById("adsAdminGrid");if(!box)return;box.innerHTML=ADS.map((a,i)=>{const img=adDraftImg[i]!==undefined?adDraftImg[i]:adImg(a,i);return `<div class="ad-slot"><h4>خانة ${i+1}${a?" — فيها إعلان":" — فاضية"}</h4><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">${img?`<img class="ad-prev" style="display:block" src="${escOffer(img)}" alt="معاينة الإعلان">`:`<div class="ad-empty">مساحة إعلانية</div>`}<div style="flex:1;min-width:180px" class="admin-form"><input id="adTitle${i}" placeholder="عنوان الإعلان (اختياري)" value="${escOffer(a?a.title||"":"")}"><input id="adLink${i}" placeholder="لينك الإعلان أو رقم واتساب (اختياري)" value="${escOffer(a?a.link||"":"")}"><label for="adFile${i}" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px;text-align:center">📷 ارفع صورة الإعلان</label><input id="adFile${i}" type="file" accept="image/*" style="display:none"></div></div><div style="display:flex;gap:10px;margin-top:10px"><button class="btn btn-gold" data-adsave="${i}" style="flex:1">حفظ ونشر الإعلان</button>${a?`<button class="closebtn" data-addel="${i}" style="border-color:#ff8a8a;color:#ffd7d7">مسح الإعلان</button>`:""}</div></div>`}).join("");
+  ADS.forEach((a,i)=>{const f=document.getElementById("adFile"+i);if(f)f.addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;cropImageFile(file,720,720,.8,data=>{adDraftImg[i]=data;renderAdminAds();toast("تم تجهيز صورة الإعلان مربعة — اضغط حفظ ونشر")})})});
+  document.querySelectorAll("[data-adsave]").forEach(b=>b.onclick=()=>{const i=+b.dataset.adsave;const title=document.getElementById("adTitle"+i).value.trim();const link=document.getElementById("adLink"+i).value.trim();const hasImg=adDraftImg[i]!==undefined?!!adDraftImg[i]:!!adImg(ADS[i],i);if(!hasImg&&!title){toast("ارفع صورة الإعلان أو اكتب عنوانه على الأقل");return}if(adDraftImg[i])AD_IMAGES[adImgKey(i)]=adDraftImg[i];delete adDraftImg[i];ADS[i]={title,link,imgUrl:(ADS[i]&&ADS[i].imgUrl&&!AD_IMAGES[adImgKey(i)])?ADS[i].imgUrl:""};saveAdsLocal();renderAds();renderAdminAds();saveMenu();toast("تم نشر الإعلان في خانة "+(i+1))});
+  document.querySelectorAll("[data-addel]").forEach(b=>b.onclick=()=>{const i=+b.dataset.addel;if(!confirm("مسح إعلان خانة "+(i+1)+"؟ هترجع مساحة إعلانية فاضية."))return;delete AD_IMAGES[adImgKey(i)];delete adDraftImg[i];ADS[i]=null;saveAdsLocal();renderAds();renderAdminAds();saveMenu();toast("تم مسح الإعلان")});
+}
 function renderAdmin(){
-  adminCatOptions();renderAdminOffers();
+  adminCatOptions();renderAdminOffers();renderAdminAds();
   $("adminList").innerHTML=MENU.map(s=>`<div><b style="color:var(--gold2)">${s.name}</b><div class="admin-grid" style="margin-top:8px">${s.items.map((it,i)=>`<div class="admin-row"><div>${it.img?`<img class="admin-thumb" src="${it.img}" alt="">`:""}<b>${it.n}</b><small>${it.p===null?"سعر اليوم":it.p+" ريال"}${it.c?" — "+it.c+" سعرة":""}</small></div><div class="admin-actions"><button data-aedit="${s.id}:${i}">تعديل</button><button class="danger" data-adel="${s.id}:${i}">حذف</button></div></div>`).join("")}</div></div>`).join("");
   document.querySelectorAll("[data-aedit]").forEach(b=>b.onclick=()=>{
     const[cid,idx]=b.dataset.aedit.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];adminEdit={cid,idx:+idx};
@@ -998,7 +1032,7 @@ async function restorePanel(){
 restorePanel();
 document.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-ptab]").forEach(x=>x.classList.toggle("on",x===b));
-  ["Offers","Items","Tools"].forEach(k=>$("page"+k).style.display=(b.dataset.ptab===k)?"block":"none");
+  ["Offers","Items","Ads","Tools"].forEach(k=>$("page"+k).style.display=(b.dataset.ptab===k)?"block":"none");
 });
 function applyAdminFilter(){
   const q=($("adminSearch").value||"").trim();
@@ -1039,7 +1073,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="inline-block"});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
-renderCats();renderOffers();renderMenu();loadOnline();
+renderCats();renderOffers();renderMenu();renderAds();loadOnline();
 </script>
 <script>
 /* showcase helpers: header, mobile nav, preview/gallery add, tile photos */
@@ -1199,7 +1233,7 @@ function rzHomeTexts(){
   if(el=q("#openMain .mh-open"))el.textContent=t.mainOpen;
   if(el=q("#adsSec h3"))el.textContent=t.ads;
   if(el=q("#adsSec .ads-sub"))el.textContent=t.adsSub;
-  document.querySelectorAll(".ad-square span").forEach(function(s){s.textContent=t.adSpace});
+  document.querySelectorAll(".ad-square:not(.filled) span").forEach(function(s){s.textContent=t.adSpace});
   var bf=MENU.filter(function(s){return s.id==="breakfast"}).reduce(function(a,s){return a+s.items.length},0);
   var mn=MENU.filter(function(s){return s.id!=="breakfast"});
   var mc=mn.reduce(function(a,s){return a+s.items.length},0);
