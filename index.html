@@ -52,8 +52,6 @@ section{margin-top:26px;scroll-margin-top:130px}
 .card-text{flex:1;min-width:0}
 .card-imgwrap{width:78px;height:78px;flex:0 0 auto;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;position:relative}
 .card-imgwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.admin-imgprev{width:92px;height:92px;border-radius:14px;border:1.5px solid var(--line);object-fit:cover;display:none;background:rgba(0,0,0,.2)}
-.admin-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line);vertical-align:middle;margin-inline-end:8px}
 .card h3{font-size:16px;color:#fff}
 .card p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px}
 .card-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:112px}
@@ -101,30 +99,8 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .empty{text-align:center;color:var(--muted);padding:22px 0;font-size:14.5px}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#fff;color:#123;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:70;display:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .noresult{text-align:center;color:var(--muted);padding:30px 0;display:none}
-.adminlink{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer}
-.admin-fab{position:fixed;bottom:150px;inset-inline-start:14px;z-index:80;display:none;align-items:center;gap:6px;background:#b01e24;color:#fff;border:2px solid #f3ead8;border-radius:999px;padding:11px 18px;font-family:inherit;font-weight:900;font-size:14.5px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.admin-fab.show{display:inline-flex}
-.panel-tabs{display:flex;gap:8px;margin:2px 0 16px;position:sticky;top:-18px;background:#2c3016;padding:14px 0 10px;z-index:5}
-.panel-tabs button{flex:1;min-width:0;white-space:nowrap;border:1.5px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:11px 2px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer}
-.panel-tabs button.on{background:#b01e24;border-color:#b01e24;color:#fff}
-.img-hint{font-size:12.5px;color:var(--muted);line-height:1.7}
-.admin-imgprev.offer-prev{width:104px;height:130px;object-fit:cover}
-.admin-search{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-size:14.5px;font-family:inherit;margin-bottom:12px}
-.admin-note{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:12px}
-.admin-grid{display:grid;gap:10px}
-.admin-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px}
-.admin-row b{color:#fff}.admin-row small{display:block;color:var(--muted);margin-top:3px}
-.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
-.admin-actions button{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:7px 12px;font-family:inherit;cursor:pointer;font-weight:700}
-.admin-actions .danger{border-color:#ff8a8a;color:#ffd7d7}
-.admin-form{display:grid;gap:9px;margin:12px 0}
-.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-size:14.5px;font-family:inherit}
-.admin-check{display:flex;gap:8px;align-items:center;color:var(--cream);font-size:14px}
-.admin-check input{width:auto}
-.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.admin-tools button,.admin-tools label{border:1.5px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
 .version{font-size:12px;color:var(--muted);opacity:.85}
-.offers-sec{margin:14px 0 4px}.offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:14px;background:#07182e}.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}.offer-price{font-weight:900;color:#fff;font-size:18px}.offer-actions{margin-top:10px}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-admin h3{color:var(--gold2);margin:0 0 10px}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px}}
+.offers-sec{margin:14px 0 4px}.offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:14px;background:#07182e}.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}.offer-price{font-weight:900;color:#fff;font-size:18px}.offer-actions{margin-top:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px}}
 </style>
 <style>body,button,input,textarea,select,h1,h2,h3,h4,p,a,span,div{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","IBM Plex Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif!important}html,body{overflow-x:hidden!important;max-width:100%!important}body{padding-bottom:92px!important}.cats{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important}.grid{grid-template-columns:1fr!important}.card{display:block!important}.card img,.thumb{width:auto!important;max-width:100%!important;height:auto!important;max-height:320px!important;object-fit:contain!important;display:block!important;margin:0 auto 10px!important}.overlay{z-index:90!important}.sheet{padding-bottom:110px!important}#sendOrder{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:95!important;min-height:54px!important}.appbar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(6,24,46,.97);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(245,197,24,.35)}.appbar a,.appbar button{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.appbar .ic{font-size:20px;line-height:1}.appbar .on{color:#f5c518}</style><style>.appbar{background:#171a0b!important;border-top:1px solid #d9c9a3!important}.appbar .on{color:#f3ead8!important}.card img,.thumb{max-height:210px!important}</style><style>html,body{background:var(--navy3)!important}</style><style>
 /* === Brisola showcase layout, Brisola identity === */
@@ -279,12 +255,6 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .ad-square.filled{border-style:solid;padding:0;overflow:hidden;position:relative;text-decoration:none}
 .ad-square.filled img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ad-square.filled .ad-title{position:absolute;left:0;right:0;bottom:0;background:rgba(44,48,22,.82);color:#fff;font-size:11.5px;font-weight:800;padding:4px 6px;line-height:1.4}
-.ads-admin-grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:721px){.ads-admin-grid{grid-template-columns:1fr 1fr}}
-.ad-slot{border:1.5px solid var(--line);border-radius:16px;padding:12px}
-.ad-slot h4{margin:0 0 10px;color:var(--gold2)}
-.ad-slot .ad-prev{width:110px;height:110px;border-radius:14px;object-fit:cover;display:none;border:1.5px solid var(--line)}
-.ad-slot .ad-empty{width:110px;height:110px;border-radius:14px;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-weight:800;text-align:center;padding:6px}
 .menu-backbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0 4px}
 .menu-backbar h2{font-size:24px;font-weight:900;color:#23260f}
 .backbtn{border:1.5px solid #d9c9a3;background:#fff;color:#23260f;border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
@@ -351,7 +321,6 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
 .site-footer .f-en{color:#d9c9a3!important}
 .site-footer nav a{color:#f7f1e3!important}
 .site-footer .f-note,.site-footer .version{color:#e8e2cf!important}
-.site-footer .adminlink{color:#e8e2cf;border-color:rgba(217,201,163,.5)}
 .rz-loc{padding:36px 16px 8px;background:#fff}
 .rz-loc-card{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 12px 32px rgba(35,38,15,.10)}
 .rz-loc-pin{width:58px;height:58px;border-radius:50%;background:#3a4120;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
@@ -365,7 +334,7 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
 <div class="rz-head">
   <div class="rz-row">
     <div class="rz-caps">
-      <button class="rz-cap" id="rzOffers"><span class="rz-off" data-i18n="offers">🎁 العروض</span><span class="rz-sep">|</span><span data-i18n="signin">تسجيل</span></button>
+      <button class="rz-cap" id="rzOffers"><span class="rz-off" data-i18n="offers">🎁 العروض</span></button>
       <button class="rz-cap" id="rzLang">EN 🌐</button>
     </div>
     <div class="rz-brand"><span id="rzName">بريسولا</span><button class="rz-back" id="rzBack" aria-label="رجوع">›</button></div>
@@ -493,7 +462,7 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
 <section class="gallery-sec" id="gallerySec">
   <div class="inner">
     <h2>من أطباقنا</h2>
-    <p class="gal-sub">أطباق حقيقية من منيو بريسولا — الصور تظهر هنا عند إضافتها من لوحة التحكم</p>
+    <p class="gal-sub">أطباق حقيقية من منيو بريسولا</p>
     <div class="gal-grid">
       <article class="gal-tile" data-tile="ريجاتوني بسكيولا"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>ريجاتوني بسكيولا</h3><div class="gt-price">40 ريال</div></div></article>
       <article class="gal-tile" data-tile="ريزوتو الزعفران"><img class="tile-img" style="display:none" alt=""><div class="gt-body"><h3>ريزوتو الزعفران</h3><div class="gt-price">39 ريال</div></div></article>
@@ -545,110 +514,12 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
       <a class="btn btn-ghost" href="tel:+966579818202">اتصال بالمطعم</a>
       <a class="btn btn-ghost" href="https://maps.app.goo.gl/k5JTNm5EjT7HiMeZ9?g_st=ac" target="_blank" rel="noopener">الموقع على الخريطة</a>
     </div>
-    <div style="margin-top:16px"><button class="adminlink" id="openAdmin">لوحة التحكم</button></div>
     <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#d9c9a3" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#b01e24" stroke-width="1" opacity=".7"/></svg>
     <div class="version">© 2026 بريسولا — جميع الحقوق محفوظة • منيو سريع — بريسولا</div>
   </div>
 </footer>
 
 
-<div class="overlay" id="adminOverlay">
-  <div class="sheet">
-    <h2>لوحة تحكم المنيو</h2><div id="adminCounters" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">👁 عدد الزوار: <b id="admin-vc-num">…</b></span><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">🧾 عدد الطلبات: <b id="admin-oc-num">…</b></span></div>
-    <p class="admin-note">عدّل الأصناف والأسعار والصور واضغط حفظ. أي تعديل تحفظه هنا بيتنشر أونلاين ويظهر لكل العملاء فورًا.</p>
-    <div id="adminLogin">
-      <div class="admin-form">
-        <input id="adminPin" inputmode="numeric" type="password" placeholder="رمز الدخول">
-        <button class="btn btn-gold" id="adminLoginBtn">دخول</button>
-      </div>
-    </div>
-    <div id="adminPanel" style="display:none">
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-        <span id="adminAuthState" style="font-size:14px;font-weight:700">النشر الأونلاين جاهز — أي حفظ يظهر للعملاء</span>
-        <button type="button" class="closebtn" id="adminPublish">نشر التعديلات أونلاين</button>
-      </div>
-      <div class="panel-tabs">
-        <button type="button" data-ptab="Items" class="on">🍽️ الأصناف</button>
-        <button type="button" data-ptab="Offers">🎁 العروض</button>
-        <button type="button" data-ptab="Ads">📢 الإعلانات</button>
-        <button type="button" data-ptab="Tools">🛠️ أدوات</button>
-      </div>
-</div>
-      <div class="panel-page" id="pageOffers" style="display:none">
-      <div class="offer-admin">
-        <h3>العروض</h3>
-        <div class="admin-form">
-          <input id="offerTitle" placeholder="عنوان العرض">
-          <textarea id="offerDesc" rows="2" placeholder="تفاصيل العرض (اختياري)"></textarea>
-          <input id="offerPrice" inputmode="decimal" placeholder="سعر العرض بالريال (اختياري)">
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <label for="offerImgFile" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px">إرفاق صورة العرض</label>
-            <input id="offerImgFile" type="file" accept="image/*" style="display:none">
-            <img id="offerImgPreview" class="admin-imgprev offer-prev" alt="معاينة صورة العرض">
-            <button type="button" class="closebtn" id="offerImgClear" style="display:none">حذف الصورة</button>
-          </div>
-          <div class="img-hint">📐 مقاس صورة العرض 4:5 طولي — أي صورة ترفعها بتتقص وتتظبط تلقائيًا على المقاس ده، والمعاينة اللي فوق دي شكلها النهائي في المنيو.</div>
-          <div style="display:flex;gap:10px">
-            <button class="btn btn-gold" id="offerSave" style="flex:1">إضافة عرض</button>
-            <button class="closebtn" id="offerNew">عرض جديد</button>
-          </div>
-        </div>
-        <div id="offerList"></div>
-      </div>
-      </div>
-      <div class="panel-page" id="pageItems">
-      <div class="admin-form">
-        <select id="adminCat"></select>
-        <input id="adminName" placeholder="اسم الصنف">
-        <textarea id="adminDesc" rows="2" placeholder="الوصف (اختياري)"></textarea>
-        <input id="adminPrice" inputmode="decimal" placeholder="السعر بالريال">
-        <input id="adminCal" inputmode="numeric" placeholder="السعرات (اختياري)">
-        <input id="adminImgUrl" placeholder="رابط صورة المنتج (اختياري)">
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <label for="adminImgFile" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px">اختر صورة من الجهاز</label>
-          <input id="adminImgFile" type="file" accept="image/*" style="display:none">
-          <img id="adminImgPreview" class="admin-imgprev" alt="معاينة صورة المنتج">
-          <button type="button" class="closebtn" id="adminImgClear" style="display:none">حذف الصورة</button>
-        </div>
-        <div class="img-hint">📐 مقاس صورة الصنف مربع 1:1 — أي صورة ترفعها بتتقص وتتظبط تلقائيًا على المقاس ده.</div>
-        <select id="adminSauce">
-          <option value="">بدون صوص</option>
-          <option value="bags">صوص أكياس</option>
-          <option value="tajin">صوص طواجن</option>
-        </select>
-        <label class="admin-check"><input id="adminToday" type="checkbox"> سعر اليوم (بدون سعر ثابت)</label>
-        <label class="admin-check"><input id="adminHot" type="checkbox"> الأكثر طلبًا</label>
-        <div style="display:flex;gap:10px">
-          <button class="btn btn-gold" id="adminSave" style="flex:1">حفظ الصنف</button>
-          <button class="closebtn" id="adminNew">صنف جديد</button>
-        </div>
-      </div>
-      <input id="adminSearch" class="admin-search" type="search" placeholder="🔍 ابحث عن صنف للتعديل… مثال: بيتزا">
-      <div class="admin-grid" id="adminList"></div>
-      </div>
-      <div class="panel-page" id="pageAds" style="display:none">
-      <h3>📢 الإعلانات</h3>
-      <p class="admin-note">الـ12 خانة اللي بتظهر في الرئيسية تحت «إعلانات». اختر خانة، ارفع صورة الإعلان (بتتقص مربعة 1:1 تلقائيًا والمعاينة هي الشكل النهائي)، واكتب عنوان ولينك اختياريين، واضغط حفظ — بيتنشر أونلاين فورًا لكل العملاء. اللينك ممكن يكون موقع أو واتساب (مثال: https://wa.me/9665xxxxxxxx).</p>
-      <div class="ads-admin-grid" id="adsAdminGrid"></div>
-      </div>
-      <div class="panel-page" id="pageTools" style="display:none">
-      <p class="admin-note">أدوات النسخ الاحتياطي: صدّر نسخة من المنيو قبل أي تعديل كبير، واستوردها لو حبيت ترجع لها.</p>
-      <div class="admin-tools">
-        <button id="adminExport">تصدير المنيو</button>
-        <label for="adminImport">استيراد منيو</label>
-        <input id="adminImport" type="file" accept="application/json" style="display:none">
-        <button id="adminReset">استرجاع الأصلي</button>
-      </div>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="closebtn" data-close="adminOverlay" style="flex:1">إغلاق — رجوع للمنيو</button>
-      <button class="closebtn" id="adminLogout" style="display:none;border-color:#ff8a8a;color:#ffd7d7">تسجيل خروج</button>
-    </div>
-  </div>
-</div>
-
-<button class="admin-fab" id="adminFab" type="button">⚙️ لوحة التحكم</button>
 
 <div class="toast" id="toast"></div>
 
@@ -698,13 +569,12 @@ const DEFAULT_OFFERS=[];
 function validOffers(a){return Array.isArray(a)&&a.every(o=>o&&o.id&&o.title)}
 function loadOffers(){try{const s=JSON.parse(localStorage.getItem(OFFERS_KEY)||"null");if(validOffers(s))return s}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_OFFERS))}
 let OFFERS=loadOffers();let OFFER_IMAGES={};try{OFFER_IMAGES=JSON.parse(localStorage.getItem(OFFER_IMAGES_KEY)||"{}")}catch(e){OFFER_IMAGES={}}
-let knownOfferImgNames=new Set(Object.keys(OFFER_IMAGES));
 function offerImgKey(id){return "__offer__:"+id}
 const ADS_KEY="brisola_ads_v1",AD_SLOTS=12;
 function emptyAds(){return Array.from({length:AD_SLOTS},()=>null)}
 function validAds(a){return Array.isArray(a)&&a.length===AD_SLOTS&&a.every(x=>x===null||(x&&typeof x==="object"))}
 function loadAds(){try{const s=JSON.parse(localStorage.getItem(ADS_KEY)||"null");if(validAds(s))return s}catch(e){}return emptyAds()}
-let ADS=loadAds();let AD_IMAGES={};let knownAdKeys=new Set();
+let ADS=loadAds();let AD_IMAGES={};
 function adImgKey(i){return "ad-slot-"+(i+1)}
 function adImg(a,i){return a?((AD_IMAGES[adImgKey(i)])||a.imgUrl||""):""}
 function adsMeta(){return ADS.map((a,i)=>a?{title:a.title||"",link:a.link||"",imgKey:AD_IMAGES[adImgKey(i)]?adImgKey(i):"",imgUrl:a.imgUrl||""}:null)}
@@ -712,37 +582,12 @@ function saveAdsLocal(){try{localStorage.setItem(ADS_KEY,JSON.stringify(adsMeta(
 function normAdLink(v){v=String(v||"").trim();if(!v)return "";if(/^\+?[\d\s-]{9,15}$/.test(v))return "https://wa.me/"+v.replace(/\D/g,"").replace(/^0/,"966");if(!/^https?:\/\//i.test(v))v="https://"+v;return v}
 function renderAds(){const g=document.getElementById("adsGrid");if(!g)return;const lang=document.documentElement.lang==="en";g.innerHTML=ADS.map((a,i)=>{const img=adImg(a,i);if(a&&(img||a.title)){const inner=`${img?`<img src="${escOffer(img)}" alt="${escOffer(a.title||"إعلان")}" loading="lazy" onerror="this.remove()">`:""}${a.title?`<span class="ad-title">${escOffer(a.title)}</span>`:""}`;const link=normAdLink(a.link);return link?`<a class="ad-square filled" href="${escOffer(link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="ad-square filled">${inner}</div>`}return `<div class="ad-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5 19 5v13l-12-3.5"/><path d="M9 15v4a2 2 0 0 0 4 0v-3"/></svg><span>${lang?"Ad space":"مساحة إعلانية"}</span></div>`}).join("")}
 function offerImg(o){return (o.imgKey&&OFFER_IMAGES[o.imgKey])||o.imgUrl||""}
-function offersForOnline(){return OFFERS.map(o=>({id:o.id,title:o.title,desc:o.desc||"",price:(o.price===""||o.price==null?null:Number(o.price)),imgKey:o.imgKey||"",imgUrl:o.imgUrl||""}))}
 function saveOffersLocal(){try{localStorage.setItem(OFFERS_KEY,JSON.stringify(OFFERS));localStorage.setItem(OFFER_IMAGES_KEY,JSON.stringify(OFFER_IMAGES))}catch(e){}}
 function escOffer(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const FIREBASE_CONFIG={apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"};
 const MENU_ID='brisola';
-let pubProof='';
-async function derivePubProof(pin){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('shahino-menu-v2:'+MENU_ID),iterations:210000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return false;try{pubProof=await derivePubProof(pin);if(!db||!auth||!await ensureAnon()){pubProof='';return false}await db.collection('publishProofs').doc(MENU_ID).set({pub:pubProof,uid:auth.currentUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});return true}catch(e){pubProof='';return false}}
-let db=null,auth=null,panelUnlocked=false,knownImgNames=new Set();
+let db=null,auth=null;
 try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth()}}catch(e){}
-function isAdmin(){return panelUnlocked}
-async function ensureAnon(){if(!auth)return false;if(auth.currentUser)return true;try{await auth.signInAnonymously();return true}catch(e){return false}}
-function menuForOnline(){return MENU.map(s=>({id:s.id,name:s.name,note:s.note||"",items:s.items.map(it=>{const c={...it};delete c.img;return c})}))}
-async function publishOnline(silent){
-  if(!db||!panelUnlocked||!pubProof)return false;
-  try{
-    if(!await ensureAnon())throw new Error('auth');
-    const now=firebase.firestore.FieldValue.serverTimestamp();
-    const batch=db.batch();
-    batch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
-    batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuForOnline()),offersJson:JSON.stringify(offersForOnline()),updatedAt:now});
-    MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection('brisolaImages').doc(encodeURIComponent(it.n));if(it.img){batch.set(ref,{name:it.n,img:it.img,updatedAt:now});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){batch.set(ref,{name:it.n,img:'',deleted:true,updatedAt:now});knownImgNames.delete(it.n)}}));
-    Object.keys(OFFER_IMAGES).forEach(k=>{batch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:OFFER_IMAGES[k],updatedAt:now});knownOfferImgNames.add(k)});knownOfferImgNames.forEach(k=>{if(!OFFER_IMAGES[k])batch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:'',deleted:true,updatedAt:now})});
-    batch.set(db.collection('brisolaImages').doc(encodeURIComponent('ads-meta')),{name:'ads-meta',img:JSON.stringify(adsMeta()),updatedAt:now});
-    for(let i=0;i<AD_SLOTS;i++){const k=adImgKey(i);const ref=db.collection('brisolaImages').doc(encodeURIComponent(k));if(AD_IMAGES[k]){batch.set(ref,{name:k,img:AD_IMAGES[k],updatedAt:now});knownAdKeys.add(k)}else if(knownAdKeys.has(k)){batch.set(ref,{name:k,img:'',deleted:true,updatedAt:now});knownAdKeys.delete(k)}}
-    await batch.commit();
-    try{localStorage.removeItem('brisola_pending_publish')}catch(e){}
-    if(!silent)toast("تم النشر أونلاين — ظاهر للعملاء الآن");
-    return true;
-  }catch(e){if(!silent)toast("تعذر النشر أونلاين — جرّب تاني");return false}
-}
 async function loadOnline(){
   if(!db)return;
   try{
@@ -758,12 +603,7 @@ async function loadOnline(){
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
     MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();saveAdsLocal();renderAds();
     rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();
-    if(document.getElementById("adminPanel").style.display==="block")renderAdmin();
   }catch(e){}
-}
-function updateAdminAuthUI(){
-  const el=document.getElementById("adminAuthState");if(!el)return;
-  el.textContent="النشر الأونلاين جاهز — أي حفظ يظهر للعملاء";
 }
 
 let ALL={};
@@ -773,7 +613,6 @@ let cart={}; try{cart=JSON.parse(localStorage.getItem("brisola_cart")||"{}")}cat
 function pruneCart(){Object.keys(cart).forEach(k=>{if(!ALL[k.split("|")[0]])delete cart[k]})}
 pruneCart();
 window.brisolaGetMenu=()=>MENU;
-window.brisolaSetMenu=(m)=>{if(!validMenu(m))return false;MENU=stripRemoved(m);localStorage.setItem(MENU_KEY,JSON.stringify(MENU));rebuildAll();pruneCart();saveCart();renderCats();renderMenu();if(document.getElementById("adminPanel").style.display==="block")renderAdmin();return true};
 const $=id=>document.getElementById(id);
 const money=v=>v+" ريال";
 function keyOf(n,sauce){return sauce?n+"|"+sauce:n}
@@ -820,137 +659,6 @@ $("search").addEventListener("input",e=>{
   $("noresult").style.display=any?"none":"block";
 });
 
-let adminEdit=null;
-let adminImgData="";
-function setAdminImg(v){adminImgData=v||"";const pv=$("adminImgPreview");if(adminImgData){pv.src=adminImgData;pv.style.display="block";$("adminImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("adminImgClear").style.display="none"}}
-$("adminImgUrl").addEventListener("input",e=>setAdminImg(e.target.value.trim()));
-$("adminImgClear").onclick=()=>{$("adminImgUrl").value="";$("adminImgFile").value="";setAdminImg("")};
-function cropImageFile(f,tw,th,q,cb){
-  const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{
-    const target=tw/th;let sw=im.width,sh=im.height,sx=0,sy=0;
-    if(sw/sh>target){const nw=Math.round(sh*target);sx=Math.round((sw-nw)/2);sw=nw}
-    else{const nh=Math.round(sw/target);sy=Math.round((sh-nh)/2);sh=nh}
-    const ow=Math.min(tw,sw),oh=Math.round(ow/target);
-    const cv=document.createElement("canvas");cv.width=ow;cv.height=oh;
-    cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,ow,oh);
-    URL.revokeObjectURL(url);cb(cv.toDataURL("image/jpeg",q));
-  };
-  im.onerror=()=>{URL.revokeObjectURL(url);toast("تعذر قراءة الصورة")};
-  im.src=url;
-}
-$("adminImgFile").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;
-  cropImageFile(f,720,720,.78,data=>{$("adminImgUrl").value="";setAdminImg(data);toast("تم تجهيز الصورة على مقاس الصنف — اضغط حفظ الصنف")});
-});
-function saveMenu(){try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){toast("مساحة الحفظ ممتلئة — جرّب صورة أصغر أو صدّر المنيو");return}saveOffersLocal();rebuildAll();pruneCart();saveCart();renderCats();renderOffers();renderMenu();renderAdmin();try{localStorage.setItem("brisola_pending_publish","1")}catch(e){}if(panelUnlocked)publishOnline(false)}
-function adminCatOptions(){
-  $("adminCat").innerHTML=MENU.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
-}
-function clearAdminForm(){adminEdit=null;$("adminName").value="";$("adminDesc").value="";$("adminPrice").value="";$("adminCal").value="";$("adminSauce").value="";$("adminToday").checked=false;$("adminHot").checked=false;$("adminImgUrl").value="";$("adminImgFile").value="";setAdminImg("")}
-let offerEditId=null,offerImgData="",offerImgCleared=false;
-function showOfferPreview(src){const pv=$("offerImgPreview");if(src){pv.src=src;pv.style.display="block";$("offerImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("offerImgClear").style.display="none"}}
-function clearOfferForm(){offerEditId=null;offerImgData="";offerImgCleared=false;$("offerTitle").value="";$("offerDesc").value="";$("offerPrice").value="";$("offerImgFile").value="";showOfferPreview("");$("offerSave").textContent="إضافة عرض"}
-function renderAdminOffers(){const box=$("offerList");if(!box)return;box.innerHTML=OFFERS.length?OFFERS.map(o=>{const img=offerImg(o);return `<div class="offer-row"><div style="display:flex;gap:10px;align-items:center">${img?`<img class="offer-thumb" src="${escOffer(img)}" alt="">`:""}<div><b>${escOffer(o.title)}</b><div style="font-size:13px;color:var(--muted)">${o.price==null?"بدون سعر":Number(o.price)+" ريال"}</div></div></div><div class="admin-actions"><button data-oedit="${escOffer(o.id)}">تعديل</button><button class="danger" data-odel="${escOffer(o.id)}">حذف</button></div></div>`}).join(""):`<div style="font-size:14px;color:var(--muted);margin-top:8px">لا توجد عروض بعد.</div>`;document.querySelectorAll("[data-oedit]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.oedit);if(!o)return;offerEditId=o.id;offerImgData="";offerImgCleared=false;$("offerTitle").value=o.title;$("offerDesc").value=o.desc||"";$("offerPrice").value=o.price==null?"":o.price;$("offerImgFile").value="";showOfferPreview(offerImg(o));$("offerSave").textContent="حفظ العرض";$("offerTitle").scrollIntoView({behavior:"smooth",block:"center"});$("offerTitle").focus()});document.querySelectorAll("[data-odel]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.odel);if(!o||!confirm("حذف عرض: "+o.title+"؟"))return;if(o.imgKey)delete OFFER_IMAGES[o.imgKey];OFFERS=OFFERS.filter(x=>x.id!==o.id);clearOfferForm();saveMenu();toast("تم حذف العرض")})}
-$("offerImgClear").onclick=()=>{$("offerImgFile").value="";offerImgData="";offerImgCleared=true;showOfferPreview("")};
-$("offerImgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;cropImageFile(f,800,1000,.82,data=>{offerImgData=data;offerImgCleared=false;showOfferPreview(offerImgData);toast("تم تجهيز صورة العرض على مقاس 4:5")})});
-$("offerNew").onclick=()=>clearOfferForm();
-$("offerSave").onclick=()=>{const title=$("offerTitle").value.trim();if(!title){toast("اكتب عنوان العرض");return}const pv=$("offerPrice").value.trim();const price=pv===""?null:Number(pv);if(pv!==""&&(!isFinite(price)||price<0)){toast("سعر العرض غير صحيح");return}const id=offerEditId||("offer-"+Date.now().toString(36));const old=OFFERS.find(x=>x.id===id);let imgKey=old?old.imgKey||"":"",imgUrl=old?old.imgUrl||"":"";if(offerImgData){imgKey=offerImgKey(id);OFFER_IMAGES[imgKey]=offerImgData;imgUrl=""}else if(offerImgCleared){if(imgKey)delete OFFER_IMAGES[imgKey];imgKey="";imgUrl=""}const o={id,title,desc:$("offerDesc").value.trim(),price,imgKey,imgUrl};if(old)OFFERS=OFFERS.map(x=>x.id===id?o:x);else OFFERS.unshift(o);clearOfferForm();saveMenu();toast("تم حفظ العرض")};
-let adDraftImg={};
-function renderAdminAds(){const box=document.getElementById("adsAdminGrid");if(!box)return;box.innerHTML=ADS.map((a,i)=>{const img=adDraftImg[i]!==undefined?adDraftImg[i]:adImg(a,i);return `<div class="ad-slot"><h4>خانة ${i+1}${a?" — فيها إعلان":" — فاضية"}</h4><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">${img?`<img class="ad-prev" style="display:block" src="${escOffer(img)}" alt="معاينة الإعلان">`:`<div class="ad-empty">مساحة إعلانية</div>`}<div style="flex:1;min-width:180px" class="admin-form"><input id="adTitle${i}" placeholder="عنوان الإعلان (اختياري)" value="${escOffer(a?a.title||"":"")}"><input id="adLink${i}" placeholder="لينك الإعلان أو رقم واتساب (اختياري)" value="${escOffer(a?a.link||"":"")}"><label for="adFile${i}" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px;text-align:center">📷 ارفع صورة الإعلان</label><input id="adFile${i}" type="file" accept="image/*" style="display:none"></div></div><div style="display:flex;gap:10px;margin-top:10px"><button class="btn btn-gold" data-adsave="${i}" style="flex:1">حفظ ونشر الإعلان</button>${a?`<button class="closebtn" data-addel="${i}" style="border-color:#ff8a8a;color:#ffd7d7">مسح الإعلان</button>`:""}</div></div>`}).join("");
-  ADS.forEach((a,i)=>{const f=document.getElementById("adFile"+i);if(f)f.addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;cropImageFile(file,720,720,.8,data=>{adDraftImg[i]=data;renderAdminAds();toast("تم تجهيز صورة الإعلان مربعة — اضغط حفظ ونشر")})})});
-  document.querySelectorAll("[data-adsave]").forEach(b=>b.onclick=()=>{const i=+b.dataset.adsave;const title=document.getElementById("adTitle"+i).value.trim();const link=document.getElementById("adLink"+i).value.trim();const hasImg=adDraftImg[i]!==undefined?!!adDraftImg[i]:!!adImg(ADS[i],i);if(!hasImg&&!title){toast("ارفع صورة الإعلان أو اكتب عنوانه على الأقل");return}if(adDraftImg[i])AD_IMAGES[adImgKey(i)]=adDraftImg[i];delete adDraftImg[i];ADS[i]={title,link,imgUrl:(ADS[i]&&ADS[i].imgUrl&&!AD_IMAGES[adImgKey(i)])?ADS[i].imgUrl:""};saveAdsLocal();renderAds();renderAdminAds();saveMenu();toast("تم نشر الإعلان في خانة "+(i+1))});
-  document.querySelectorAll("[data-addel]").forEach(b=>b.onclick=()=>{const i=+b.dataset.addel;if(!confirm("مسح إعلان خانة "+(i+1)+"؟ هترجع مساحة إعلانية فاضية."))return;delete AD_IMAGES[adImgKey(i)];delete adDraftImg[i];ADS[i]=null;saveAdsLocal();renderAds();renderAdminAds();saveMenu();toast("تم مسح الإعلان")});
-}
-function renderAdmin(){
-  adminCatOptions();renderAdminOffers();renderAdminAds();
-  $("adminList").innerHTML=MENU.map(s=>`<div><b style="color:var(--gold2)">${s.name}</b><div class="admin-grid" style="margin-top:8px">${s.items.map((it,i)=>`<div class="admin-row"><div>${it.img?`<img class="admin-thumb" src="${it.img}" alt="">`:""}<b>${it.n}</b><small>${it.p===null?"سعر اليوم":it.p+" ريال"}${it.c?" — "+it.c+" سعرة":""}</small></div><div class="admin-actions"><button data-aedit="${s.id}:${i}">تعديل</button><button class="danger" data-adel="${s.id}:${i}">حذف</button></div></div>`).join("")}</div></div>`).join("");
-  document.querySelectorAll("[data-aedit]").forEach(b=>b.onclick=()=>{
-    const[cid,idx]=b.dataset.aedit.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];adminEdit={cid,idx:+idx};
-    $("adminCat").value=cid;$("adminName").value=it.n;$("adminImgUrl").value=(it.img&&it.img.startsWith("http"))?it.img:"";setAdminImg(it.img||"");$("adminDesc").value=it.d||"";$("adminPrice").value=it.p===null?"":it.p;$("adminCal").value=it.c||"";$("adminSauce").value=it.sauce||"";$("adminToday").checked=it.p===null;$("adminHot").checked=!!it.hot;
-    $("adminName").scrollIntoView({behavior:"smooth",block:"center"});$("adminName").focus();
-  });
-  document.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>{
-    const[cid,idx]=b.dataset.adel.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];
-    if(!confirm("حذف صنف: "+it.n+"؟"))return;
-    s.items.splice(+idx,1);clearAdminForm();saveMenu();toast("تم حذف الصنف");
-  });
-  applyAdminFilter();
-}
-$("openAdmin").onclick=()=>{$("adminOverlay").classList.add("open")};
-$("adminLoginBtn").onclick=async()=>{
-  if(!await verifyPin($("adminPin").value)){toast("رمز الدخول غير صحيح");return}
-  panelUnlocked=true;
-  try{localStorage.setItem('brisola_panel_proof',pubProof)}catch(e){}
-  panelUI();
-  ensureAnon().then(()=>{let pend=false;try{pend=localStorage.getItem("brisola_pending_publish")==="1"}catch(e){}if(pend)publishOnline(false)});
-};
-function panelUI(){
-  $("adminLogin").style.display=panelUnlocked?"none":"block";
-  $("adminPanel").style.display=panelUnlocked?"block":"none";
-  $("adminFab").classList.toggle("show",panelUnlocked);
-  $("adminLogout").style.display=panelUnlocked?"block":"none";
-  if(panelUnlocked){renderAdmin();updateAdminAuthUI()}
-}
-function lockPanel(){
-  panelUnlocked=false;pubProof='';
-  try{localStorage.removeItem('brisola_panel_proof')}catch(e){}
-  $("adminPin").value='';panelUI();
-  $("adminOverlay").classList.remove("open");
-  toast("تم تسجيل الخروج من لوحة التحكم");
-}
-$("adminLogout").onclick=lockPanel;
-$("adminFab").onclick=()=>{$("adminOverlay").classList.toggle("open")};
-async function restorePanel(){
-  let saved='';try{saved=localStorage.getItem('brisola_panel_proof')||''}catch(e){}
-  if(!saved)return;
-  pubProof=saved;
-  try{
-    if(!db||!auth||!await ensureAnon())throw new Error('auth');
-    await db.collection('publishProofs').doc(MENU_ID).set({pub:pubProof,uid:auth.currentUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-    panelUnlocked=true;panelUI();
-  }catch(e){pubProof='';panelUnlocked=false;try{localStorage.removeItem('brisola_panel_proof')}catch(_){}panelUI()}
-}
-restorePanel();
-document.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-ptab]").forEach(x=>x.classList.toggle("on",x===b));
-  ["Offers","Items","Ads","Tools"].forEach(k=>$("page"+k).style.display=(b.dataset.ptab===k)?"block":"none");
-});
-function applyAdminFilter(){
-  const q=($("adminSearch").value||"").trim();
-  document.querySelectorAll("#adminList > div").forEach(sec=>{
-    let any=false;
-    sec.querySelectorAll(".admin-row").forEach(r=>{const vis=!q||r.textContent.includes(q);r.style.display=vis?"grid":"none";if(vis)any=true});
-    sec.style.display=any?"block":"none";
-  });
-}
-$("adminSearch").addEventListener("input",applyAdminFilter);
-$("adminNew").onclick=clearAdminForm;
-$("adminPublish").onclick=()=>{publishOnline(false)};
-$("adminSave").onclick=()=>{
-  const cid=$("adminCat").value;const s=MENU.find(x=>x.id===cid);if(!s)return;
-  const name=$("adminName").value.trim();if(!name){toast("اكتب اسم الصنف");$("adminName").focus();return}
-  const today=$("adminToday").checked;
-  const price=today?null:Number($("adminPrice").value);
-  if(!today&&(!price||price<=0)){toast("اكتب سعرًا صحيحًا أو اختر سعر اليوم");$("adminPrice").focus();return}
-  const item={n:name,d:$("adminDesc").value.trim(),p:price,c:$("adminCal").value?Number($("adminCal").value):null};
-  if($("adminSauce").value)item.sauce=$("adminSauce").value;
-  if($("adminHot").checked)item.hot=1;
-  if(adminImgData)item.img=adminImgData;
-  const dup=MENU.some(sec=>sec.items.some((it,i)=>it.n===name&&!(adminEdit&&adminEdit.cid===sec.id&&adminEdit.idx===i)));
-  if(dup){toast("يوجد صنف بنفس الاسم");return}
-  if(adminEdit&&adminEdit.cid===cid){s.items[adminEdit.idx]=item}
-  else{if(adminEdit){const old=MENU.find(x=>x.id===adminEdit.cid);old.items.splice(adminEdit.idx,1)}s.items.push(item)}clearAdminForm();saveMenu();toast("تم حفظ الصنف");
-};
-$("adminReset").onclick=()=>{if(!confirm("استرجاع المنيو الأصلي وحذف التعديلات؟"))return;localStorage.removeItem(MENU_KEY);MENU=loadMenu();clearAdminForm();saveMenu();toast("تم استرجاع المنيو الأصلي")};
-$("adminExport").onclick=()=>{
-  const blob=new Blob([JSON.stringify(MENU,null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="brisola-menu.json";a.click();URL.revokeObjectURL(a.href);
-};
-$("adminImport").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{const data=JSON.parse(t);if(!validMenu(data))throw new Error("bad");MENU=stripRemoved(data);clearAdminForm();saveMenu();toast("تم استيراد المنيو")}).catch(()=>toast("ملف المنيو غير صالح"));
-});
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="inline-block"});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}};
@@ -1000,7 +708,7 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
 
 <!-- shahino-visitor-order-counters -->
 
-<script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-brisola',ordersKey='shahino-apps-2026-brisola-orders',c=false;function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-brisola').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('admin-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}}).catch(function(){});function refreshOrders(){fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){})}refreshOrders();setInterval(refreshOrders,5000);var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
+<script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-brisola',c=false;try{c=localStorage.getItem(K)==='1'}catch(e){}if(c)return;fetch('https://countapi.mileshilliard.com/api/v1/hit/shahino-apps-2026-brisola').then(function(){try{localStorage.setItem(K,'1')}catch(e){}}).catch(function(){})})();</script>
 
 <script>/* brisola-split-preview-20261216 */
 (function(){
@@ -1063,8 +771,8 @@ const RZ_CAT_EN={"breakfast": "Breakfast Menu", "appetizers": "Soups & Appetizer
 const RZ_EN={"ساندويتش حلومي": "Halloumi Sandwich", "ساندويتش تونة": "Tuna Sandwich", "ساندويتش دجاج": "Chicken Sandwich", "ساندويتش تركي مدخن": "Smoked Turkey Sandwich", "ساندويتش روست بيف": "Roast Beef Sandwich", "سكرامبل أفوكادو": "Scrambled Eggs & Avocado", "بيض بروسكيتا": "Egg Bruschetta", "بيض ترافل": "Truffle Eggs", "أومليت فرنسي": "French Omelette", "منقوشة لبنة": "Labneh Manakish", "منقوشة لبنة وزعتر": "Labneh & Zatar Manakish", "منقوشة بوراتا وبيستو": "Burrata & Pesto Manakish", "منقوشة بوراتا وتوت": "Burrata & Berries Manakish", "براد شاي": "Tea Pot", "كوب شاي": "Tea Cup", "شوربة بريسولا ماشروم": "Brisola Mushroom Soup", "أصابع موزاريلا": "Mozzarella Sticks", "ارنشينو بورشيني": "Porcini Arancino", "فرنش فرايز": "French Fries", "تشيز فرايز": "Cheese Fries", "بريسولا سلاط بوراتا": "Brisola Burrata Salad", "سيزار سلاط": "Caesar Salad", "فنسيا سلاط": "Venezia Salad", "تشيكن سيزار سلاط": "Chicken Caesar Salad", "ريزوتو ترافل ماشروم": "Truffle Mushroom Risotto", "ريزوتو الزعفران": "Saffron Risotto", "إضافة دجاج للريزوتو": "Add Chicken to Risotto", "إضافة جمبري للريزوتو": "Add Shrimp to Risotto", "فوتتشيني ألفريدو": "Fettuccine Alfredo", "ريجاتوني بسكيولا": "Rigatoni Boscaiola", "فرتو دي ماري": "Frutti di Mare", "بيستو": "Pesto Pasta", "ريجاتوني لنشينرا": "Rigatoni Lincinera", "مرينار ريجاتوني": "Marinara Rigatoni", "إضافة دجاج للباستا": "Add Chicken to Pasta", "إضافة جمبري للباستا": "Add Shrimp to Pasta", "بيتزا بريسولا": "Brisola Pizza", "مارغريتا نوبوليتانا": "Margherita Napoletana", "ترافل بيتزا": "Truffle Pizza", "فيجيتالي": "Vegetale Pizza", "بيتزا جبنة البوراتا": "Burrata Cheese Pizza", "بيستو بيتزا": "Pesto Pizza", "بيتزا الأجبان الأربعة": "Four Cheese Pizza", "بيبروني بيتزا": "Pepperoni Pizza", "هوت بريسولا بيتزا": "Hot Brisola Pizza", "عصير برتقال طازج": "Fresh Orange Juice", "بيبسي": "Pepsi", "بيبسي لايت": "Pepsi Light", "سبرايت": "Sprite", "مياه غازية": "Sparkling Water", "مياه": "Water"};
 const RZ_DESC_EN={"شوربة الماشروم الغنية بالكريمة مع قطع الدجاج الطرية ممزوجة بنكهة الفطر الطازج والتوابل الخفيفة بقوام كريمي وغني": "Rich creamy mushroom soup with tender chicken pieces, fresh mushroom flavor and light spices", "جبنة موزاريلا مقلي مقدم بالطريقة الإيطال": "Fried mozzarella served the Italian way", "جبنة موزاريلا مقلي مقدم بالطريقة الإيطالية": "Fried mozzarella served the Italian way", "كرات الريزوتو مع الجبنة والماشروم والأعشاب الإيطالية": "Risotto balls with cheese, mushroom and Italian herbs", "بطاطس مقلية ذهبية ومقرمشة من الخارج، طرية من الداخل، تُقدّم ساخنة لتستمتع بمذاقها اللذيذ": "Golden fries, crispy outside and soft inside, served hot", "بطاطس مقلية ذهبية ومقرمشة، مغطاة بصلصة الجبن الكريمية الغنية لتجربة مليئة بالنكهة واللذة": "Golden crispy fries covered with rich creamy cheese sauce", "جبنة البوراتا الطازجة مع سلطة الطماطم الكرزية وصوص البلسميك والأعشاب الإيطالية مع مزيج من الفواكه": "Fresh burrata with cherry tomato salad, balsamic sauce, Italian herbs and mixed fruits", "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر": "The famous Caesar salad with romaine lettuce, parmesan and Caesar sauce", "سلطة مكونة من خس الرومانو وأوراق الجرجير مع الطماطم الكرزية ممزوجة بصوص سلنترو": "Romaine lettuce and arugula with cherry tomatoes in cilantro sauce", "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر مع قطعة الدجاج المشوي على الفحم": "Caesar salad with romaine, parmesan, Caesar sauce and charcoal-grilled chicken", "الأرز الشهير من إقليم أربوريو الإيطالية المحضر مع كريمة الترافل والفطر الشيتاكي المزين بشرائح الكمأة الإيطالية": "Arborio rice with truffle cream and shiitake mushroom, topped with Italian truffle slices", "بكريمة الزعفران نقدم لكم الأرز الإيطالي الشهير بالزعفران": "Italian saffron rice with saffron cream", "باستا فوتوتشيني بصلصة ألفريدو الكريمية الغنية مع جبنة البارميزان ولمسة زبدة ناعمة": "Fettuccine in rich creamy Alfredo sauce with parmesan and a touch of butter", "باستا الريجاتوني بصوص الكريمة الإيطالي اللذيذ مع جبنة البارميزان والأعشاب الإيطالية مضافاً لها السندرايت توميتو والبيف بيكون": "Rigatoni in Italian cream sauce with parmesan, Italian herbs, sun-dried tomato and beef bacon", "باستا اللاجويني مع الجمبري والكالاماري وبلح البحر بصلصة الطماطم الغنية بالأعشاب الإيطالية وجبنة البارميزان": "Linguine with shrimp, calamari and mussels in tomato sauce with Italian herbs and parmesan", "باستا فوتوتشيني مع صوص الريحان وجبنة البارميزان وبذور اليقطين": "Fettuccine with basil pesto sauce, parmesan and pumpkin seeds", "باستا ريجاتوني المكس صوص (وايت صوص والبنك صوص) صوص الكريمة مع صوص الطماطم الممكس مع الزبدة الناعمة الكريمية وجبنة البارميزان": "Rigatoni with mixed white and pink sauces, creamy butter and parmesan", "باستا ريجاتوني مع صوص الطماطم البنكي والأعشاب الإيطالية الغنية وجبنة البارميزان": "Rigatoni with pink tomato sauce, Italian herbs and parmesan", "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش": "Luxurious cream sauce with tender chicken, green and black olives and ranch drizzle", "بيتزا مارغريتا الشهيرة على الطريقة النابولية مع صوص طماطم سان مارزانو الإيطالي مع أجود أنواع الموزاريلا الإيطالية": "Neapolitan Margherita with San Marzano tomato sauce and fine Italian mozzarella", "صوص كريمة الترافل، شرائح الكمأة الإيطالية مع رشة من زيت الترافل مع خليط الفطر الفاخر": "Truffle cream sauce, Italian truffle slices, truffle oil and premium mushroom mix", "بيتزا نباتية بخضار مشوية طازجة مع صلصة الطماطم والموزاريلا": "Vegetarian pizza with fresh grilled vegetables, tomato sauce and mozzarella", "بيتزا نابولية تقليدية مع صوص الطماطم وجبنة البوراتا الإيطالية": "Traditional Neapolitan pizza with tomato sauce and Italian burrata", "بيتزا نابولية محضرة من صلصة البيستو والريحان مع جبنة الموزاريلا": "Neapolitan pizza with pesto basil sauce and mozzarella", "بيتزا محضرة من الصلصة البيضاء مع مزيج من جبنة الموزاريلا وجبنة القورقونزولا والامنتال وجبنة الماعز مزينة بأوراق الجرجير": "White sauce pizza with mozzarella, gorgonzola, emmental and goat cheese, topped with arugula", "شرائح بيبروني رقيقة مع صلصة طماطم وجبنة موزاريلا وأوراق الأوريغانو": "Thin pepperoni slices with tomato sauce, mozzarella and oregano leaves", "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش مع الصوص الحار": "Luxurious cream sauce with tender chicken, olives, ranch and hot sauce", "طبقات كريمية من الماسكاربوني وبسكويت القهوة يعلوها لمسة من الكاكاو الفاخر": "Creamy mascarpone layers with coffee biscuits and a touch of fine cocoa"};
 let RZ_LANG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("brisola_lang")||"ar";
-const RZ_T={ar:{offers:"🎁 العروض",signin:"تسجيل",search:"بحث",kcal:"سعرة",today:"سعر اليوم",sar:"ريال",nooffers:"لا توجد عروض حاليًا",name:"بريسولا",choose:"اختر المنيو",bf:"منيو الفطار",bfSub:"ساندويتشات إيطالية، أطباق بيض، مناقيش، وشاي إيطالي",bfOpen:"افتح منيو الفطار ←",main:"منيو الأساسي",mainSub:"شوربة ومقبلات، سلطات، ريزوتو، باستا، بيتزا، ومشروبات",mainOpen:"افتح منيو الأساسي ←",ads:"إعلانات",adSpace:"مساحة إعلانية",back:"→ رجوع لاختيار المنيو",toMain:"روح لمنيو الأساسي",toBf:"روح لمنيو الفطار",item:"صنف",cats:"أقسام",hot:"الأكثر طلبًا ⭐"},
-en:{offers:"🎁 Offers",signin:"Sign in",search:"Search",kcal:"kcal",today:"Today's price",sar:"SAR",nooffers:"No offers right now",name:"Brisola",choose:"Choose the menu",bf:"Breakfast Menu",bfSub:"Italian sandwiches, egg dishes, manakish, and Italian tea",bfOpen:"Open breakfast menu →",main:"Main Menu",mainSub:"Soups & appetizers, salads, risotto, pasta, pizza, and drinks",mainOpen:"Open main menu →",ads:"Ads",adSpace:"Ad space",back:"← Back to menu choice",toMain:"Go to main menu",toBf:"Go to breakfast menu",item:"items",cats:"categories",hot:"Most ordered ⭐"}};
+const RZ_T={ar:{offers:"🎁 العروض",search:"بحث",kcal:"سعرة",today:"سعر اليوم",sar:"ريال",nooffers:"لا توجد عروض حاليًا",name:"بريسولا",choose:"اختر المنيو",bf:"منيو الفطار",bfSub:"ساندويتشات إيطالية، أطباق بيض، مناقيش، وشاي إيطالي",bfOpen:"افتح منيو الفطار ←",main:"منيو الأساسي",mainSub:"شوربة ومقبلات، سلطات، ريزوتو، باستا، بيتزا، ومشروبات",mainOpen:"افتح منيو الأساسي ←",ads:"إعلانات",adSpace:"مساحة إعلانية",back:"→ رجوع لاختيار المنيو",toMain:"روح لمنيو الأساسي",toBf:"روح لمنيو الفطار",item:"صنف",cats:"أقسام",hot:"الأكثر طلبًا ⭐"},
+en:{offers:"🎁 Offers",search:"Search",kcal:"kcal",today:"Today's price",sar:"SAR",nooffers:"No offers right now",name:"Brisola",choose:"Choose the menu",bf:"Breakfast Menu",bfSub:"Italian sandwiches, egg dishes, manakish, and Italian tea",bfOpen:"Open breakfast menu →",main:"Main Menu",mainSub:"Soups & appetizers, salads, risotto, pasta, pizza, and drinks",mainOpen:"Open main menu →",ads:"Ads",adSpace:"Ad space",back:"← Back to menu choice",toMain:"Go to main menu",toBf:"Go to breakfast menu",item:"items",cats:"categories",hot:"Most ordered ⭐"}};
 function rzName(it){return RZ_LANG==="en"?(RZ_EN[it.n]||it.n):it.n}
 function rzSub(it){
   if(RZ_LANG==="en"){
@@ -1121,7 +829,6 @@ function rzApply(){
   document.getElementById("rzName").textContent=RZ_T[RZ_LANG].name;
   document.getElementById("rzLang").textContent=RZ_LANG==="en"?"AR 🌐":"EN 🌐";
   document.querySelector('[data-i18n="offers"]').textContent=RZ_T[RZ_LANG].offers;
-  document.querySelector('[data-i18n="signin"]').textContent=RZ_T[RZ_LANG].signin;
   $("search").placeholder=RZ_T[RZ_LANG].search;
   var _lt=document.getElementById("locTitle"),_la=document.getElementById("locAddr"),_lb=document.getElementById("locBtn");
   if(_lt)_lt.textContent=RZ_LANG==="en"?"Our Location":"موقعنا";
@@ -1134,8 +841,7 @@ document.getElementById("rzLang").onclick=function(){RZ_LANG=RZ_LANG==="en"?"ar"
 document.getElementById("rzBack").onclick=function(){if(document.body.dataset.view&&document.body.dataset.view!=="home"&&window.brisolaGoHome){window.brisolaGoHome()}else{window.scrollTo({top:0,behavior:"smooth"})}};
 document.getElementById("rzOffers").onclick=function(e){
   const list=OFFERS.filter(function(o){return o&&o.title});
-  if(e.target.closest('[data-i18n="signin"]')){document.getElementById("adminOverlay").classList.add("open")}
-  else if(list.length){if(window.brisolaOpenMenu)window.brisolaOpenMenu("main");setTimeout(function(){document.getElementById("offersSec").scrollIntoView({behavior:"smooth"})},350)}
+  if(list.length){if(window.brisolaOpenMenu)window.brisolaOpenMenu("main");setTimeout(function(){document.getElementById("offersSec").scrollIntoView({behavior:"smooth"})},350)}
   else{toast(RZ_T[RZ_LANG].nooffers)}
 };
 rzApply();
