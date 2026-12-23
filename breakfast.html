@@ -369,7 +369,7 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
   <h1>مذاق إيطاليا<br><span>في أبها</span></h1>
   <p class="hero-sub">بريسولا — باستا وبيتزا وريزوتو وسلطات على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية. تصفح المنيو والأسعار.</p>
   <div class="hero-actions">
-    <a class="btn btn-gold" href="#menuHome">تفقد القائمة</a>
+    <a class="btn btn-gold" id="heroMenuBtn" href="#menuSec">تفقد القائمة</a>
     <a class="hero-link" href="#about">من نحن ←</a>
     <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
   </div>
@@ -768,9 +768,10 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
   document.getElementById('openMain').onclick=function(){setView('main',true)};
   document.getElementById('backHome').onclick=function(){location.href='index.html'};
   document.getElementById('switchMenu').onclick=function(){location.href='index.html#main'};
-  document.querySelectorAll('a[href="#menuSec"],a[href="#menu"]').forEach(function(a){
+  document.querySelectorAll('a[href="#menuSec"]:not(#heroMenuBtn),a[href="#menu"]').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();location.href='index.html'});
   });
+  document.getElementById('heroMenuBtn').addEventListener('click',function(e){e.preventDefault();var target=document.getElementById('menuSec');if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-64,behavior:'smooth'});});
   document.querySelectorAll('a[href="#top"]').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();location.href='index.html'});
   });
