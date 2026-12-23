@@ -658,7 +658,7 @@ $("search").addEventListener("input",e=>{
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="inline-block"});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}};
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if("serviceWorker" in navigator){var _hadSWController=!!navigator.serviceWorker.controller,_swReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!_hadSWController||_swReloaded)return;_swReloaded=true;location.reload()});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")r.update()})}).catch(()=>{})}
 renderCats();renderOffers();renderMenu();renderAds();loadOnline();
 </script>
 <script>
