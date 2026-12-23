@@ -293,9 +293,6 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .switchbtn{border:none;background:#b01e24;color:#fff;border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
 body[data-view="home"] #menuPreview,body[data-view="home"] #menuSec,body[data-view="home"] #gallerySec{display:none!important}
 body[data-view="breakfast"] #menuPreview,body[data-view="breakfast"] #gallerySec,body[data-view="breakfast"] #menuHome{display:none!important}
-.bf-poster{display:none;margin:16px 0 8px}
-body[data-view="breakfast"] .bf-poster{display:block}
-.bf-poster img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid #e3d5ae;box-shadow:0 10px 28px rgba(35,38,15,.14)}
 body[data-view="main"] #menuPreview,body[data-view="main"] #menuHome{display:none!important}
 @media(min-width:721px) and (max-width:1180px){.appbar,.bottom-actions{display:none!important}}
 </style>
@@ -470,7 +467,6 @@ body>*:not(#adminOverlay):not(#toast){display:none!important}
 <section class="menu-sec" id="menuSec">
   <div class="inner">
     <div class="menu-backbar"><button class="backbtn" id="backHome" type="button">→ رجوع لاختيار المنيو</button><h2 id="menuViewTitle"></h2><button class="switchbtn" id="switchMenu" type="button"></button></div>
-    <figure class="bf-poster" id="bfPoster"><img src="assets/breakfast-poster.jpg?v=1" alt="قائمة الفطور — بريسولا" loading="lazy"></figure>
     <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
 
     <div class="searchbar">
