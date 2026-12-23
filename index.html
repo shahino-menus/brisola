@@ -726,7 +726,7 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
   var view='home';
   function bfCats(){return MENU.filter(function(s){return s.id==='breakfast'})}
   function mainCats(){return MENU.filter(function(s){return s.id!=='breakfast'})}
-  function catsFor(){return view==='breakfast'?bfCats():(view==='main'?mainCats():MENU)}
+  function catsFor(){return view==='breakfast'?bfCats():mainCats()}
   function counts(){
     var b=bfCats().reduce(function(a,s){return a+s.items.length},0);
     var m=mainCats().reduce(function(a,s){return a+s.items.length},0);
@@ -761,12 +761,12 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
       if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-64,behavior:'smooth'});
     }
   }
-  window.brisolaOpenMenu=function(v){setView(v,true)};
+  window.brisolaOpenMenu=function(v){if(v==='breakfast'){location.href='breakfast.html';return}setView(v,true)};
   window.brisolaGoHome=function(){setView('home',true)};
-  document.getElementById('openBreakfast').onclick=function(){setView('breakfast',true)};
+  document.getElementById('openBreakfast').onclick=function(){location.href='breakfast.html'};
   document.getElementById('openMain').onclick=function(){setView('main',true)};
   document.getElementById('backHome').onclick=function(){setView('home',true)};
-  document.getElementById('switchMenu').onclick=function(){setView(view==='breakfast'?'main':'breakfast',true)};
+  document.getElementById('switchMenu').onclick=function(){if(view==='breakfast'){setView('main',true)}else{location.href='breakfast.html'}};
   document.querySelectorAll('a[href="#menuSec"],a[href="#menu"]').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();setView('home',true)});
   });
@@ -774,7 +774,7 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
     a.addEventListener('click',function(){setView('home',false)});
   });
   function applyHash(){
-    if(location.hash==='#breakfast')setView('breakfast',true);
+    if(location.hash==='#breakfast'){location.replace('breakfast.html');return}
     else if(location.hash==='#main')setView('main',true);
   }
   window.addEventListener('hashchange',applyHash);
