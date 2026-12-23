@@ -582,7 +582,7 @@ function saveOffersLocal(){try{localStorage.setItem(OFFERS_KEY,JSON.stringify(OF
 function escOffer(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const FIREBASE_CONFIG={apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"};
 const MENU_ID='brisola';
-let db=null,auth=null;
+let db=null,auth=null,knownImgNames=new Set(),knownOfferImgNames=new Set(Object.keys(OFFER_IMAGES)),knownAdKeys=new Set();
 try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth()}}catch(e){}
 async function loadOnline(){
   if(!db)return;
