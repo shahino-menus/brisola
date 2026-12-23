@@ -758,7 +758,13 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
   document.querySelectorAll('a[href="#top"]').forEach(function(a){
     a.addEventListener('click',function(){setView('home',false)});
   });
-  setView('home',false);
+  function applyHash(){
+    if(location.hash==='#breakfast')setView('breakfast',true);
+    else if(location.hash==='#main')setView('main',true);
+  }
+  window.addEventListener('hashchange',applyHash);
+  if(location.hash==='#breakfast'||location.hash==='#main')applyHash();
+  else setView('home',false);
 })();
 </script>
 
