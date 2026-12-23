@@ -584,21 +584,36 @@ const FIREBASE_CONFIG={apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDoma
 const MENU_ID='brisola';
 let db=null,auth=null,knownImgNames=new Set(),knownOfferImgNames=new Set(Object.keys(OFFER_IMAGES)),knownAdKeys=new Set();
 try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth()}}catch(e){}
-async function loadOnline(){
-  if(!db)return;
+let _liveMenuDoc=null,_liveImgs=null,_liveHash="",_liveTimer=null;
+function _hashStr(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))|0}return str.length+":"+h}
+function applyOnline(){
+  if(!_liveMenuDoc||!_liveImgs)return;
   try{
-    const snap=await db.collection("menus").doc(MENU_ID).get();
-    if(!snap.exists)return;
-    let data=JSON.parse(snap.data().json||"null");
+    let data=JSON.parse(_liveMenuDoc.json||"null");
     if(!validMenu(data))return;
     data=mergeBreakfast(data);
-    const off=JSON.parse(snap.data().offersJson||"null");if(validOffers(off))OFFERS=off;
-    const imgs=await db.collection("brisolaImages").get();
-    const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a))ADS=a}catch(e){}}else if(v.name.startsWith("ad-slot-")){AD_IMAGES[v.name]=v.img;knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
-    data.forEach(s=>s.items.forEach(it=>{if(map[it.n])it.img=map[it.n]}));
+    const off=JSON.parse(_liveMenuDoc.offersJson||"null");
+    const map={};let adsChanged=false;
+    _liveImgs.forEach(v=>{if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a)&&JSON.stringify(a)!==JSON.stringify(ADS)){ADS=a;adsChanged=true}}catch(e){}}else if(v.name.startsWith("ad-slot-")){if(AD_IMAGES[v.name]!==v.img){AD_IMAGES[v.name]=v.img;adsChanged=true}knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
+    data.forEach(sec=>sec.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(it.img&&String(it.img).startsWith("data:"))delete it.img}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
-    MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();saveAdsLocal();renderAds();
-    rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();
+    const hash=_hashStr(JSON.stringify(data)+"|"+JSON.stringify(off)+"|"+Object.keys(map).sort().map(k=>k+"="+_hashStr(map[k])).join(","));
+    if(hash===_liveHash&&!adsChanged)return;
+    _liveHash=hash;
+    if(validOffers(off))OFFERS=off;
+    MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();saveAdsLocal();
+    const y=window.scrollY;
+    rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();renderAds();
+    document.querySelectorAll('[data-tile]').forEach(el=>{const img=map[el.getAttribute('data-tile')];const im=el.querySelector('img.tile-img');if(im&&img&&im.src!==img){im.src=img;im.style.display='block';el.setAttribute('data-hasimg','1');el.classList.add('hasimg')}});
+    if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);
+  }catch(e){}
+}
+function scheduleApply(){clearTimeout(_liveTimer);_liveTimer=setTimeout(applyOnline,250)}
+function loadOnline(){
+  if(!db)return;
+  try{
+    db.collection("menus").doc(MENU_ID).onSnapshot(snap=>{if(snap.exists){_liveMenuDoc=snap.data();scheduleApply()}},()=>{});
+    db.collection("brisolaImages").onSnapshot(snap=>{const arr=[];snap.forEach(d=>arr.push(d.data()));_liveImgs=arr;scheduleApply()},()=>{});
   }catch(e){}
 }
 
