@@ -1,7 +1,7 @@
 {
   "name": "بريسولا",
   "short_name": "بريسولا",
-  "start_url": ".",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#23260f",
   "theme_color": "#23260f",
@@ -18,5 +18,9 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./",
+  "scope": "./",
+  "dir": "rtl",
+  "lang": "ar"
 }
