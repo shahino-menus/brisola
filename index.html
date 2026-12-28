@@ -9,9 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.json?v=4">
+<link rel="manifest" href="manifest.json?v=5">
 <link rel="icon" href="assets/icon-512.png?v=3">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بريسولا">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--navy:#23260f;--navy2:#2f3319;--navy3:#171a0b;--gold:#d9c9a3;--gold2:#f3ead8;--orange:#b01e24;--red:#b01e24;--cream:#f7f1e3;--muted:#cfc7ae;--card:rgba(255,255,255,.08);--line:rgba(217,201,163,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -573,15 +577,16 @@ try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.fire
 let _liveMenuDoc=null,_liveImgs=null,_liveHash="",_liveTimer=null;
 function _hashStr(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))|0}return str.length+":"+h}
 function applyOnline(){
-  if(!_liveMenuDoc||!_liveImgs)return;
+  if(!_liveMenuDoc)return;
   try{
     let data=JSON.parse(_liveMenuDoc.json||"null");
     if(!validMenu(data))return;
     data=mergeBreakfast(data);
     const off=JSON.parse(_liveMenuDoc.offersJson||"null");
     const map={};let adsChanged=false;
-    _liveImgs.forEach(v=>{if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a)&&JSON.stringify(a)!==JSON.stringify(ADS)){ADS=a;adsChanged=true}}catch(e){}}else if(v.name.startsWith("ad-slot-")){if(AD_IMAGES[v.name]!==v.img){AD_IMAGES[v.name]=v.img;adsChanged=true}knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
-    data.forEach(sec=>sec.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(it.img&&String(it.img).startsWith("data:"))delete it.img}));
+    (_liveImgs||[]).forEach(v=>{if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a)&&JSON.stringify(a)!==JSON.stringify(ADS)){ADS=a;adsChanged=true}}catch(e){}}else if(v.name.startsWith("ad-slot-")){if(AD_IMAGES[v.name]!==v.img){AD_IMAGES[v.name]=v.img;adsChanged=true}knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
+    const cachedImgs={};try{MENU.forEach(s=>s.items.forEach(it=>{if(it.img)cachedImgs[it.n]=it.img}))}catch(e){}
+    data.forEach(sec=>sec.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(cachedImgs[it.n])it.img=cachedImgs[it.n];else if(it.img&&String(it.img).startsWith("data:"))delete it.img}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
     const hash=_hashStr(JSON.stringify(data)+"|"+JSON.stringify(off)+"|"+Object.keys(map).sort().map(k=>k+"="+_hashStr(map[k])).join(","));
     if(hash===_liveHash&&!adsChanged)return;
@@ -599,7 +604,7 @@ function loadOnline(){
   if(!db)return;
   try{
     db.collection("menus").doc(MENU_ID).onSnapshot(snap=>{if(snap.exists){_liveMenuDoc=snap.data();scheduleApply()}},()=>{});
-    db.collection("brisolaImages").onSnapshot(snap=>{const arr=[];snap.forEach(d=>arr.push(d.data()));_liveImgs=arr;scheduleApply()},()=>{});
+    db.collection("brisolaImages").onSnapshot(snap=>{const arr=[];snap.forEach(d=>arr.push(d.data()));_liveImgs=arr;scheduleApply()},()=>{_liveImgs=_liveImgs||[];scheduleApply()});
   }catch(e){}
 }
 
@@ -892,6 +897,17 @@ rzApply();
   lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
   lbClose.addEventListener('click',closeLb);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+})();
+</script>
+<div id="iosInstallHint" style="display:none;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;left:14px;z-index:96;background:#23260f;color:#f7f1e3;border:2px solid #d9c9a3;border-radius:16px;padding:13px 16px;font-size:15px;font-weight:700;line-height:1.8;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)">لتثبيت بريسولا على آيفون أو آيباد: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». <button type="button" id="iosHintClose" aria-label="إغلاق" style="background:none;border:none;color:#f7f1e3;font-size:18px;cursor:pointer;font-family:inherit">✕</button></div>
+<script>/* brisola-install-20261228 */
+(function(){
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(ua.indexOf('Mac')>-1&&'ontouchend' in document);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var hint=document.getElementById('iosInstallHint');
+  try{if(ios&&!standalone&&sessionStorage.getItem('brisola-ios-hint')!=='1')hint.style.display='block'}catch(e){if(ios&&!standalone)hint.style.display='block'}
+  var close=document.getElementById('iosHintClose');
+  if(close)close.addEventListener('click',function(){hint.style.display='none';try{sessionStorage.setItem('brisola-ios-hint','1')}catch(e){}});
 })();
 </script>
 </body>

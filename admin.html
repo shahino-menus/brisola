@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="admin-manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="تحكم بريسولا">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="assets/icon-512.png?v=3">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
 <style>
@@ -559,7 +561,7 @@ body>*:not(#adminOverlay):not(#toast){display:none!important}
 
 <div class="overlay" id="adminOverlay">
   <div class="sheet">
-    <h2>تحكم بريسولا</h2><div id="adminCounters" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">👁 عدد الزوار: <b id="admin-vc-num">…</b></span><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">🧾 عدد الطلبات: <b id="admin-oc-num">…</b></span></div>
+    <h2>تحكم بريسولا</h2><div id="adminCounters" style="display:none;gap:8px;flex-wrap:wrap;margin:10px 0 14px"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">👁 عدد الزوار: <b id="admin-vc-num">…</b></span><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">🧾 عدد الطلبات: <b id="admin-oc-num">…</b></span></div>
     <p class="admin-note">عدّل الأصناف والأسعار والصور واضغط حفظ. أي تعديل تحفظه هنا بيتنشر أونلاين ويظهر لكل العملاء فورًا.</p>
     <div id="adminLogin">
       <div class="admin-form">
@@ -737,11 +739,16 @@ async function publishOnline(silent){
     const batch=db.batch();
     batch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
     batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuForOnline()),offersJson:JSON.stringify(offersForOnline()),updatedAt:now});
-    MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection('brisolaImages').doc(encodeURIComponent(it.n));if(it.img){batch.set(ref,{name:it.n,img:it.img,updatedAt:now});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){batch.set(ref,{name:it.n,img:'',deleted:true,updatedAt:now});knownImgNames.delete(it.n)}}));
-    Object.keys(OFFER_IMAGES).forEach(k=>{batch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:OFFER_IMAGES[k],updatedAt:now});knownOfferImgNames.add(k)});knownOfferImgNames.forEach(k=>{if(!OFFER_IMAGES[k])batch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:'',deleted:true,updatedAt:now})});
-    batch.set(db.collection('brisolaImages').doc(encodeURIComponent('ads-meta')),{name:'ads-meta',img:JSON.stringify(adsMeta()),updatedAt:now});
-    for(let i=0;i<AD_SLOTS;i++){const k=adImgKey(i);const ref=db.collection('brisolaImages').doc(encodeURIComponent(k));if(AD_IMAGES[k]){batch.set(ref,{name:k,img:AD_IMAGES[k],updatedAt:now});knownAdKeys.add(k)}else if(knownAdKeys.has(k)){batch.set(ref,{name:k,img:'',deleted:true,updatedAt:now});knownAdKeys.delete(k)}}
     await batch.commit();
+    try{
+      const imgBatch=db.batch();
+      imgBatch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
+      MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection('brisolaImages').doc(encodeURIComponent(it.n));if(it.img){imgBatch.set(ref,{name:it.n,img:it.img,updatedAt:now});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){imgBatch.set(ref,{name:it.n,img:'',deleted:true,updatedAt:now});knownImgNames.delete(it.n)}}));
+      Object.keys(OFFER_IMAGES).forEach(k=>{imgBatch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:OFFER_IMAGES[k],updatedAt:now});knownOfferImgNames.add(k)});knownOfferImgNames.forEach(k=>{if(!OFFER_IMAGES[k])imgBatch.set(db.collection('brisolaImages').doc(encodeURIComponent(k)),{name:k,img:'',deleted:true,updatedAt:now})});
+      imgBatch.set(db.collection('brisolaImages').doc(encodeURIComponent('ads-meta')),{name:'ads-meta',img:JSON.stringify(adsMeta()),updatedAt:now});
+      for(let i=0;i<AD_SLOTS;i++){const k=adImgKey(i);const ref=db.collection('brisolaImages').doc(encodeURIComponent(k));if(AD_IMAGES[k]){imgBatch.set(ref,{name:k,img:AD_IMAGES[k],updatedAt:now});knownAdKeys.add(k)}else if(knownAdKeys.has(k)){imgBatch.set(ref,{name:k,img:'',deleted:true,updatedAt:now});knownAdKeys.delete(k)}}
+      await imgBatch.commit();
+    }catch(imgErr){if(!silent)toast("المنيو اتنشر، لكن نشر الصور تعذر — راجع قواعد Firestore");}
     try{localStorage.removeItem('brisola_pending_publish')}catch(e){}
     if(!silent)toast("تم النشر أونلاين — ظاهر للعملاء الآن");
     return true;
@@ -756,9 +763,10 @@ async function loadOnline(){
     if(!validMenu(data))return;
     data=mergeBreakfast(data);
     const off=JSON.parse(snap.data().offersJson||"null");if(validOffers(off))OFFERS=off;
-    const imgs=await db.collection("brisolaImages").get();
-    const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a))ADS=a}catch(e){}}else if(v.name.startsWith("ad-slot-")){AD_IMAGES[v.name]=v.img;knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
-    data.forEach(s=>s.items.forEach(it=>{if(map[it.n])it.img=map[it.n]}));
+    const map={};
+    try{const imgs=await db.collection("brisolaImages").get();imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a))ADS=a}catch(e){}}else if(v.name.startsWith("ad-slot-")){AD_IMAGES[v.name]=v.img;knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}})}catch(imgErr){}
+    const cachedImgs={};try{MENU.forEach(s=>s.items.forEach(it=>{if(it.img)cachedImgs[it.n]=it.img}))}catch(e){}
+    data.forEach(s=>s.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(cachedImgs[it.n])it.img=cachedImgs[it.n]}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
     MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();saveAdsLocal();renderAds();
     rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();
@@ -894,6 +902,7 @@ $("adminLoginBtn").onclick=async()=>{
 function panelUI(){
   $("adminLogin").style.display=panelUnlocked?"none":"block";
   $("adminPanel").style.display=panelUnlocked?"block":"none";
+  $("adminCounters").style.display=panelUnlocked?"flex":"none";
   $("adminFab").classList.toggle("show",panelUnlocked);
   $("adminLogout").style.display=panelUnlocked?"block":"none";
   if(panelUnlocked){renderAdmin();updateAdminAuthUI()}
@@ -1145,6 +1154,17 @@ document.getElementById("rzOffers").onclick=function(e){
   else{toast(RZ_T[RZ_LANG].nooffers)}
 };
 rzApply();
+</script>
+<div id="iosInstallHint" style="display:none;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;left:14px;z-index:96;background:#23260f;color:#f7f1e3;border:2px solid #d9c9a3;border-radius:16px;padding:13px 16px;font-size:15px;font-weight:700;line-height:1.8;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)">لتثبيت بريسولا على آيفون أو آيباد: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». <button type="button" id="iosHintClose" aria-label="إغلاق" style="background:none;border:none;color:#f7f1e3;font-size:18px;cursor:pointer;font-family:inherit">✕</button></div>
+<script>/* brisola-install-20261228 */
+(function(){
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(ua.indexOf('Mac')>-1&&'ontouchend' in document);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var hint=document.getElementById('iosInstallHint');
+  try{if(ios&&!standalone&&sessionStorage.getItem('brisola-ios-hint')!=='1')hint.style.display='block'}catch(e){if(ios&&!standalone)hint.style.display='block'}
+  var close=document.getElementById('iosHintClose');
+  if(close)close.addEventListener('click',function(){hint.style.display='none';try{sessionStorage.setItem('brisola-ios-hint','1')}catch(e){}});
+})();
 </script>
 </body>
 </html>
