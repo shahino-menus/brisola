@@ -329,6 +329,14 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
 .rz-loc .addr{color:var(--mut);font-size:15.5px;line-height:1.9;margin:0 0 18px}
 .btn-map{background:#3a4120;color:#fff;border-radius:999px;padding:13px 32px;font-size:15.5px;font-weight:800;display:inline-block;text-decoration:none}
 .btn-map:active{opacity:.85}
+.branches-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:900px;margin:24px auto 0}
+@media(min-width:721px){.branches-grid{grid-template-columns:repeat(3,1fr)}}
+.branches-grid .branch-card{margin:0;max-width:none}
+.rz-loc .addr{white-space:pre-line}
+.rz-loc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rz-loc-btns .btn-map{padding:13px 22px}
+.rz-social{margin-top:18px;font-weight:800}
+.rz-social a{color:#3a4120;text-decoration:none}
 </style>
 <style>/* brisola-breakfast-page-20261223 */#menuHome,#gallerySec,#menuPreview{display:none!important}</style>
 </head>
@@ -449,12 +457,22 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
 <section class="branches-sec" id="branches">
   <div class="inner">
     <h2>الفروع</h2>
-    <p class="br-sub">زورنا في فرعنا</p>
-    <div class="branch-card">
-      <h3>📍 فرع أبها .. لافندا بارك</h3>
-      <p>بريسولا — مطعم إيطالي<br>الأسعار بالريال السعودي</p>
-      <div class="bc-btns">
-        <a class="btn btn-ghost" href="tel:+966579818202">اتصال بالمطعم</a>
+    <p class="br-sub">زورنا في فروعنا</p>
+    <div class="branches-grid">
+      <div class="branch-card">
+        <h3>📍 فرع أبها .. لافندا بارك</h3>
+        <p>طريق الملك فهد، حي الموظفين، أبها</p>
+        <div class="bc-btns"><a class="btn btn-ghost" href="https://maps.app.goo.gl/k5JTNm5EjT7HiMeZ9?g_st=ac" target="_blank" rel="noopener">موقع فرع أبها</a></div>
+      </div>
+      <div class="branch-card">
+        <h3>📍 فرع خميس مشيط</h3>
+        <p>طريق الميه، قرى آل غليظ، خميس مشيط</p>
+        <div class="bc-btns"><a class="btn btn-ghost" href="https://maps.app.goo.gl/p663mq6Mv9z1VvGNA?g_st=ac" target="_blank" rel="noopener">موقع فرع خميس مشيط</a></div>
+      </div>
+      <div class="branch-card">
+        <h3>📍 فرع جازان .. كادي مول</h3>
+        <p>كادي مول — بوابة 2، جازان</p>
+        <div class="bc-btns"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=16.90830662,42.54753053" target="_blank" rel="noopener">موقع فرع جازان</a></div>
       </div>
     </div>
   </div>
@@ -492,8 +510,15 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
   <div class="rz-loc-card">
     <div class="rz-loc-pin"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f3ead8" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
     <h2 id="locTitle">موقعنا</h2>
-    <p class="addr" id="locAddr">مطعم بريسولا — لافندا بارك، طريق الملك فهد، حي الموظفين، أبها 62583</p>
-    <a class="btn-map" id="locBtn" href="https://maps.app.goo.gl/k5JTNm5EjT7HiMeZ9?g_st=ac" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
+    <p class="addr" id="locAddr">فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين
+فرع خميس مشيط: طريق الميه، قرى آل غليظ
+فرع جازان: كادي مول — بوابة 2</p>
+    <div class="rz-loc-btns">
+      <a class="btn-map" id="locBtn" href="https://maps.app.goo.gl/k5JTNm5EjT7HiMeZ9?g_st=ac" target="_blank" rel="noopener">موقع فرع أبها</a>
+      <a class="btn-map" href="https://maps.app.goo.gl/p663mq6Mv9z1VvGNA?g_st=ac" target="_blank" rel="noopener">موقع فرع خميس مشيط</a>
+      <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=16.90830662,42.54753053" target="_blank" rel="noopener">موقع فرع جازان</a>
+    </div>
+    <div class="rz-social"><a href="https://reach.link/brisola" target="_blank" rel="noopener">تيك توك · إنستجرام · سناب شات</a></div>
   </div>
 </section>
 
@@ -510,10 +535,10 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
       <a href="#contact">اتصل بنا</a>
     </nav>
     <div><a class="phone" href="tel:+966579818202">0579 818 202</a></div>
-    <div class="f-note">بريسولا — مطعم إيطالي<br>فرع أبها — لافندا بارك، طريق الملك فهد، حي الموظفين<br>الأسعار بالريال السعودي</div>
+    <div class="f-note">بريسولا — مطعم إيطالي<br>فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين · فرع خميس مشيط: طريق الميه، قرى آل غليظ · فرع جازان: كادي مول — بوابة 2<br>الأسعار بالريال السعودي<br>مسببات الحساسية: قمح، حليب، بيض، أسماك، قشريات، سمسم</div>
     <div class="f-btns">
       <a class="btn btn-ghost" href="tel:+966579818202">اتصال بالمطعم</a>
-      <a class="btn btn-ghost" href="https://maps.app.goo.gl/k5JTNm5EjT7HiMeZ9?g_st=ac" target="_blank" rel="noopener">الموقع على الخريطة</a>
+      <a class="btn btn-ghost" href="#location">مواقع الفروع</a>
     </div>
     <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#d9c9a3" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#b01e24" stroke-width="1" opacity=".7"/></svg>
     <div class="version">© 2026 بريسولا — جميع الحقوق محفوظة • منيو سريع — بريسولا</div>
@@ -854,8 +879,8 @@ function rzApply(){
   $("search").placeholder=RZ_T[RZ_LANG].search;
   var _lt=document.getElementById("locTitle"),_la=document.getElementById("locAddr"),_lb=document.getElementById("locBtn");
   if(_lt)_lt.textContent=RZ_LANG==="en"?"Our Location":"موقعنا";
-  if(_la)_la.textContent=RZ_LANG==="en"?"Brisola Restaurant — Lavanda Park, King Fahd Road, Al-Muwazzafin, Abha 62583":"مطعم بريسولا — لافندا بارك، طريق الملك فهد، حي الموظفين، أبها 62583";
-  if(_lb)_lb.textContent=RZ_LANG==="en"?"Open in Google Maps":"افتح في خرائط جوجل";
+  if(_la)_la.textContent=RZ_LANG==="en"?"Abha: Lavanda Park, King Fahd Road, Al-Muwazzafin\nKhamis Mushait: Al-Miyah Road, Qura Al Ghaliz\nJazan: Kadi Mall — Gate 2":"فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين\nفرع خميس مشيط: طريق الميه، قرى آل غليظ\nفرع جازان: كادي مول — بوابة 2";
+  if(_lb)_lb.textContent=RZ_LANG==="en"?"Abha Branch Location":"موقع فرع أبها";
   localStorage.setItem("brisola_lang",RZ_LANG);
   renderCats();renderMenu();rzHomeTexts();updateCartBar();
 }
