@@ -1113,12 +1113,12 @@ if(typeof rzCatLabel==="function"){
 }
 
 /* ---------- prep time + availability on cards ---------- */
-var PREP_DEFAULTS={breakfast:12,appetizers:10,salads:10,risotto:20,pasta:15,pizza:15,drinks:5};
+var PREP_DEFAULTS={breakfast:10,appetizers:10,salads:10,risotto:10,pasta:10,pizza:10,drinks:5};
 function prepMins(it,secId){
   if(it&&it.prep!=null&&it.prep!==""&&isFinite(+it.prep)&&+it.prep>0)return Math.round(+it.prep);
   var sec=(typeof MENU!=="undefined")?MENU.find(function(s){return s.id===secId}):null;
   if(sec&&sec.prep!=null&&sec.prep!==""&&isFinite(+sec.prep)&&+sec.prep>0)return Math.round(+sec.prep);
-  return PREP_DEFAULTS[secId]||15;
+  return PREP_DEFAULTS[secId]||10;
 }
 window.brisolaPrepMins=prepMins;
 if(typeof cardHTML==="function"){
