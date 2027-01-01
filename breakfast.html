@@ -6,6 +6,13 @@
 <title>منيو الفطار | بريسولا — Brisola Breakfast</title>
 <meta name="description" content="منيو فطار بريسولا — ساندويتشات إيطالية، أطباق بيض، مناقيش، وشاي إيطالي. فرع أبها، لافندا بارك. تصفح الأصناف والأسعار">
 <meta name="theme-color" content="#23260f">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preload" as="image" href="assets/logo.png?v=3" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dishes/d25.svg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dishes/d24.svg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dishes/d26.svg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dishes/d23.svg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -549,6 +556,7 @@ body{background:#fff!important;color:var(--ink)!important;padding-bottom:24px!im
 
 <div class="toast" id="toast"></div>
 
+<script src="assets/dish-imgs.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -590,6 +598,9 @@ function loadMenu(){
   return JSON.parse(JSON.stringify(DEFAULT_MENU));
 }
 let MENU=loadMenu();
+/* fast-images: show dish photos immediately from static files; online photo replaces only if changed in panel */
+function staticDishImg(name,onlineImg){const e=(window.BRISOLA_DISH_IMGS||{})[name];if(!e)return onlineImg||"";if(!onlineImg)return e[0];return (typeof _hashStr==="function"&&_hashStr(onlineImg)===e[1])?e[0]:onlineImg}
+try{MENU.forEach(sec=>sec.items.forEach(it=>{const e=(window.BRISOLA_DISH_IMGS||{})[it.n];if(e&&(!it.img||String(it.img).startsWith("data:")))it.img=e[0]}))}catch(e){}
 const OFFERS_KEY="brisola_offers_v1",OFFER_IMAGES_KEY="brisola_offer_images_v1";
 const DEFAULT_OFFERS=[];
 function validOffers(a){return Array.isArray(a)&&a.every(o=>o&&o.id&&o.title)}
@@ -617,16 +628,16 @@ try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.fire
 let _liveMenuDoc=null,_liveImgs=null,_liveHash="",_liveTimer=null;
 function _hashStr(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))|0}return str.length+":"+h}
 function applyOnline(){
-  if(!_liveMenuDoc)return;
+  if(!_liveMenuDoc){try{let changed=false;(_liveImgs||[]).forEach(v=>{if(v&&v.name&&v.img&&!v.name.startsWith("ad-")&&v.name!=="ads-meta"&&!v.name.startsWith("__offer__:")){const src=staticDishImg(v.name,v.img);MENU.forEach(sec=>sec.items.forEach(it=>{if(it.n===v.name&&it.img!==src){it.img=src;changed=true}}))}});if(changed){renderMenu();document.querySelectorAll("[data-tile]").forEach(el=>{const it=MENU.flatMap(x=>x.items).find(y=>y.n===el.getAttribute("data-tile"));const im=el.querySelector("img.tile-img");if(it&&it.img&&im&&im.getAttribute("src")!==it.img){im.src=it.img;im.style.display="block";el.setAttribute("data-hasimg","1");el.classList.add("hasimg")}})}}catch(e){}return;}
   try{
     let data=JSON.parse(_liveMenuDoc.json||"null");
     if(!validMenu(data))return;
     data=mergeBreakfast(data);
     const off=JSON.parse(_liveMenuDoc.offersJson||"null");
     const map={};let adsChanged=false;
-    (_liveImgs||[]).forEach(v=>{if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a)&&JSON.stringify(a)!==JSON.stringify(ADS)){ADS=a;adsChanged=true}}catch(e){}}else if(v.name.startsWith("ad-slot-")){if(AD_IMAGES[v.name]!==v.img){AD_IMAGES[v.name]=v.img;adsChanged=true}knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
+    (_liveImgs||[]).forEach(v=>{if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a)&&JSON.stringify(a)!==JSON.stringify(ADS)){ADS=a;adsChanged=true}}catch(e){}}else if(v.name.startsWith("ad-slot-")){if(AD_IMAGES[v.name]!==v.img){AD_IMAGES[v.name]=v.img;adsChanged=true}knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=staticDishImg(v.name,v.img);knownImgNames.add(v.name)}}});
     const cachedImgs={};try{MENU.forEach(s=>s.items.forEach(it=>{if(it.img)cachedImgs[it.n]=it.img}))}catch(e){}
-    data.forEach(sec=>sec.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(cachedImgs[it.n])it.img=cachedImgs[it.n];else if(it.img&&String(it.img).startsWith("data:"))delete it.img}));
+    data.forEach(sec=>sec.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(cachedImgs[it.n])it.img=staticDishImg(it.n,cachedImgs[it.n]);else{const e=(window.BRISOLA_DISH_IMGS||{})[it.n];if(e)it.img=e[0];else if(it.img&&String(it.img).startsWith("data:"))delete it.img}}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
     const hash=_hashStr(JSON.stringify(data)+"|"+JSON.stringify(off)+"|"+Object.keys(map).sort().map(k=>k+"="+_hashStr(map[k])).join(","));
     if(hash===_liveHash&&!adsChanged)return;
@@ -639,7 +650,7 @@ function applyOnline(){
     if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);
   }catch(e){}
 }
-function scheduleApply(){clearTimeout(_liveTimer);_liveTimer=setTimeout(applyOnline,250)}
+function scheduleApply(){clearTimeout(_liveTimer);_liveTimer=setTimeout(applyOnline,30)}
 function loadOnline(){
   if(!db)return;
   try{
@@ -676,14 +687,14 @@ function cardHTML(it,secId){
   const cal=it.c?`<span class="pill pill-cal">${it.c} سعرة</span>`:"";
   const hot=it.hot?`<span class="pill" style="background:#c0392b;color:#fff">الأكثر طلبًا ⭐</span>`:"";
   const action="";
-  const imgBox=`<div class="card-imgwrap"><span>🔥</span>${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+  const imgBox=`<div class="card-imgwrap"><span>🔥</span>${it.img?`<img src="${it.img}" alt="${it.n}" loading="${(window.__dishImgPos=(window.__dishImgPos||0)+1)<=8?'eager':'lazy'}" fetchpriority="${window.__dishImgPos<=8?'high':'auto'}" decoding="async" onerror="this.remove()">`:""}</div>`;
   const en=document.documentElement.lang==="en";
   const addons=(secId==="pasta"||secId==="pizza")?`<div class="addons-line" style="margin-top:6px;font-size:13px;opacity:.85">${en?"Add chicken +12 SAR · Add shrimp +14 SAR":"إضافة دجاج +12 ريال · إضافة جمبري +14 ريال"}</div>`:"";
   return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:""}${addons}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}</div></article>`;
 }
 function renderMenu(){
   $("menu").innerHTML=MENU.map(s=>`<section id="sec-${s.id}"><div class="sec-title"><h2>${s.name}</h2><div class="rule"></div></div>${s.note?`<p class="sec-note">${s.note}</p>`:""}<div class="grid">${s.items.map(it=>cardHTML(it,s.id)).join("")}</div></section>`).join("");
-  bindAdds(); updateCartBar();
+  window.__dishImgPos=0;bindAdds(); updateCartBar();
 }
 function bindAdds(){}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
@@ -779,7 +790,7 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
     document.getElementById('menu').innerHTML=catsFor().map(function(s){
       return '<section id="sec-'+s.id+'"><div class="sec-title"><h2>'+s.name+'</h2><div class="rule"></div></div>'+(s.note?'<p class="sec-note">'+s.note+'</p>':'')+'<div class="grid">'+s.items.map(it=>cardHTML(it,s.id)).join('')+'</div></section>';
     }).join('');
-    bindAdds();updateCartBar();counts();
+    window.__dishImgPos=0;bindAdds();updateCartBar();counts();
     var q=document.getElementById('search');if(q&&q.value){q.dispatchEvent(new Event('input',{bubbles:true}))}
   };
   function setView(v,scroll){
@@ -842,7 +853,7 @@ cardHTML=function(it){
   const cal=it.c?`<span class="pill pill-cal">🔥 ${it.c} ${t.kcal}</span>`:"";
   const hot=it.hot?`<span class="pill" style="background:#b01e24;color:#fff">${t.hot}</span>`:"";
   const action="";
-  const imgBox=`<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+  const imgBox=`<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">${it.img?`<img src="${it.img}" alt="${it.n}" loading="${(window.__dishImgPos=(window.__dishImgPos||0)+1)<=8?'eager':'lazy'}" fetchpriority="${window.__dishImgPos<=8?'high':'auto'}" decoding="async" onerror="this.remove()">`:""}</div>`;
   const sub=rzSub(it);
   return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${rzName(it)}</h3>${sub?`<p>${sub}</p>`:""}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}${action}</div></article>`;
 };
