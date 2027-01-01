@@ -640,6 +640,7 @@ function applyOnline(){
     (_liveImgs||[]).forEach(v=>{if(v&&v.name&&v.img){if(v.name==="ads-meta"){try{const a=JSON.parse(v.img);if(validAds(a)&&JSON.stringify(a)!==JSON.stringify(ADS)){ADS=a;adsChanged=true}}catch(e){}}else if(v.name.startsWith("ad-slot-")){if(AD_IMAGES[v.name]!==v.img){AD_IMAGES[v.name]=v.img;adsChanged=true}knownAdKeys.add(v.name)}else if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
     const cachedImgs={};try{MENU.forEach(s=>s.items.forEach(it=>{if(it.img)cachedImgs[it.n]=it.img}))}catch(e){}
     data.forEach(sec=>sec.items.forEach(it=>{if(map[it.n])it.img=map[it.n];else if(cachedImgs[it.n])it.img=cachedImgs[it.n];else if(it.img&&String(it.img).startsWith("data:"))delete it.img}));
+    data.forEach(sec=>sec.items.forEach(it=>{const st=(window.BRISOLA_DISH_STYLE||{})[it.n];if(st)it.img=st}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
     const hash=_hashStr(JSON.stringify(data)+"|"+JSON.stringify(off)+"|"+Object.keys(map).sort().map(k=>k+"="+_hashStr(map[k])).join(","));
     if(hash===_liveHash&&!adsChanged)return;
@@ -648,7 +649,7 @@ function applyOnline(){
     MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();saveAdsLocal();
     const y=window.scrollY;
     rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();renderAds();
-    document.querySelectorAll('[data-tile]').forEach(el=>{const img=map[el.getAttribute('data-tile')];const im=el.querySelector('img.tile-img');if(im&&img&&im.src!==img){im.src=img;im.style.display='block';el.setAttribute('data-hasimg','1');el.classList.add('hasimg')}});
+    document.querySelectorAll('[data-tile]').forEach(el=>{const img=(window.BRISOLA_DISH_STYLE||{})[el.getAttribute('data-tile')]||map[el.getAttribute('data-tile')];const im=el.querySelector('img.tile-img');if(im&&img&&im.src!==img){im.src=img;im.style.display='block';el.setAttribute('data-hasimg','1');el.classList.add('hasimg')}});
     if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);
   }catch(e){}
 }
@@ -748,7 +749,7 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
       var map={};
       menu.forEach(function(s){s.items.forEach(function(it){if(it.img)map[it.n]=it.img})});
       document.querySelectorAll('[data-tile]').forEach(function(el){
-        var img=map[el.getAttribute('data-tile')];
+        var img=(window.BRISOLA_DISH_STYLE||{})[el.getAttribute('data-tile')]||map[el.getAttribute('data-tile')];
         if(img&&!el.getAttribute('data-hasimg')){
           el.setAttribute('data-hasimg','1');
           el.classList.add('hasimg');
@@ -1433,5 +1434,9 @@ if(typeof renderOffers==="function")renderOffers();
 })();
 </script>
 
+<script>/* brisola unified dish photo style 2027-01-01 */
+window.BRISOLA_DISH_STYLE=window.BRISOLA_DISH_STYLE||{};
+(function(){var s=document.createElement('script');s.src='assets/dish-style.js?v=1';s.onload=function(){try{var M=window.BRISOLA_DISH_STYLE||{};MENU.forEach(function(sec){sec.items.forEach(function(it){if(M[it.n])it.img=M[it.n]})});rebuildAll();renderMenu();document.querySelectorAll('[data-tile]').forEach(function(el){var img=M[el.getAttribute('data-tile')];var im=el.querySelector('img.tile-img');if(im&&img){im.src=img;im.style.display='block';el.setAttribute('data-hasimg','1');el.classList.add('hasimg')}})}catch(e){}};document.head.appendChild(s)})();
+</script>
 </body>
 </html>
