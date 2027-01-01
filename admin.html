@@ -519,7 +519,7 @@ body>*:not(#adminOverlay):not(#toast){display:none!important}
   <div class="inner">
     <h2>من نحن</h2>
     <p>بريسولا مطعم إيطالي في أبها — لافندا بارك، طريق الملك فهد، حي الموظفين. نقدّم الباستا والبيتزا والريزوتو والسلطات على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية.</p>
-    <div id="allergensSec" style="margin-top:18px"><h3 id="allergensTitle" style="margin:0 0 10px">مسببات الحساسية</h3><div class="allergens" id="allergensList"><span>حليب</span><span>حبوب</span><span>خردل</span><span>سمسم</span><span>بيض</span><span>مكسرات</span><span>أسماك</span><span>قشريات</span></div></div><div class="about-chips"><span>باستا إيطالية</span><span>بيتزا نابولية</span><span>ريزوتو</span><span>سلطات طازجة</span></div>
+    <div class="about-chips"><span>باستا إيطالية</span><span>بيتزا نابولية</span><span>ريزوتو</span><span>سلطات طازجة</span></div>
   </div>
 </section>
 
@@ -585,9 +585,7 @@ body>*:not(#adminOverlay):not(#toast){display:none!important}
         <h3>العروض</h3>
         <div class="admin-form">
           <input id="offerTitle" placeholder="عنوان العرض">
-          <input id="offerTitleEn" placeholder="Offer title in English (optional)" dir="ltr" style="text-align:left">
           <textarea id="offerDesc" rows="2" placeholder="تفاصيل العرض (اختياري)"></textarea>
-          <textarea id="offerDescEn" rows="2" placeholder="Offer details in English (optional)" dir="ltr" style="text-align:left"></textarea>
           <input id="offerPrice" inputmode="decimal" placeholder="سعر العرض بالريال (اختياري)">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <label for="offerImgFile" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px">إرفاق صورة العرض</label>
@@ -608,12 +606,9 @@ body>*:not(#adminOverlay):not(#toast){display:none!important}
       <div class="admin-form">
         <select id="adminCat"></select>
         <input id="adminName" placeholder="اسم الصنف">
-        <input id="adminNameEn" placeholder="English name (اسم الصنف بالإنجليزي)" dir="ltr" style="text-align:left">
         <textarea id="adminDesc" rows="2" placeholder="الوصف (اختياري)"></textarea>
-        <textarea id="adminDescEn" rows="2" placeholder="English description (optional)" dir="ltr" style="text-align:left"></textarea>
         <input id="adminPrice" inputmode="decimal" placeholder="السعر بالريال">
         <input id="adminCal" inputmode="numeric" placeholder="السعرات (اختياري)">
-        <input id="adminPrep" inputmode="numeric" placeholder="وقت التحضير التقريبي بالدقائق (اختياري — فاضي = افتراضي القسم)">
         <input id="adminImgUrl" placeholder="رابط صورة المنتج (اختياري)">
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <label for="adminImgFile" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px">اختر صورة من الجهاز</label>
@@ -629,7 +624,6 @@ body>*:not(#adminOverlay):not(#toast){display:none!important}
         </select>
         <label class="admin-check"><input id="adminToday" type="checkbox"> سعر اليوم (بدون سعر ثابت)</label>
         <label class="admin-check"><input id="adminHot" type="checkbox"> الأكثر طلبًا</label>
-        <label class="admin-check"><input id="adminAvail" type="checkbox" checked> متاح (شيل العلامة لو الصنف نافد)</label>
         <div style="display:flex;gap:10px">
           <button class="btn btn-gold" id="adminSave" style="flex:1">حفظ الصنف</button>
           <button class="closebtn" id="adminNew">صنف جديد</button>
@@ -672,35 +666,18 @@ const WA="966579818202";
 const SAUCES_BAGS=["كيجن","فلفل ليمون","كريمة","زبدة وثوم"];
 const SAUCES_TAJIN=["حمر","طحينة","كريمة","طماطم"];
 const DEFAULT_MENU=[{"id": "breakfast", "name": "قائمة الفطور", "items": [{"n": "ساندويتش حلومي", "d": "الساندويتشات الإيطالية — Halloumi Sandwich — مسببات الحساسية: القمح، الحليب", "p": 29, "c": 307}, {"n": "ساندويتش تونة", "d": "الساندويتشات الإيطالية — Tuna Sandwich — مسببات الحساسية: القمح، الأسماك", "p": 25, "c": 269}, {"n": "ساندويتش دجاج", "d": "الساندويتشات الإيطالية — Chicken Sandwich — مسببات الحساسية: القمح، الحليب", "p": 27, "c": 294}, {"n": "ساندويتش تركي مدخن", "d": "الساندويتشات الإيطالية — Smoked Turkey Sandwich — مسببات الحساسية: القمح، الحليب", "p": 28, "c": 250}, {"n": "ساندويتش روست بيف", "d": "الساندويتشات الإيطالية — Roast Beef Sandwich — مسببات الحساسية: القمح، الحليب", "p": 28, "c": 288}, {"n": "سكرامبل أفوكادو", "d": "أطباق البيض — Scrambled Eggs & Avocado — مسببات الحساسية: القمح، الحليب، البيض", "p": 24, "c": 269}, {"n": "بيض بروسكيتا", "d": "أطباق البيض — Egg Bruschetta — مسببات الحساسية: القمح، الحليب، البيض", "p": 24, "c": 243}, {"n": "بيض ترافل", "d": "أطباق البيض — Truffle Eggs — مسببات الحساسية: القمح، الحليب، البيض", "p": 25, "c": 224}, {"n": "أومليت فرنسي", "d": "أطباق البيض — French Omelette — مسببات الحساسية: القمح، الحليب، البيض", "p": 22, "c": 198}, {"n": "منقوشة لبنة", "d": "المناقيش — Labneh Manakish — مسببات الحساسية: القمح، الحليب", "p": 32, "c": 326}, {"n": "منقوشة لبنة وزعتر", "d": "المناقيش — Labneh & Zatar Manakish — مسببات الحساسية: القمح، الحليب، السمسم", "p": 32, "c": 358}, {"n": "منقوشة بوراتا وبيستو", "d": "المناقيش — Burrata & Pesto Manakish — مسببات الحساسية: القمح، الحليب", "p": 38, "c": 442}, {"n": "منقوشة بوراتا وتوت", "d": "المناقيش — Burrata & Berries Manakish — مسببات الحساسية: القمح، الحليب", "p": 38, "c": 397}, {"n": "براد شاي", "d": "الشاي الإيطالي — Tea Pot", "p": 14, "c": null}, {"n": "كوب شاي", "d": "الشاي الإيطالي — Tea Cup", "p": 5, "c": null}, {"n": "دولتشي زبادي يوناني بالجرانولا", "d": "", "p": 26, "c": null}, {"n": "دولتشي جرانولا بانانا", "d": "", "p": 26, "c": null}]}, {"id": "appetizers", "name": "الشوربة والمقبلات", "items": [{"n": "شوربة بريسولا ماشروم", "d": "شوربة الماشروم الغنية بالكريمة مع قطع الدجاج الطرية ممزوجة بنكهة الفطر الطازج والتوابل الخفيفة بقوام كريمي وغني", "p": 28, "c": 660}, {"n": "أصابع موزاريلا", "d": "جبنة موزاريلا مقلي مقدم بالطريقة الإيطالية", "p": 34, "c": 455}, {"n": "ارنشينو بورشيني", "d": "كرات الريزوتو مع الجبنة والماشروم والأعشاب الإيطالية", "p": 37, "c": 664}, {"n": "فرنش فرايز", "d": "بطاطس مقلية ذهبية ومقرمشة من الخارج، طرية من الداخل، تُقدّم ساخنة لتستمتع بمذاقها اللذيذ", "p": 15, "c": 375}, {"n": "تشيز فرايز", "d": "بطاطس مقلية ذهبية ومقرمشة، مغطاة بصلصة الجبن الكريمية الغنية لتجربة مليئة بالنكهة واللذة", "p": 19, "c": 425}]}, {"id": "salads", "name": "السلطات", "items": [{"n": "بريسولا سلاط بوراتا", "d": "جبنة البوراتا الطازجة مع سلطة الطماطم الكرزية وصوص البلسميك والأعشاب الإيطالية مع مزيج من الفواكه", "p": 46, "c": 340}, {"n": "سيزار سلاط", "d": "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر", "p": 28, "c": 343}, {"n": "فنسيا سلاط", "d": "سلطة مكونة من خس الرومانو وأوراق الجرجير مع الطماطم الكرزية ممزوجة بصوص سلنترو", "p": 36, "c": 360}, {"n": "تشيكن سيزار سلاط", "d": "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر مع قطعة الدجاج المشوي على الفحم", "p": 38, "c": 382}]}, {"id": "risotto", "name": "ريزوتو", "items": [{"n": "ريزوتو ترافل ماشروم", "d": "الأرز الشهير من إقليم أربوريو الإيطالية المحضر مع كريمة الترافل والفطر الشيتاكي المزين بشرائح الكمأة الإيطالية", "p": 44, "c": 690}, {"n": "ريزوتو الزعفران", "d": "بكريمة الزعفران نقدم لكم الأرز الإيطالي الشهير بالزعفران", "p": 46, "c": 620}, {"n": "إضافة دجاج للريزوتو", "d": "", "p": 12, "c": null}, {"n": "إضافة جمبري للريزوتو", "d": "", "p": 14, "c": null}]}, {"id": "pasta", "name": "الباستا", "items": [{"n": "فوتتشيني ألفريدو", "d": "باستا فوتوتشيني بصلصة ألفريدو الكريمية الغنية مع جبنة البارميزان ولمسة زبدة ناعمة", "p": 40, "c": 720}, {"n": "ريجاتوني بسكيولا", "d": "باستا الريجاتوني بصوص الكريمة الإيطالي اللذيذ مع جبنة البارميزان والأعشاب الإيطالية مضافاً لها السندرايت توميتو والبيف بيكون", "p": 40, "c": 680}, {"n": "فرتو دي ماري", "d": "باستا اللاجويني مع الجمبري والكالاماري وبلح البحر بصلصة الطماطم الغنية بالأعشاب الإيطالية وجبنة البارميزان", "p": 44, "c": 691}, {"n": "بيستو", "d": "باستا فوتوتشيني مع صوص الريحان وجبنة البارميزان وبذور اليقطين", "p": 42, "c": 650}, {"n": "ريجاتوني لنشينرا", "d": "باستا ريجاتوني المكس صوص (وايت صوص والبنك صوص) صوص الكريمة مع صوص الطماطم الممكس مع الزبدة الناعمة الكريمية وجبنة البارميزان", "p": 39, "c": 687}, {"n": "مرينار ريجاتوني", "d": "باستا ريجاتوني مع صوص الطماطم البنكي والأعشاب الإيطالية الغنية وجبنة البارميزان", "p": 40, "c": 673}, {"n": "سباغيتي بولونيز", "d": "", "p": 39, "c": null}]}, {"id": "pizza", "name": "البيتزا", "items": [{"n": "بيتزا بريسولا", "d": "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش", "p": 78, "c": 980}, {"n": "مارغريتا نوبوليتانا", "d": "بيتزا مارغريتا الشهيرة على الطريقة النابولية مع صوص طماطم سان مارزانو الإيطالي مع أجود أنواع الموزاريلا الإيطالية", "p": 52, "c": 650}, {"n": "ترافل بيتزا", "d": "صوص كريمة الترافل، شرائح الكمأة الإيطالية مع رشة من زيت الترافل مع خليط الفطر الفاخر", "p": 68, "c": 740}, {"n": "فيجيتالي", "d": "بيتزا نباتية بخضار مشوية طازجة مع صلصة الطماطم والموزاريلا", "p": 58, "c": 620}, {"n": "بيتزا جبنة البوراتا", "d": "بيتزا نابولية تقليدية مع صوص الطماطم وجبنة البوراتا الإيطالية", "p": 74, "c": 780}, {"n": "بيستو بيتزا", "d": "بيتزا نابولية محضرة من صلصة البيستو والريحان مع جبنة الموزاريلا", "p": 62, "c": 780}, {"n": "بيتزا الأجبان الأربعة", "d": "بيتزا محضرة من الصلصة البيضاء مع مزيج من جبنة الموزاريلا وجبنة القورقونزولا والامنتال وجبنة الماعز مزينة بأوراق الجرجير", "p": 59, "c": 820}, {"n": "بيبروني بيتزا", "d": "شرائح بيبروني رقيقة مع صلصة طماطم وجبنة موزاريلا وأوراق الأوريغانو", "p": 58, "c": 760}, {"n": "هوت بريسولا بيتزا", "d": "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش مع الصوص الحار", "p": 66, "c": 980}]}, {"id": "drinks", "name": "المشروبات", "items": [{"n": "عصير برتقال طازج", "d": "", "p": 16, "c": null}, {"n": "مشروبات غازيه", "d": "بيبسي، بيبسي لايت، سبرايت", "p": 5, "c": null, "img": "assets/soda.svg"}, {"n": "مياه غازية", "d": "", "p": 9, "c": null}, {"n": "مياه", "d": "", "p": 5, "c": null}]}];
-const MENU_KEY="brisola_menu_v1";
+const MENU_KEY="brisola_menu_v2";
 function validMenu(m){return Array.isArray(m)&&m.length&&m.every(s=>s&&s.id&&s.name&&Array.isArray(s.items)&&s.items.every(it=>it&&typeof it.n==="string"))}
-const MENU_ORDER=["breakfast","appetizers","salads","risotto","pasta","pizza","sweets","drinks"];
-
-/* brisola-approved-20270101: owner-approved descriptions/calories/prices; skipped once published with flag */
-const APPROVED2027=[{"s": "appetizers", "a": ["شوربة بريسولا ماشروم", "شوربة بريسولا مشروم"], "d": "شوربة المشروم الغنية بالكريمة مع قطع الدجاج الطرية ممزوجة بالفطر الطازج والتوابل الإيطالية بقوام كريمي وغني", "e": "Rich creamy mushroom soup with tender chicken pieces, fresh mushrooms and Italian spices", "p": 28, "c": 660}, {"s": "appetizers", "a": ["أصابع موزاريلا", "أصابع مودزريلا"], "d": "جبنة موزاريلا مقلية مقدمة بالطريقة الإيطالية", "e": "Fried mozzarella cheese served the Italian way", "p": 34, "c": 455}, {"s": "appetizers", "a": ["ارنشينو بورشيني"], "d": "كرات الريزوتو مع الجبنة والمشروم والأعشاب الإيطالية وصلصة الجبنة", "e": "Risotto balls with cheese, mushrooms, Italian herbs and cheese sauce", "p": 37, "c": 664}, {"s": "appetizers", "a": ["فرنش فرايز"], "d": "أصابع البطاطس مقلية ذهبية ومقرمشة من الخارج، طرية من الداخل تقدم ساخنة لتستمتع بمذاقها اللذيذ", "e": "Golden fried potato sticks, crispy outside and soft inside, served hot", "p": 15, "c": 375}, {"s": "appetizers", "a": ["تشيز فرايز"], "d": "أصابع البطاطس مقلية ذهبية ومقرمشة، مغطاة بصلصة الجبن الكريمية الغنية لتجربة مليئة بالنكهة واللذة", "e": "Golden crispy fries covered with rich creamy cheese sauce", "p": 19, "c": 425}, {"s": "salads", "a": ["بريسولا سلاط بوراتا"], "d": "جبنة البوراتا الطازجة مع سلطة الطماطم الكرزية وصوص البلسميك والأعشاب الإيطالية مع مزيج من الفواكه", "e": "Fresh burrata with cherry tomato salad, balsamic sauce, Italian herbs and mixed fruits", "p": 46, "c": 340}, {"s": "salads", "a": ["سيزار سلاط"], "d": "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر", "e": "The famous Caesar salad with romaine lettuce, parmesan and Caesar sauce", "p": 28, "c": 343}, {"s": "salads", "a": ["فنسيا سلاط"], "d": "سلطة مكونة من خس الرومانو وأوراق الجرجير مع الطماطم الكرزية ممزوجة بصوص سلنترو", "e": "Romaine lettuce and arugula with cherry tomatoes in cilantro sauce", "p": 36, "c": 360}, {"s": "salads", "a": ["تشيكن سيزار سلاط"], "d": "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر مع قطعة الدجاج المشوي على الفحم", "e": "Caesar salad with romaine, parmesan, Caesar sauce and charcoal-grilled chicken", "p": 38, "c": 382}, {"s": "salads", "a": ["روما روكا"], "d": "أوراق الجرجير وصوص دبس الرمان والرانش وشرائح فلفل ألوان وطماطم شيري وشرائح الفراولة والبارميزان", "e": "Arugula leaves with pomegranate molasses and ranch sauce, colored pepper slices, cherry tomatoes, strawberry slices and parmesan", "p": 24, "c": 382}, {"s": "risotto", "a": ["ريزوتو ترافل ماشروم", "ريزوتو ترافل مشروم"], "d": "الأرز الإيطالي من إقليم أربوريو الإيطالية المحضر مع كريمة الترافل والفطر الشيتاكي مع الكمأة الإيطالية والجبنة البرميزان", "e": "Italian Arborio rice prepared with truffle cream, shiitake mushrooms, Italian truffle and parmesan", "p": 44, "c": 690}, {"s": "risotto", "a": ["ريزوتو الزعفران", "ريزيتو الزعفران"], "d": "أرز إيطالي بالزعفران والكريمة الإيطالية والتوابل الإيطالية الخفيفة", "e": "Italian rice with saffron, Italian cream and light Italian spices", "p": 46, "c": 620}, {"s": "risotto", "a": ["إضافة دجاج للريزوتو"], "d": "", "e": "", "p": 12, "c": null}, {"s": "risotto", "a": ["إضافة جمبري للريزوتو"], "d": "", "e": "", "p": 14, "c": null}, {"s": "pasta", "a": ["فوتتشيني ألفريدو"], "d": "معكرونة فوتوتشيني بصلصة ألفريدو الكريمية الغنية مع جبنة البارميزان ولمسة زبدة ناعمة مع التوابل الإيطالية", "e": "Fettuccine in rich creamy Alfredo sauce with parmesan, a touch of butter and Italian spices", "p": 40, "c": 720}, {"s": "pasta", "a": ["ريجاتوني بسكيولا"], "d": "معكرونة الريجاتوني بصلصة الكريمة الإيطالي اللذيذة والأعشاب الإيطالية وشرائح اللحم المقدد والريحان وجبنة البرميزان", "e": "Rigatoni in delicious Italian cream sauce with Italian herbs, cured beef slices, basil and parmesan", "p": 40, "c": 680}, {"s": "pasta", "a": ["فرتو دي ماري", "فوتو دي ماري"], "d": "معكرونة فوتوتشيني مع الجمبري والكالاماري وبلح البحر بصوص الكريمة الغنية بالأعشاب الإيطالية وجبنة البارميزان", "e": "Fettuccine with shrimp, calamari and mussels in cream sauce with Italian herbs and parmesan", "p": 44, "c": 691}, {"s": "pasta", "a": ["بيستو", "بيستو مع بذور اليقطين"], "d": "معكرونة فوتوتشيني مع صلصة الريحان وجبنة البارميزان وبذور اليقطين واللبنة", "e": "Fettuccine with basil sauce, parmesan, pumpkin seeds and labneh", "p": 42, "c": 650}, {"s": "pasta", "a": ["ريجاتوني لفتشنارا", "ريجاتوني لنشينرا", "ريجاتوني لافشنارا"], "d": "معكرونة ريجاتوني ممزوجة بالصلصة الحمراء والكريمة وقطع اللوز المحمص واللبنة وجبن البرميزان", "e": "Rigatoni mixed with red sauce and cream, roasted almond pieces, labneh and parmesan", "p": 39, "c": 687}, {"s": "pasta", "a": ["مرينارا ريجاتوني", "مرينار ريجاتوني", "ريجاتوني مارينارا"], "d": "معكرونة ريجاتوني مع صلصة الطماطم الإيطالي والأعشاب الإيطالية الغنية وجبنة البارميزان", "e": "Rigatoni with Italian tomato sauce, rich Italian herbs and parmesan", "p": 40, "c": 673}, {"s": "pasta", "a": ["سباغيتي بولونيز", "اسباجيتي بولونيز"], "d": "معكرونة اسباجتي مع صوص بولونيز باللحم المفروم وطماطم الشيري وورق الريحان وجبنة البارميزان", "e": "Spaghetti with minced-meat Bolognese sauce, cherry tomatoes, basil leaves and parmesan", "p": 39, "c": 673}, {"s": "pizza", "a": ["بيتزا بريسولا", "بريسولا بيتزا"], "d": "صلصة الطماطم الفاخرة مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش", "e": "Luxurious tomato sauce with tender chicken pieces, green and black olives and a drizzle of ranch sauce", "p": 78, "c": 980}, {"s": "pizza", "a": ["بيتزا مارجريتا", "مارغريتا نوبوليتانا", "مارجريتا نابوليتانا"], "d": "بيتزا مارجريتا الشهيرة على الطريقة الإيطالية مع صلصة طماطم إيطالية بالأعشاب مع أجود أنواع الموزاريلا الإيطالية", "e": "The famous Italian Margherita with herbed Italian tomato sauce and fine Italian mozzarella", "p": 52, "c": 650}, {"s": "pizza", "a": ["ترافل بيتزا"], "d": "صلصة كريمة الكمأة وزيت الترافل مع خليط الفطر الفاخر والدجاج", "e": "Truffle cream sauce and truffle oil with a premium mushroom mix and chicken", "p": 68, "c": 740}, {"s": "pizza", "a": ["فيجيتالي"], "d": "بيتزا نباتية بخضار مشوية طازجة مع صلصة الطماطم والموزاريلا", "e": "Vegetarian pizza with fresh grilled vegetables, tomato sauce and mozzarella", "p": 58, "c": 620}, {"s": "pizza", "a": ["بيتزا جبنة البوراتا", "بيتزا البوراتا"], "d": "بيتزا نابولية تقليدية مع صلصة الطماطم وجبنة البوراتا الإيطالية", "e": "Traditional Neapolitan pizza with tomato sauce and Italian burrata", "p": 74, "c": 780}, {"s": "pizza", "a": ["بيستو بيتزا"], "d": "بيتزا نابولي محضرة من صلصة البيستو والريحان مع جبنة الموزاريلا والدجاج والزيتون وطماطم مجففة وزعتر", "e": "Neapolitan pizza with pesto basil sauce, mozzarella, chicken, olives, sun-dried tomatoes and thyme", "p": 62, "c": 780}, {"s": "pizza", "a": ["بيتزا الأجبان الأربعة"], "d": "مجموعة من الأجبان الإيطالية بالإضافة إلى أوراق الجرجير والزعتر", "e": "A selection of Italian cheeses with arugula leaves and thyme", "p": 59, "c": 820}, {"s": "pizza", "a": ["بيبروني بيتزا"], "d": "شرائح بيبروني رقيقة مع صلصة طماطم وجبنة موزاريلا والزعتر", "e": "Thin pepperoni slices with tomato sauce, mozzarella and thyme", "p": 58, "c": 760}, {"s": "pizza", "a": ["هوت بريسولا بيتزا"], "d": "صلصة الكريمة الفاخرة مع قطع الدجاج الطرية والزيتون الأخضر والأسود مع الصلصة الحارة", "e": "Luxurious cream sauce with tender chicken, green and black olives and hot sauce", "p": 66, "c": 980}, {"s": "sweets", "a": ["تيراميسو"], "d": "طبقات كريمية من الماسكاربوني وبسكويت القهوة يعلوها لمسة من الكاكاو الفاخر", "e": "Creamy mascarpone layers with coffee biscuits topped with fine cocoa", "p": 38, "c": null}, {"s": "drinks", "a": ["عصير برتقال طازج"], "d": "", "e": "", "p": 16, "c": "keep"}, {"s": "drinks", "a": ["مشروبات غازيه"], "d": "بيبسي، بيبسي لايت، سبرايت", "e": "Pepsi, Pepsi Light, Sprite", "p": 5, "c": null}, {"s": "drinks", "a": ["مياه غازية"], "d": "", "e": "", "p": 9, "c": null}, {"s": "drinks", "a": ["مياه"], "d": "", "e": "", "p": 5, "c": null}, {"s": "breakfast", "a": ["ساندويتش حلومي", "سندوتش حلومي"], "d": "استمتع بساندويتش نابولية الخاص بنا محشوة بصوص البستو وجرجير وجبنة الحلوم ذات القوام المميز والنكهة المالحة اللذيذة", "e": "Our Neapolitan sandwich filled with pesto sauce, arugula and halloumi cheese with its distinctive texture and delicious salty flavor", "p": 29, "c": 384}, {"s": "breakfast", "a": ["ساندويتش تونة", "سندوتش تونه"], "d": "استمتع بساندويتش النابولية الخاص بنا مع حشوة التونة طازجة وجرجير وإضافات مختارة بعناية", "e": "Our Neapolitan sandwich with fresh tuna filling, arugula and carefully selected additions", "p": null, "c": "keep"}, {"s": "breakfast", "a": ["ساندويتش دجاج", "سندوتش دجاج"], "d": "استمتع بساندويتش النبولي الخاص بينا ومحشوة بادجاج مع جرجير مع مزيج من النكهات الطازجة وجبن البرمزان", "e": "Our Neapolitan sandwich filled with chicken and arugula, a mix of fresh flavors and parmesan", "p": null, "c": "keep"}, {"s": "breakfast", "a": ["ساندويتش تركي مدخن", "سندوتش تركي مدخن"], "d": "استمتع بساندويتش النابولية الخاص بنا محشوة لبنه وبستو وخص بشرائح التركي المدخن بنكهته الغنية والمميزة", "e": "Our Neapolitan sandwich filled with labneh, pesto and lettuce with smoked turkey slices", "p": 28, "c": 312}, {"s": "breakfast", "a": ["ساندويتش روستد بيف", "ساندويتش روست بيف", "سندوتش رستد بيف"], "d": "استمتع بساندويتش نابولية الخاص بنا محشوة بصوص البستو وجرجير وشرائح اللحم البقري المدخن بطعم غني", "e": "Our Neapolitan sandwich filled with pesto sauce, arugula and rich smoked beef slices", "p": 28, "c": 360}, {"s": "breakfast", "a": ["منقوشة بوراتا وتوت", "منقوشه بوراتا توت"], "d": "عجينة نابولية مخبوزة مع جبنة بوراتا وتوت البري المميزة", "e": "Baked Neapolitan dough with burrata cheese and distinctive wild berries", "p": 38, "c": 496}, {"s": "breakfast", "a": ["سكرامبل أفوكادو", "اسكر مبل افوكادو"], "d": "خبز ساوردو محمص، مع بيض مخفوق كريمي وأفوكادو طازج", "e": "Toasted sourdough bread with creamy scrambled eggs and fresh avocado", "p": 24, "c": 336}, {"s": "breakfast", "a": ["بيض بروسكيتا", "بيض بروسكتا"], "d": "خبز ساوردو محمص، مع بيض مسلوق وجرجير طازج", "e": "Toasted sourdough bread with boiled eggs and fresh arugula", "p": 24, "c": 304}, {"s": "breakfast", "a": ["منقوشة لبنة", "منقوشه لبنه"], "d": "عجينة نابولية مخبوزة، لبنة كريمية ولمسة من الطماطم المجففة وزيت الزيتون", "e": "Baked Neapolitan dough, creamy labneh and a touch of sun-dried tomatoes and olive oil", "p": 32, "c": 408}, {"s": "breakfast", "a": ["منقوشة لبنة وزعتر", "منقوشه لبنه وزعتر"], "d": "عجينة نابولية مخبوزة، لبنة كريمية، زعتر وزيت زيتون", "e": "Baked Neapolitan dough, creamy labneh, thyme and olive oil", "p": 32, "c": 448}, {"s": "breakfast", "a": ["منقوشة بوراتا وبيستو", "منقوشه بوراتا بيستو"], "d": "عجينة نابولية مخبوزة، بيستو طازج، جبنة بوراتا كريمية وصوص البستو اللذيذ وطماطم مجففة", "e": "Baked Neapolitan dough, fresh pesto, creamy burrata, delicious pesto sauce and sun-dried tomatoes", "p": 38, "c": 552}, {"s": "breakfast", "a": ["بيض ترافل", "بيض ترفل"], "d": "شرائح الديك الرومي الشهية مع الجبن الطري والخس الطازج وصوص البستو واللبنه", "e": "Delicious turkey slices with soft cheese, fresh lettuce, pesto sauce and labneh", "p": 25, "c": 280}, {"s": "breakfast", "a": ["أومليت فرنسي", "فرنش اوملت"], "d": "شرائح الديك الرومي الشهية مع الجبن الطري والخس الطازج وصوص البستو واللبنه", "e": "Delicious turkey slices with soft cheese, fresh lettuce, pesto sauce and labneh", "p": 22, "c": 248}, {"s": "breakfast", "a": ["عصير برتقال"], "d": "عصير برتقال طازج، غني بالنكهة الطبيعية والانتعاش لبداية صباح مشرقة ومفعمة بالحيوية", "e": "Fresh orange juice, rich in natural flavor and refreshment for a bright, lively morning", "p": 16, "c": 110}, {"s": "breakfast", "a": ["شاي إنجليزي"], "d": "شاي إنجليزي أسود كلاسيكي بنكهة غنية ولون عنبري دافئ يقدم ساخناً ليمنح لحظاتك لمسة من الهدوء والأناقة", "e": "Classic English black tea with a rich flavor and warm amber color, served hot", "p": 7, "c": 2}];
-function applyApproved2027(menu){
-  if(!Array.isArray(menu)||menu.some(s=>s&&s.approved2027))return menu;
-  APPROVED2027.forEach(en=>{
-    let sec=menu.find(s=>s.id===en.s);
-    if(!sec){sec={id:en.s,name:en.s==="sweets"?"الحلى":en.s,items:[]};const di=menu.findIndex(s=>s.id==="drinks");if(di>=0)menu.splice(di,0,sec);else menu.push(sec)}
-    let it=sec.items.find(x=>en.a.includes(x.n));
-    if(!it){it={n:en.a[0]};sec.items.push(it)}
-    it.d=en.d; if(en.e)it.dEn=en.e; else delete it.dEn;
-    if(en.p!=null)it.p=en.p;
-    if(en.c!=="keep")it.c=en.c;
-  });
-  menu.forEach(s=>{s.approved2027=1});
-  return menu;
-}
-function stripRemoved(menu){if(!Array.isArray(menu))return menu;const SODAS=["بيبسي","بيبسي لايت","سبرايت"];return applyApproved2027(menu.map(sec=>{let items=(sec.items||[]).filter(it=>it&&it.n!=="إضافة دجاج للباستا"&&it.n!=="إضافة جمبري للباستا");const idx=items.findIndex(it=>SODAS.includes(it.n)||it.n==="مشروبات غازيه");if(idx>=0){const _oldSoda=items[idx];items=items.filter(it=>!SODAS.includes(it.n)&&it.n!=="مشروبات غازيه");items.splice(Math.min(idx,items.length),0,{..._oldSoda,n:"مشروبات غازيه",d:"بيبسي، بيبسي لايت، سبرايت",p:5,c:null,img:_oldSoda.img||"assets/soda.svg"})}if(sec.id==="pasta"){const b=items.find(it=>/بلونيز|بولونيز/.test(it.n));if(b){b.n="سباغيتي بولونيز";b.p=39}else items.push({n:"سباغيتي بولونيز",d:"",p:39,c:null})}if(sec.id==="breakfast"){const g=items.find(it=>/جرانولا/.test(it.n)&&!/بانانا/.test(it.n));if(g){g.n="دولتشي زبادي يوناني بالجرانولا";g.p=26}else items.push({n:"دولتشي زبادي يوناني بالجرانولا",d:"",p:26,c:null});const bn=items.find(it=>/بانانا/.test(it.n));if(bn){bn.n="دولتشي جرانولا بانانا";bn.p=26}else items.push({n:"دولتشي جرانولا بانانا",d:"",p:26,c:null})}return {...sec,items}}))}
+const MENU_ORDER=["breakfast","appetizers","salads","risotto","pasta","pizza","drinks"];
+function stripRemoved(menu){if(!Array.isArray(menu))return menu;const SODAS=["بيبسي","بيبسي لايت","سبرايت"];return menu.filter(sec=>sec&&sec.id!=="sweets"&&sec.name!=="الحلى").map(sec=>{let items=(sec.items||[]).filter(it=>it&&it.n!=="تيراميسو"&&it.n!=="Tiramisu"&&it.n!=="إضافة دجاج للباستا"&&it.n!=="إضافة جمبري للباستا");const idx=items.findIndex(it=>SODAS.includes(it.n)||it.n==="مشروبات غازيه");if(idx>=0){items=items.filter(it=>!SODAS.includes(it.n)&&it.n!=="مشروبات غازيه");items.splice(Math.min(idx,items.length),0,{n:"مشروبات غازيه",d:"بيبسي، بيبسي لايت، سبرايت",p:5,c:null,img:"assets/soda.svg"})}if(sec.id==="pasta"){const b=items.find(it=>/بلونيز|بولونيز/.test(it.n));if(b){b.n="سباغيتي بولونيز";b.p=39}else items.push({n:"سباغيتي بولونيز",d:"",p:39,c:null})}if(sec.id==="breakfast"){const g=items.find(it=>/جرانولا/.test(it.n)&&!/بانانا/.test(it.n));if(g){g.n="دولتشي زبادي يوناني بالجرانولا";g.p=26}else items.push({n:"دولتشي زبادي يوناني بالجرانولا",d:"",p:26,c:null});const bn=items.find(it=>/بانانا/.test(it.n));if(bn){bn.n="دولتشي جرانولا بانانا";bn.p=26}else items.push({n:"دولتشي جرانولا بانانا",d:"",p:26,c:null})}return {...sec,items}})}
 const BREAKFAST_OLD_IDS=["breakfast-sandwiches","egg-dishes","manakish","italian-tea"];
 function mergeBreakfast(menu){
   if(!validMenu(menu))return menu;
   const hasOld=menu.some(s=>BREAKFAST_OLD_IDS.includes(s.id));
   const existing=menu.find(s=>s.id==="breakfast");
-  const _stripped=stripRemoved(menu);const rest=_stripped.filter(s=>s.id!=="breakfast"&&!BREAKFAST_OLD_IDS.includes(s.id));
+  const rest=stripRemoved(menu).filter(s=>s.id!=="breakfast"&&!BREAKFAST_OLD_IDS.includes(s.id));
   let bf;
-  if(existing&&!hasOld){bf=_stripped.find(s=>s.id==="breakfast")||existing}
+  if(existing&&!hasOld){bf=existing}
   else{
     const def=DEFAULT_MENU.find(s=>s.id==="breakfast");
     const prev={};
@@ -719,7 +696,7 @@ function loadMenu(){
     const saved=JSON.parse(localStorage.getItem(MENU_KEY)||"null");
     if(validMenu(saved)){return mergeBreakfast(saved)}
   }catch(e){}
-  return mergeBreakfast(JSON.parse(JSON.stringify(DEFAULT_MENU)));
+  return JSON.parse(JSON.stringify(DEFAULT_MENU));
 }
 let MENU=loadMenu();
 const OFFERS_KEY="brisola_offers_v1",OFFER_IMAGES_KEY="brisola_offer_images_v1";
@@ -884,15 +861,15 @@ function saveMenu(){try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catc
 function adminCatOptions(){
   $("adminCat").innerHTML=MENU.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
 }
-function clearAdminForm(){adminEdit=null;$("adminName").value="";$("adminNameEn").value="";$("adminDesc").value="";$("adminDescEn").value="";$("adminPrice").value="";$("adminCal").value="";$("adminPrep").value="";$("adminSauce").value="";$("adminToday").checked=false;$("adminHot").checked=false;$("adminAvail").checked=true;$("adminImgUrl").value="";$("adminImgFile").value="";setAdminImg("")}
+function clearAdminForm(){adminEdit=null;$("adminName").value="";$("adminDesc").value="";$("adminPrice").value="";$("adminCal").value="";$("adminSauce").value="";$("adminToday").checked=false;$("adminHot").checked=false;$("adminImgUrl").value="";$("adminImgFile").value="";setAdminImg("")}
 let offerEditId=null,offerImgData="",offerImgCleared=false;
 function showOfferPreview(src){const pv=$("offerImgPreview");if(src){pv.src=src;pv.style.display="block";$("offerImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("offerImgClear").style.display="none"}}
-function clearOfferForm(){offerEditId=null;offerImgData="";offerImgCleared=false;$("offerTitle").value="";$("offerTitleEn").value="";$("offerDesc").value="";$("offerDescEn").value="";$("offerPrice").value="";$("offerImgFile").value="";showOfferPreview("");$("offerSave").textContent="إضافة عرض"}
-function renderAdminOffers(){const box=$("offerList");if(!box)return;box.innerHTML=OFFERS.length?OFFERS.map(o=>{const img=offerImg(o);return `<div class="offer-row"><div style="display:flex;gap:10px;align-items:center">${img?`<img class="offer-thumb" src="${escOffer(img)}" alt="">`:""}<div><b>${escOffer(o.title)}</b><div style="font-size:13px;color:var(--muted)">${o.price==null?"بدون سعر":Number(o.price)+" ريال"}</div></div></div><div class="admin-actions"><button data-oedit="${escOffer(o.id)}">تعديل</button><button class="danger" data-odel="${escOffer(o.id)}">حذف</button></div></div>`}).join(""):`<div style="font-size:14px;color:var(--muted);margin-top:8px">لا توجد عروض بعد.</div>`;document.querySelectorAll("[data-oedit]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.oedit);if(!o)return;offerEditId=o.id;offerImgData="";offerImgCleared=false;$("offerTitle").value=o.title;$("offerTitleEn").value=o.titleEn||"";$("offerDesc").value=o.desc||"";$("offerDescEn").value=o.descEn||"";$("offerPrice").value=o.price==null?"":o.price;$("offerImgFile").value="";showOfferPreview(offerImg(o));$("offerSave").textContent="حفظ العرض";$("offerTitle").scrollIntoView({behavior:"smooth",block:"center"});$("offerTitle").focus()});document.querySelectorAll("[data-odel]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.odel);if(!o||!confirm("حذف عرض: "+o.title+"؟"))return;if(o.imgKey)delete OFFER_IMAGES[o.imgKey];OFFERS=OFFERS.filter(x=>x.id!==o.id);clearOfferForm();saveMenu();toast("تم حذف العرض")})}
+function clearOfferForm(){offerEditId=null;offerImgData="";offerImgCleared=false;$("offerTitle").value="";$("offerDesc").value="";$("offerPrice").value="";$("offerImgFile").value="";showOfferPreview("");$("offerSave").textContent="إضافة عرض"}
+function renderAdminOffers(){const box=$("offerList");if(!box)return;box.innerHTML=OFFERS.length?OFFERS.map(o=>{const img=offerImg(o);return `<div class="offer-row"><div style="display:flex;gap:10px;align-items:center">${img?`<img class="offer-thumb" src="${escOffer(img)}" alt="">`:""}<div><b>${escOffer(o.title)}</b><div style="font-size:13px;color:var(--muted)">${o.price==null?"بدون سعر":Number(o.price)+" ريال"}</div></div></div><div class="admin-actions"><button data-oedit="${escOffer(o.id)}">تعديل</button><button class="danger" data-odel="${escOffer(o.id)}">حذف</button></div></div>`}).join(""):`<div style="font-size:14px;color:var(--muted);margin-top:8px">لا توجد عروض بعد.</div>`;document.querySelectorAll("[data-oedit]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.oedit);if(!o)return;offerEditId=o.id;offerImgData="";offerImgCleared=false;$("offerTitle").value=o.title;$("offerDesc").value=o.desc||"";$("offerPrice").value=o.price==null?"":o.price;$("offerImgFile").value="";showOfferPreview(offerImg(o));$("offerSave").textContent="حفظ العرض";$("offerTitle").scrollIntoView({behavior:"smooth",block:"center"});$("offerTitle").focus()});document.querySelectorAll("[data-odel]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.odel);if(!o||!confirm("حذف عرض: "+o.title+"؟"))return;if(o.imgKey)delete OFFER_IMAGES[o.imgKey];OFFERS=OFFERS.filter(x=>x.id!==o.id);clearOfferForm();saveMenu();toast("تم حذف العرض")})}
 $("offerImgClear").onclick=()=>{$("offerImgFile").value="";offerImgData="";offerImgCleared=true;showOfferPreview("")};
 $("offerImgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;cropImageFile(f,800,1000,.82,data=>{offerImgData=data;offerImgCleared=false;showOfferPreview(offerImgData);toast("تم تجهيز صورة العرض على مقاس 4:5")})});
 $("offerNew").onclick=()=>clearOfferForm();
-$("offerSave").onclick=()=>{const title=$("offerTitle").value.trim();if(!title){toast("اكتب عنوان العرض");return}const pv=$("offerPrice").value.trim();const price=pv===""?null:Number(pv);if(pv!==""&&(!isFinite(price)||price<0)){toast("سعر العرض غير صحيح");return}const id=offerEditId||("offer-"+Date.now().toString(36));const old=OFFERS.find(x=>x.id===id);let imgKey=old?old.imgKey||"":"",imgUrl=old?old.imgUrl||"":"";if(offerImgData){imgKey=offerImgKey(id);OFFER_IMAGES[imgKey]=offerImgData;imgUrl=""}else if(offerImgCleared){if(imgKey)delete OFFER_IMAGES[imgKey];imgKey="";imgUrl=""}const o={id,title,titleEn:$("offerTitleEn").value.trim(),desc:$("offerDesc").value.trim(),descEn:$("offerDescEn").value.trim(),price,imgKey,imgUrl};if(old)OFFERS=OFFERS.map(x=>x.id===id?o:x);else OFFERS.unshift(o);clearOfferForm();saveMenu();toast("تم حفظ العرض")};
+$("offerSave").onclick=()=>{const title=$("offerTitle").value.trim();if(!title){toast("اكتب عنوان العرض");return}const pv=$("offerPrice").value.trim();const price=pv===""?null:Number(pv);if(pv!==""&&(!isFinite(price)||price<0)){toast("سعر العرض غير صحيح");return}const id=offerEditId||("offer-"+Date.now().toString(36));const old=OFFERS.find(x=>x.id===id);let imgKey=old?old.imgKey||"":"",imgUrl=old?old.imgUrl||"":"";if(offerImgData){imgKey=offerImgKey(id);OFFER_IMAGES[imgKey]=offerImgData;imgUrl=""}else if(offerImgCleared){if(imgKey)delete OFFER_IMAGES[imgKey];imgKey="";imgUrl=""}const o={id,title,desc:$("offerDesc").value.trim(),price,imgKey,imgUrl};if(old)OFFERS=OFFERS.map(x=>x.id===id?o:x);else OFFERS.unshift(o);clearOfferForm();saveMenu();toast("تم حفظ العرض")};
 let adDraftImg={};
 function renderAdminAds(){const box=document.getElementById("adsAdminGrid");if(!box)return;box.innerHTML=ADS.map((a,i)=>{const img=adDraftImg[i]!==undefined?adDraftImg[i]:adImg(a,i);return `<div class="ad-slot"><h4>خانة ${i+1}${a?" — فيها إعلان":" — فاضية"}</h4><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">${img?`<img class="ad-prev" style="display:block" src="${escOffer(img)}" alt="معاينة الإعلان">`:`<div class="ad-empty">مساحة إعلانية</div>`}<div style="flex:1;min-width:180px" class="admin-form"><input id="adTitle${i}" placeholder="عنوان الإعلان (اختياري)" value="${escOffer(a?a.title||"":"")}"><input id="adLink${i}" placeholder="لينك الإعلان أو رقم واتساب (اختياري)" value="${escOffer(a?a.link||"":"")}"><label for="adFile${i}" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px;text-align:center">📷 ارفع صورة الإعلان</label><input id="adFile${i}" type="file" accept="image/*" style="display:none"></div></div><div style="display:flex;gap:10px;margin-top:10px"><button class="btn btn-gold" data-adsave="${i}" style="flex:1">حفظ ونشر الإعلان</button>${a?`<button class="closebtn" data-addel="${i}" style="border-color:#ff8a8a;color:#ffd7d7">مسح الإعلان</button>`:""}</div></div>`}).join("");
   ADS.forEach((a,i)=>{const f=document.getElementById("adFile"+i);if(f)f.addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;cropImageFile(file,720,720,.8,data=>{adDraftImg[i]=data;renderAdminAds();toast("تم تجهيز صورة الإعلان مربعة — اضغط حفظ ونشر")})})});
@@ -904,7 +881,7 @@ function renderAdmin(){
   $("adminList").innerHTML=MENU.map(s=>`<div><b style="color:var(--gold2)">${s.name}</b><div class="admin-grid" style="margin-top:8px">${s.items.map((it,i)=>`<div class="admin-row"><div>${it.img?`<img class="admin-thumb" src="${it.img}" alt="">`:""}<b>${it.n}</b><small>${it.p===null?"سعر اليوم":it.p+" ريال"}${it.c?" — "+it.c+" سعرة":""}</small></div><div class="admin-actions"><button data-aedit="${s.id}:${i}">تعديل</button><button class="danger" data-adel="${s.id}:${i}">حذف</button></div></div>`).join("")}</div></div>`).join("");
   document.querySelectorAll("[data-aedit]").forEach(b=>b.onclick=()=>{
     const[cid,idx]=b.dataset.aedit.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];adminEdit={cid,idx:+idx};
-    $("adminCat").value=cid;$("adminName").value=it.n;$("adminNameEn").value=it.nEn||(typeof RZ_EN!=="undefined"?RZ_EN[it.n]||"":"");$("adminDescEn").value=it.dEn||"";$("adminPrep").value=it.prep!=null?it.prep:"";$("adminAvail").checked=!(it.avail===false||it.avail===0);$("adminImgUrl").value=(it.img&&it.img.startsWith("http"))?it.img:"";setAdminImg(it.img||"");$("adminDesc").value=it.d||"";$("adminPrice").value=it.p===null?"":it.p;$("adminCal").value=it.c||"";$("adminSauce").value=it.sauce||"";$("adminToday").checked=it.p===null;$("adminHot").checked=!!it.hot;
+    $("adminCat").value=cid;$("adminName").value=it.n;$("adminImgUrl").value=(it.img&&it.img.startsWith("http"))?it.img:"";setAdminImg(it.img||"");$("adminDesc").value=it.d||"";$("adminPrice").value=it.p===null?"":it.p;$("adminCal").value=it.c||"";$("adminSauce").value=it.sauce||"";$("adminToday").checked=it.p===null;$("adminHot").checked=!!it.hot;
     $("adminName").scrollIntoView({behavior:"smooth",block:"center"});$("adminName").focus();
   });
   document.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>{
@@ -971,7 +948,7 @@ $("adminSave").onclick=()=>{
   const today=$("adminToday").checked;
   const price=today?null:Number($("adminPrice").value);
   if(!today&&(!price||price<=0)){toast("اكتب سعرًا صحيحًا أو اختر سعر اليوم");$("adminPrice").focus();return}
-  const item={n:name,nEn:$("adminNameEn").value.trim(),d:$("adminDesc").value.trim(),dEn:$("adminDescEn").value.trim(),p:price,c:$("adminCal").value?Number($("adminCal").value):null};if(!item.nEn)delete item.nEn;if(!item.dEn)delete item.dEn;const _prep=$("adminPrep").value.trim();if(_prep&&isFinite(Number(_prep))&&Number(_prep)>0)item.prep=Math.round(Number(_prep));if(!$("adminAvail").checked)item.avail=false;
+  const item={n:name,d:$("adminDesc").value.trim(),p:price,c:$("adminCal").value?Number($("adminCal").value):null};
   if($("adminSauce").value)item.sauce=$("adminSauce").value;
   if($("adminHot").checked)item.hot=1;
   if(adminImgData)item.img=adminImgData;
@@ -1097,8 +1074,8 @@ renderCats();renderOffers();renderMenu();renderAds();loadOnline();
 </script>
 
 <script id="rizzo-i18n">
-const RZ_CAT_EN={"breakfast": "Breakfast Menu", "appetizers": "Soups & Appetizers", "salads": "Salads", "risotto": "Risotto", "pasta": "Pasta", "pizza": "Pizza", "sweets": "Sweets", "drinks": "Drinks"};
-const RZ_EN={"ساندويتش حلومي": "Halloumi Sandwich", "ساندويتش تونة": "Tuna Sandwich", "ساندويتش دجاج": "Chicken Sandwich", "ساندويتش تركي مدخن": "Smoked Turkey Sandwich", "ساندويتش روست بيف": "Roast Beef Sandwich", "سكرامبل أفوكادو": "Scrambled Eggs & Avocado", "بيض بروسكيتا": "Egg Bruschetta", "بيض ترافل": "Truffle Eggs", "أومليت فرنسي": "French Omelette", "منقوشة لبنة": "Labneh Manakish", "منقوشة لبنة وزعتر": "Labneh & Zatar Manakish", "منقوشة بوراتا وبيستو": "Burrata & Pesto Manakish", "منقوشة بوراتا وتوت": "Burrata & Berries Manakish", "براد شاي": "Tea Pot", "كوب شاي": "Tea Cup", "شوربة بريسولا ماشروم": "Brisola Mushroom Soup", "أصابع موزاريلا": "Mozzarella Sticks", "ارنشينو بورشيني": "Porcini Arancino", "فرنش فرايز": "French Fries", "تشيز فرايز": "Cheese Fries", "بريسولا سلاط بوراتا": "Brisola Burrata Salad", "سيزار سلاط": "Caesar Salad", "فنسيا سلاط": "Venezia Salad", "تشيكن سيزار سلاط": "Chicken Caesar Salad", "ريزوتو ترافل ماشروم": "Truffle Mushroom Risotto", "ريزوتو الزعفران": "Saffron Risotto", "إضافة دجاج للريزوتو": "Add Chicken to Risotto", "إضافة جمبري للريزوتو": "Add Shrimp to Risotto", "فوتتشيني ألفريدو": "Fettuccine Alfredo", "ريجاتوني بسكيولا": "Rigatoni Boscaiola", "فرتو دي ماري": "Frutti di Mare", "بيستو": "Pesto Pasta", "ريجاتوني لنشينرا": "Rigatoni Lincinera", "مرينار ريجاتوني": "Marinara Rigatoni", "إضافة دجاج للباستا": "Add Chicken to Pasta", "إضافة جمبري للباستا": "Add Shrimp to Pasta", "بيتزا بريسولا": "Brisola Pizza", "مارغريتا نوبوليتانا": "Margherita Napoletana", "ترافل بيتزا": "Truffle Pizza", "فيجيتالي": "Vegetale Pizza", "بيتزا جبنة البوراتا": "Burrata Cheese Pizza", "بيستو بيتزا": "Pesto Pizza", "بيتزا الأجبان الأربعة": "Four Cheese Pizza", "بيبروني بيتزا": "Pepperoni Pizza", "هوت بريسولا بيتزا": "Hot Brisola Pizza", "عصير برتقال طازج": "Fresh Orange Juice", "سباغيتي بولونيز": "Spaghetti Bolognese", "دولتشي زبادي يوناني بالجرانولا": "Dolce Greek Yogurt with Granola", "دولتشي جرانولا بانانا": "Dolce Granola Banana", "مشروبات غازيه": "Soft Drinks", "مياه غازية": "Sparkling Water", "مياه": "Water", "روما روكا": "Roma Rucola", "تيراميسو": "Tiramisu", "عصير برتقال": "Orange Juice", "شاي إنجليزي": "English Tea"};
+const RZ_CAT_EN={"breakfast": "Breakfast Menu", "appetizers": "Soups & Appetizers", "salads": "Salads", "risotto": "Risotto", "pasta": "Pasta", "pizza": "Pizza", "drinks": "Drinks"};
+const RZ_EN={"ساندويتش حلومي": "Halloumi Sandwich", "ساندويتش تونة": "Tuna Sandwich", "ساندويتش دجاج": "Chicken Sandwich", "ساندويتش تركي مدخن": "Smoked Turkey Sandwich", "ساندويتش روست بيف": "Roast Beef Sandwich", "سكرامبل أفوكادو": "Scrambled Eggs & Avocado", "بيض بروسكيتا": "Egg Bruschetta", "بيض ترافل": "Truffle Eggs", "أومليت فرنسي": "French Omelette", "منقوشة لبنة": "Labneh Manakish", "منقوشة لبنة وزعتر": "Labneh & Zatar Manakish", "منقوشة بوراتا وبيستو": "Burrata & Pesto Manakish", "منقوشة بوراتا وتوت": "Burrata & Berries Manakish", "براد شاي": "Tea Pot", "كوب شاي": "Tea Cup", "شوربة بريسولا ماشروم": "Brisola Mushroom Soup", "أصابع موزاريلا": "Mozzarella Sticks", "ارنشينو بورشيني": "Porcini Arancino", "فرنش فرايز": "French Fries", "تشيز فرايز": "Cheese Fries", "بريسولا سلاط بوراتا": "Brisola Burrata Salad", "سيزار سلاط": "Caesar Salad", "فنسيا سلاط": "Venezia Salad", "تشيكن سيزار سلاط": "Chicken Caesar Salad", "ريزوتو ترافل ماشروم": "Truffle Mushroom Risotto", "ريزوتو الزعفران": "Saffron Risotto", "إضافة دجاج للريزوتو": "Add Chicken to Risotto", "إضافة جمبري للريزوتو": "Add Shrimp to Risotto", "فوتتشيني ألفريدو": "Fettuccine Alfredo", "ريجاتوني بسكيولا": "Rigatoni Boscaiola", "فرتو دي ماري": "Frutti di Mare", "بيستو": "Pesto Pasta", "ريجاتوني لنشينرا": "Rigatoni Lincinera", "مرينار ريجاتوني": "Marinara Rigatoni", "إضافة دجاج للباستا": "Add Chicken to Pasta", "إضافة جمبري للباستا": "Add Shrimp to Pasta", "بيتزا بريسولا": "Brisola Pizza", "مارغريتا نوبوليتانا": "Margherita Napoletana", "ترافل بيتزا": "Truffle Pizza", "فيجيتالي": "Vegetale Pizza", "بيتزا جبنة البوراتا": "Burrata Cheese Pizza", "بيستو بيتزا": "Pesto Pizza", "بيتزا الأجبان الأربعة": "Four Cheese Pizza", "بيبروني بيتزا": "Pepperoni Pizza", "هوت بريسولا بيتزا": "Hot Brisola Pizza", "عصير برتقال طازج": "Fresh Orange Juice", "سباغيتي بولونيز": "Spaghetti Bolognese", "دولتشي زبادي يوناني بالجرانولا": "Dolce Greek Yogurt with Granola", "دولتشي جرانولا بانانا": "Dolce Granola Banana", "مشروبات غازيه": "Soft Drinks", "مياه غازية": "Sparkling Water", "مياه": "Water"};
 const RZ_DESC_EN={"شوربة الماشروم الغنية بالكريمة مع قطع الدجاج الطرية ممزوجة بنكهة الفطر الطازج والتوابل الخفيفة بقوام كريمي وغني": "Rich creamy mushroom soup with tender chicken pieces, fresh mushroom flavor and light spices", "جبنة موزاريلا مقلي مقدم بالطريقة الإيطال": "Fried mozzarella served the Italian way", "جبنة موزاريلا مقلي مقدم بالطريقة الإيطالية": "Fried mozzarella served the Italian way", "كرات الريزوتو مع الجبنة والماشروم والأعشاب الإيطالية": "Risotto balls with cheese, mushroom and Italian herbs", "بطاطس مقلية ذهبية ومقرمشة من الخارج، طرية من الداخل، تُقدّم ساخنة لتستمتع بمذاقها اللذيذ": "Golden fries, crispy outside and soft inside, served hot", "بطاطس مقلية ذهبية ومقرمشة، مغطاة بصلصة الجبن الكريمية الغنية لتجربة مليئة بالنكهة واللذة": "Golden crispy fries covered with rich creamy cheese sauce", "جبنة البوراتا الطازجة مع سلطة الطماطم الكرزية وصوص البلسميك والأعشاب الإيطالية مع مزيج من الفواكه": "Fresh burrata with cherry tomato salad, balsamic sauce, Italian herbs and mixed fruits", "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر": "The famous Caesar salad with romaine lettuce, parmesan and Caesar sauce", "سلطة مكونة من خس الرومانو وأوراق الجرجير مع الطماطم الكرزية ممزوجة بصوص سلنترو": "Romaine lettuce and arugula with cherry tomatoes in cilantro sauce", "سلطة السيزر الشهيرة مكونة من خس الرومانو وجبنة البارميزان وصوص السيزر مع قطعة الدجاج المشوي على الفحم": "Caesar salad with romaine, parmesan, Caesar sauce and charcoal-grilled chicken", "الأرز الشهير من إقليم أربوريو الإيطالية المحضر مع كريمة الترافل والفطر الشيتاكي المزين بشرائح الكمأة الإيطالية": "Arborio rice with truffle cream and shiitake mushroom, topped with Italian truffle slices", "بكريمة الزعفران نقدم لكم الأرز الإيطالي الشهير بالزعفران": "Italian saffron rice with saffron cream", "باستا فوتوتشيني بصلصة ألفريدو الكريمية الغنية مع جبنة البارميزان ولمسة زبدة ناعمة": "Fettuccine in rich creamy Alfredo sauce with parmesan and a touch of butter", "باستا الريجاتوني بصوص الكريمة الإيطالي اللذيذ مع جبنة البارميزان والأعشاب الإيطالية مضافاً لها السندرايت توميتو والبيف بيكون": "Rigatoni in Italian cream sauce with parmesan, Italian herbs, sun-dried tomato and beef bacon", "باستا اللاجويني مع الجمبري والكالاماري وبلح البحر بصلصة الطماطم الغنية بالأعشاب الإيطالية وجبنة البارميزان": "Linguine with shrimp, calamari and mussels in tomato sauce with Italian herbs and parmesan", "باستا فوتوتشيني مع صوص الريحان وجبنة البارميزان وبذور اليقطين": "Fettuccine with basil pesto sauce, parmesan and pumpkin seeds", "باستا ريجاتوني المكس صوص (وايت صوص والبنك صوص) صوص الكريمة مع صوص الطماطم الممكس مع الزبدة الناعمة الكريمية وجبنة البارميزان": "Rigatoni with mixed white and pink sauces, creamy butter and parmesan", "باستا ريجاتوني مع صوص الطماطم البنكي والأعشاب الإيطالية الغنية وجبنة البارميزان": "Rigatoni with pink tomato sauce, Italian herbs and parmesan", "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش": "Luxurious cream sauce with tender chicken, green and black olives and ranch drizzle", "بيتزا مارغريتا الشهيرة على الطريقة النابولية مع صوص طماطم سان مارزانو الإيطالي مع أجود أنواع الموزاريلا الإيطالية": "Neapolitan Margherita with San Marzano tomato sauce and fine Italian mozzarella", "صوص كريمة الترافل، شرائح الكمأة الإيطالية مع رشة من زيت الترافل مع خليط الفطر الفاخر": "Truffle cream sauce, Italian truffle slices, truffle oil and premium mushroom mix", "بيتزا نباتية بخضار مشوية طازجة مع صلصة الطماطم والموزاريلا": "Vegetarian pizza with fresh grilled vegetables, tomato sauce and mozzarella", "بيتزا نابولية تقليدية مع صوص الطماطم وجبنة البوراتا الإيطالية": "Traditional Neapolitan pizza with tomato sauce and Italian burrata", "بيتزا نابولية محضرة من صلصة البيستو والريحان مع جبنة الموزاريلا": "Neapolitan pizza with pesto basil sauce and mozzarella", "بيتزا محضرة من الصلصة البيضاء مع مزيج من جبنة الموزاريلا وجبنة القورقونزولا والامنتال وجبنة الماعز مزينة بأوراق الجرجير": "White sauce pizza with mozzarella, gorgonzola, emmental and goat cheese, topped with arugula", "شرائح بيبروني رقيقة مع صلصة طماطم وجبنة موزاريلا وأوراق الأوريغانو": "Thin pepperoni slices with tomato sauce, mozzarella and oregano leaves", "صوص الكريمة الفاخر مع قطع الدجاج الطرية والزيتون الأخضر والأسود برشة من صوص الرانش مع الصوص الحار": "Luxurious cream sauce with tender chicken, olives, ranch and hot sauce", "طبقات كريمية من الماسكاربوني وبسكويت القهوة يعلوها لمسة من الكاكاو الفاخر": "Creamy mascarpone layers with coffee biscuits and a touch of fine cocoa"};
 let RZ_LANG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("brisola_lang")||"ar";
 const RZ_T={ar:{offers:"🎁 العروض",signin:"تسجيل",search:"بحث",kcal:"سعرة",today:"سعر اليوم",sar:"ريال",nooffers:"لا توجد عروض حاليًا",name:"بريسولا",choose:"اختر المنيو",bf:"منيو الفطار",bfSub:"ساندويتشات إيطالية، أطباق بيض، مناقيش، وشاي إيطالي",bfOpen:"افتح منيو الفطار ←",main:"منيو الأساسي",mainSub:"شوربة ومقبلات، سلطات، ريزوتو، باستا، بيتزا، ومشروبات",mainOpen:"افتح منيو الأساسي ←",ads:"إعلانات",adSpace:"مساحة إعلانية",back:"→ رجوع لاختيار المنيو",toMain:"روح لمنيو الأساسي",toBf:"روح لمنيو الفطار",item:"صنف",cats:"أقسام",hot:"الأكثر طلبًا ⭐"},
@@ -1189,475 +1166,5 @@ rzApply();
   if(close)close.addEventListener('click',function(){hint.style.display='none';try{sessionStorage.setItem('brisola-ios-hint','1')}catch(e){}});
 })();
 </script>
-<style>/* brisola-features-20270101: open status, sold out, prep time, prominent offers */
-.open-status{display:inline-flex;align-items:center;gap:8px;margin:10px auto 2px;padding:8px 18px;border-radius:999px;font-size:14.5px;font-weight:900;position:relative;border:1.5px solid #d9c9a3;background:#f7f1e3;color:#23260f}
-.open-status-wrap{text-align:center;padding:0 14px}
-.open-status .dot{width:10px;height:10px;border-radius:50%;background:#cfc7ae;flex:0 0 auto}
-.open-status.is-open{border-color:#2e9e5b;background:#e6f6ec;color:#14532d}
-.open-status.is-open .dot{background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.22)}
-.open-status.is-closed{border-color:#b01e24;background:#fdecec;color:#7f1d1d}
-.open-status.is-closed .dot{background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.2)}
-.card.soldout{opacity:.82}
-.card.soldout h3{color:#8a8a7a!important}
-.card.soldout .card-imgwrap img{filter:grayscale(1);opacity:.5}
-.pill-soldout{background:#b01e24;color:#fff}
-.pill-prep{border:1px solid #d9c9a3;color:#6b5a1e;background:#f7f1e3}
-.offers-sec.prominent{max-width:980px;margin:0 auto;padding:34px 14px 8px;background:transparent}
-.offers-sec.prominent .sec-title h2{background:linear-gradient(180deg,#c93a3a,#b01e24);color:#fff;border-color:#b01e24;font-size:23px;padding:9px 26px}
-.offers-sec.prominent .offer-card{border:2px solid #e3c96a;background:linear-gradient(180deg,#fff8e6,#fff);box-shadow:0 10px 24px rgba(35,38,15,.14)}
-.offers-sec.prominent .offer-card h3{color:#23260f}
-.offers-sec.prominent .offer-card p{color:#5a6b52}
-.offers-sec.prominent .offer-card .offer-price{color:#b01e24}
-.offers-sec.prominent .offer-badge{display:inline-block;background:#b01e24;color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900;margin-bottom:7px}
-.hours-row{display:grid;grid-template-columns:74px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px}
-.hours-row b{color:var(--gold2);font-size:14px}
-.hours-row input[type="time"]{padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#123;font-family:inherit;font-size:14px;width:100%}
-.hours-row label{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--cream);white-space:nowrap}
-.sec-setting-row{display:grid;grid-template-columns:1fr 1fr 92px;gap:8px;margin-top:8px;align-items:center}
-.sec-setting-row b{color:var(--gold2);font-size:14px}
-@media(max-width:560px){.hours-row{grid-template-columns:62px 1fr 1fr}.hours-row label{grid-column:2/4}.sec-setting-row{grid-template-columns:1fr 92px}.sec-setting-row b{grid-column:1/3}}
-.panel-tabs{flex-wrap:wrap}
-.panel-tabs button{flex:1 1 30%}
-</style>
-<script>/* brisola-features-20270101 */
-(function(){
-"use strict";
-var esc=window.escOffer||function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-function lang(){return (typeof RZ_LANG!=="undefined"&&RZ_LANG==="en")?"en":"ar"}
-
-/* ---------- settings (opening hours) stored in brisolaImages/__settings__ ---------- */
-var SETTINGS_KEY="brisola_settings_v1";
-function emptyDays(){return Array.from({length:7},function(){return{closed:false,open:"",close:""}})}
-function sanitizeSettings(s){
-  var out={hoursEnabled:!!(s&&s.hoursEnabled),days:emptyDays()};
-  if(s&&Array.isArray(s.days))for(var i=0;i<7;i++){var d=s.days[i];if(d)out.days[i]={closed:!!d.closed,open:/^\d{2}:\d{2}$/.test(d.open||"")?d.open:"",close:/^\d{2}:\d{2}$/.test(d.close||"")?d.close:""}}
-  return out;
-}
-var SETTINGS=sanitizeSettings(null),settingsLoaded=false,settingsUserSaved=false;
-try{var _cached=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(_cached)SETTINGS=sanitizeSettings(_cached)}catch(e){}
-window.brisolaSettings=function(){return SETTINGS};
-
-/* ---------- status pill ---------- */
-var pill=null;
-function ensurePill(){
-  if(pill&&document.body.contains(pill))return pill;
-  var head=document.querySelector(".rz-head");
-  pill=document.createElement("div");pill.id="openStatus";pill.className="open-status neutral";
-  pill.innerHTML='<span class="dot"></span><span class="open-status-text"></span>';
-  if(head){
-    var wrap=document.createElement("div");wrap.className="open-status-wrap";wrap.appendChild(pill);
-    head.insertAdjacentElement("afterend",wrap);
-  }else{
-    var anchor=document.querySelector(".hero-branch");
-    if(!anchor)return null;
-    anchor.insertAdjacentElement("afterend",pill);
-  }
-  return pill;
-}
-function fmtTime(mins){
-  mins=((mins%1440)+1440)%1440;var h=Math.floor(mins/60),m=mins%60,h12=h%12;if(h12===0)h12=12;
-  var mm=String(m).padStart(2,"0");
-  return lang()==="en"?(h12+":"+mm+" "+(h<12?"AM":"PM")):(h12+":"+mm+" "+(h<12?"ص":"م"));
-}
-var DAY_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-var DAY_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-function riyadhNow(){
-  try{
-    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-    var wd="",h=0,m=0;
-    parts.forEach(function(p){if(p.type==="weekday")wd=p.value;if(p.type==="hour")h=+p.value;if(p.type==="minute")m=+p.value});
-    var day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(wd);
-    if(day<0)throw new Error("wd");
-    return{day:day,mins:(h%24)*60+m};
-  }catch(e){var d=new Date();return{day:d.getDay(),mins:d.getHours()*60+d.getMinutes()}}
-}
-function toMins(t){var p=String(t||"").split(":");return p.length===2?(+p[0])*60+(+p[1]):null}
-function dayInterval(d){ /* returns [open, close) close may exceed 1440 for overnight / 24h */
-  if(!d||d.closed)return null;
-  var o=toMins(d.open),c=toMins(d.close);
-  if(o==null||c==null)return null;
-  if(c<=o)c+=1440;
-  return[o,c];
-}
-function computeStatus(){
-  var en=lang()==="en";
-  if(!SETTINGS.hoursEnabled||!SETTINGS.days.some(function(d){return dayInterval(d)})){
-    return{cls:"neutral",text:en?"Opening hours: please contact us":"ساعات العمل: للاستفسار تواصل معنا"};
-  }
-  var now=riyadhNow();
-  for(var off=0;off>=-1;off--){
-    var idx=((now.day+off)%7+7)%7,iv=dayInterval(SETTINGS.days[idx]);
-    if(!iv)continue;
-    var cur=now.mins-off*1440;
-    if(cur>=iv[0]&&cur<iv[1]){
-      return{cls:"is-open",text:en?("Open now · closes "+fmtTime(iv[1])):("مفتوح الآن · يغلق "+fmtTime(iv[1]))};
-    }
-  }
-  var best=null;
-  for(var k=0;k<=7;k++){
-    var j=(now.day+k)%7,iv2=dayInterval(SETTINGS.days[j]);
-    if(!iv2)continue;
-    var delta=k*1440+iv2[0]-now.mins;
-    if(delta>0&&(!best||delta<best.delta))best={delta:delta,k:k,open:iv2[0],day:j};
-  }
-  if(!best)return{cls:"neutral",text:en?"Opening hours: please contact us":"ساعات العمل: للاستفسار تواصل معنا"};
-  var when;
-  if(best.k===0)when=en?"today":"اليوم";
-  else if(best.k===1)when=en?"tomorrow":"غدًا";
-  else when=en?DAY_EN[best.day]:("يوم "+DAY_AR[best.day]);
-  return{cls:"is-closed",text:en?("Closed · opens "+when+" "+fmtTime(best.open)):("مغلق · يفتح "+when+" "+fmtTime(best.open))};
-}
-function renderStatus(){
-  var p=ensurePill();if(!p)return;
-  var st=computeStatus();
-  p.className="open-status "+st.cls;
-  p.querySelector(".open-status-text").textContent="🕐 "+st.text;
-}
-window.brisolaRenderStatus=renderStatus;
-setInterval(renderStatus,60000);
-
-/* load settings live (same collection/pattern as ads-meta) */
-function watchSettings(){
-  try{
-    if(typeof db==="undefined"||!db)return;
-    db.collection("brisolaImages").doc(encodeURIComponent("__settings__")).onSnapshot(function(snap){
-      settingsLoaded=true;
-      if(snap.exists){
-        var v=snap.data();
-        if(v&&v.img){try{SETTINGS=sanitizeSettings(JSON.parse(v.img));localStorage.setItem(SETTINGS_KEY,JSON.stringify(SETTINGS))}catch(e){}}
-      }
-      renderStatus();
-      if(window.brisolaPopulateSettings)window.brisolaPopulateSettings();
-    },function(){});
-  }catch(e){}
-}
-
-/* ---------- EN names / descriptions / categories (panel-editable, defaults from RZ_EN) ---------- */
-if(typeof rzName==="function"){
-  rzName=function(it){return lang()==="en"?(it.nEn||RZ_EN[it.n]||it.n):it.n};
-}
-if(typeof rzSub==="function"){
-  var _origRzSub=rzSub;
-  rzSub=function(it){
-    if(lang()==="en"){
-      if(it.dEn)return it.dEn;
-      if(!it.d)return "";
-      if(it.d==="بيبسي، بيبسي لايت، سبرايت")return "Pepsi, Pepsi Light, Sprite";
-    }
-    return _origRzSub(it);
-  };
-}
-if(typeof rzCatLabel==="function"){
-  rzCatLabel=function(s){
-    var enName=s.nameEn||RZ_CAT_EN[s.id]||"";
-    return lang()==="en"?(enName||s.name):(s.name+(enName?" "+enName:""));
-  };
-}
-
-/* ---------- prep time + availability on cards ---------- */
-var PREP_DEFAULTS={breakfast:10,appetizers:10,salads:10,risotto:10,pasta:10,pizza:10,sweets:10,drinks:5};
-function prepMins(it,secId){
-  if(it&&it.prep!=null&&it.prep!==""&&isFinite(+it.prep)&&+it.prep>0)return Math.round(+it.prep);
-  var sec=(typeof MENU!=="undefined")?MENU.find(function(s){return s.id===secId}):null;
-  if(sec&&sec.prep!=null&&sec.prep!==""&&isFinite(+sec.prep)&&+sec.prep>0)return Math.round(+sec.prep);
-  return PREP_DEFAULTS[secId]||10;
-}
-window.brisolaPrepMins=prepMins;
-if(typeof cardHTML==="function"){
-  cardHTML=function(it,secId){
-    var en=lang()==="en",t=RZ_T[lang()];
-    var soldOut=it.avail===false||it.avail===0;
-    var price=it.p===null?'<div class="price-line">'+t.today+"</div>":'<div class="price-line">'+Number(it.p).toFixed(2)+" "+t.sar+"</div>";
-    var cal=it.c?'<span class="pill pill-cal">🔥 '+it.c+" "+t.kcal+"</span>":"";
-    var hot=it.hot?'<span class="pill" style="background:#b01e24;color:#fff">'+t.hot+"</span>":"";
-    var sold=soldOut?'<span class="pill pill-soldout">'+(en?"Sold out":"نافد")+"</span>":"";
-    var _pm=prepMins(it,secId),_pmUnit=(_pm%100>=3&&_pm%100<=10)?"دقائق":"دقيقة";
-    var prep='<span class="pill pill-prep">⏱ '+(en?("Prep ~"+_pm+" min"):("تحضير تقريبي "+_pm+" "+_pmUnit))+"</span>";
-    var imgBox='<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">'+(it.img?'<img src="'+esc(it.img)+'" alt="'+esc(it.n)+'" loading="lazy" onerror="this.remove()">':"")+"</div>";
-    var sub=rzSub(it);
-    var addons=(secId==="pasta"||secId==="pizza")?'<div class="addons-line" style="margin-top:6px;font-size:13px;opacity:.85">'+(en?"Add chicken +12 SAR · Add shrimp +14 SAR":"إضافة دجاج +12 ريال · إضافة جمبري +14 ريال")+"</div>":"";
-    var searchName=it.n+" "+(it.nEn||RZ_EN[it.n]||"");
-    return '<article class="card'+(soldOut?" soldout":"")+'" data-name="'+esc(searchName)+'">'+imgBox+'<div class="card-text"><h3>'+esc(rzName(it))+"</h3>"+(sub?"<p>"+esc(sub)+"</p>":"")+addons+'<div class="meta">'+sold+prep+cal+hot+'</div></div><div class="card-actions">'+price+"</div></article>";
-  };
-}
-
-/* ---------- prominent offers above the menu (empty = hidden) ---------- */
-function placeOffers(){
-  var sec=document.getElementById("offersSec");
-  if(!sec)return;
-  sec.classList.add("prominent");
-  var preview=document.getElementById("menuPreview"),menuSec=document.getElementById("menuSec");
-  var anchor=(preview&&getComputedStyle(preview).display!=="none")?preview:menuSec;
-  if(anchor&&sec.parentNode!==anchor.parentNode||anchor&&sec.nextElementSibling!==anchor){
-    if(anchor)anchor.parentNode.insertBefore(sec,anchor);
-  }
-}
-if(typeof renderOffers==="function"){
-  renderOffers=function(){
-    var sec=document.getElementById("offersSec"),grid=document.getElementById("offersGrid");
-    if(!sec||!grid)return;
-    placeOffers();
-    var en=lang()==="en";
-    var list=(typeof OFFERS!=="undefined"?OFFERS:[]).filter(function(o){return o&&o.title});
-    var h=sec.querySelector(".sec-title h2");if(h)h.textContent=en?"🔥 Special Offers":"🔥 العروض";
-    if(!list.length){sec.style.display="none";grid.innerHTML="";return}
-    sec.style.display="block";
-    grid.innerHTML=list.map(function(o){
-      var img=offerImg(o);
-      var title=en?(o.titleEn||o.title):o.title;
-      var desc=en?(o.descEn||o.desc||""):(o.desc||"");
-      var price=(o.price===""||o.price==null)?"":'<div class="offer-price">'+Number(o.price)+" "+(en?"SAR":"ريال")+"</div>";
-      return '<article class="offer-card">'+(img?'<img class="offer-img" src="'+esc(img)+'" alt="'+esc(title)+'" loading="lazy" onerror="this.remove()">':"")+'<div><span class="offer-badge">'+(en?"Special offer":"عرض خاص")+"</span><h3>"+esc(title)+"</h3>"+(desc?"<p>"+esc(desc)+"</p>":"")+price+"</div></article>";
-    }).join("");
-  };
-}
-var _rzOffersBtn=document.getElementById("rzOffers");
-if(_rzOffersBtn)_rzOffersBtn.onclick=function(){
-  var list=(typeof OFFERS!=="undefined"?OFFERS:[]).filter(function(o){return o&&o.title});
-  if(list.length){renderOffers();var sec=document.getElementById("offersSec");if(sec)sec.scrollIntoView({behavior:"smooth"})}
-  else if(typeof toast==="function")toast(RZ_T[lang()].nooffers);
-};
-
-/* ---------- full static UI translation ---------- */
-function setText(sel,ar,en){
-  document.querySelectorAll(sel).forEach(function(el){el.textContent=lang()==="en"?en:ar});
-}
-function setHTML(sel,ar,en){
-  document.querySelectorAll(sel).forEach(function(el){el.innerHTML=lang()==="en"?en:ar});
-}
-function setList(sel,pairs){
-  var els=document.querySelectorAll(sel);
-  pairs.forEach(function(pair,i){if(els[i])els[i].textContent=lang()==="en"?pair[1]:pair[0]});
-}
-function applyStaticI18n(){
-  var en=lang()==="en";
-  document.title=en?"Brisola | Italian Restaurant":"بريسولا | Brisola — مطعم إيطالي";
-  setText(".brand b","بريسولا","Brisola");
-  setText(".brand small","BRISOLA • أبها","BRISOLA • ABHA");
-  var navPairs=[["الرئيسية","Home"],["القائمة","Menu"],["من نحن","About"],["الفروع","Branches"],["اتصل بنا","Contact"]];
-  ["#mainNav a","#mobileNav a",".site-footer nav a"].forEach(function(sel){setList(sel,navPairs)});
-  setText(".hero h1.sr-only","بريسولا — مطعم إيطالي","Brisola — Italian Restaurant");
-  setText(".hero-badge","مطعم إيطالي • أبها — لافندا بارك","Italian Restaurant • Abha — Lavanda Park");
-  setHTML(".hero h1:not(.sr-only)","مذاق إيطاليا<br><span>في أبها</span>","The Taste of Italy<br><span>in Abha</span>");
-  setText(".hero-sub","بريسولا — باستا وبيتزا وريزوتو وسلطات على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية. تصفح المنيو والأسعار.","Brisola — pasta, pizza, risotto and salads the Italian way, with fresh ingredients and authentic recipes. Browse the menu and prices.");
-  setText('.hero-actions a[href="#menuSec"]',"تفقد القائمة","Browse the Menu");
-  setText('.hero-actions a[href="breakfast.html"]',"🌅 منيو الفطار","🌅 Breakfast Menu");
-  setText(".hero-link","من نحن ←","About us →");
-  setText("#installBtn","تثبيت التطبيق","Install App");
-  setHTML(".hero-phone",'للاستفسار: <a href="tel:+966579818202">0579 818 202</a>','For inquiries: <a href="tel:+966579818202">0579 818 202</a>');
-  setText(".hero-branch","📍 فرع أبها .. لافندا بارك","📍 Abha Branch .. Lavanda Park");
-  setText("#menuPreview .sec-h","قائمة الطعام","Our Menu");
-  setText("#menuPreview .pv-sub","مختارات من أشهر أطباقنا","A selection of our most popular dishes");
-  setText("#menuPreview .pv-more","شاهد القائمة الكاملة","See the Full Menu");
-  var catArEn={"البيتزا":"Pizza","الباستا":"Pasta","ريزوتو":"Risotto","الشوربة والمقبلات":"Soups & Appetizers","السلطات":"Salads","المشروبات":"Drinks","الحلى":"Sweets","قائمة الفطور":"Breakfast Menu"};
-  document.querySelectorAll(".pv-card").forEach(function(card){
-    var cat=card.querySelector(".pv-cat"),name=card.querySelector("h3"),price=card.querySelector(".pv-price");
-    if(cat){if(!cat.dataset.ar)cat.dataset.ar=cat.textContent.trim();cat.textContent=en?(catArEn[cat.dataset.ar]||cat.dataset.ar):cat.dataset.ar}
-    if(name){if(!name.dataset.ar)name.dataset.ar=name.textContent.trim();name.textContent=en?(RZ_EN[name.dataset.ar]||name.dataset.ar):name.dataset.ar}
-    if(price){if(!price.dataset.ar)price.dataset.ar=price.textContent.trim();price.textContent=en?price.dataset.ar.replace("ريال","SAR"):price.dataset.ar}
-  });
-  var search=document.getElementById("search");
-  if(search)search.placeholder=en?"Search for an item… e.g. pizza, pasta, risotto":"ابحث عن صنف… مثال: بيتزا، باستا، ريزوتو";
-  setText("#noresult","لا توجد نتائج مطابقة لبحثك — جرّب كلمة أخرى.","No results match your search — try another word.");
-  setText(".dark-band p","باستا • بيتزا • ريزوتو • سلطات","Pasta • Pizza • Risotto • Salads");
-  setText("#branches h2","الفروع","Branches");
-  setText("#branches .br-sub","زورنا في فروعنا","Visit us at our branches");
-  setList(".branch-card h3",[["📍 فرع أبها .. لافندا بارك","📍 Abha Branch .. Lavanda Park"],["📍 فرع خميس مشيط","📍 Khamis Mushait Branch"],["📍 فرع جازان .. كادي مول","📍 Jazan Branch .. Kadi Mall"]]);
-  setList(".branch-card p",[["طريق الملك فهد، حي الموظفين، أبها","King Fahd Road, Al-Muwazzafin, Abha"],["طريق الميه، قرى آل غليظ، خميس مشيط","Al-Miyah Road, Qura Al Ghaliz, Khamis Mushait"],["كادي مول — بوابة 2، جازان","Kadi Mall — Gate 2, Jazan"]]);
-  setList(".branch-card .bc-btns a",[["موقع فرع أبها","Abha Branch Location"],["موقع فرع خميس مشيط","Khamis Mushait Branch Location"],["موقع فرع جازان","Jazan Branch Location"]]);
-  setText("#gallerySec h2","من أطباقنا","From Our Dishes");
-  setText("#gallerySec .gal-sub","أطباق حقيقية من منيو بريسولا","Real dishes from the Brisola menu");
-  document.querySelectorAll(".gal-tile").forEach(function(tile){
-    var ar=tile.getAttribute("data-tile")||"";
-    var name=tile.querySelector("h3"),price=tile.querySelector(".gt-price");
-    if(name)name.textContent=en?(RZ_EN[ar]||ar):ar;
-    if(price){if(!price.dataset.ar)price.dataset.ar=price.textContent.trim();price.textContent=en?price.dataset.ar.replace("ريال","SAR"):price.dataset.ar}
-  });
-  setText("#about h2","من نحن","About Us");
-  setText("#about p","بريسولا مطعم إيطالي في أبها — لافندا بارك، طريق الملك فهد، حي الموظفين. نقدّم الباستا والبيتزا والريزوتو والسلطات على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية.","Brisola is an Italian restaurant in Abha — Lavanda Park, King Fahd Road, Al-Muwazzafin. We serve pasta, pizza, risotto and salads the Italian way, with fresh ingredients and authentic recipes.");
-  setText("#allergensTitle","مسببات الحساسية","Allergens");setList("#allergensList span",[["حليب","Milk"],["حبوب","Cereals"],["خردل","Mustard"],["سمسم","Sesame"],["بيض","Eggs"],["مكسرات","Nuts"],["أسماك","Fish"],["قشريات","Crustaceans"]]);setList(".about-chips span",[["باستا إيطالية","Italian Pasta"],["بيتزا نابولية","Neapolitan Pizza"],["ريزوتو","Risotto"],["سلطات طازجة","Fresh Salads"]]);
-  setText("#locTitle","موقعنا","Our Location");
-  var addr=document.getElementById("locAddr");
-  if(addr)addr.textContent=en?"Abha: Lavanda Park, King Fahd Road, Al-Muwazzafin\nKhamis Mushait: Al-Miyah Road, Qura Al Ghaliz\nJazan: Kadi Mall — Gate 2":"فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين\nفرع خميس مشيط: طريق الميه، قرى آل غليظ\nفرع جازان: كادي مول — بوابة 2";
-  setList(".rz-loc-btns a",[["موقع فرع أبها","Abha Branch Location"],["موقع فرع خميس مشيط","Khamis Mushait Branch Location"],["موقع فرع جازان","Jazan Branch Location"]]);
-  setText(".rz-social a","تيك توك · إنستجرام · سناب شات","TikTok · Instagram · Snapchat");
-  setText(".site-footer h2","بريسولا","Brisola");
-  setHTML(".site-footer .f-note","بريسولا — مطعم إيطالي<br>فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين · فرع خميس مشيط: طريق الميه، قرى آل غليظ · فرع جازان: كادي مول — بوابة 2<br>الأسعار بالريال السعودي<br>مسببات الحساسية: حليب، حبوب، خردل، سمسم، بيض، مكسرات، أسماك، قشريات","Brisola — Italian Restaurant<br>Abha: Lavanda Park, King Fahd Road, Al-Muwazzafin · Khamis Mushait: Al-Miyah Road, Qura Al Ghaliz · Jazan: Kadi Mall — Gate 2<br>Prices in Saudi Riyals (SAR)<br>Allergens: milk, cereals, mustard, sesame, eggs, nuts, fish, crustaceans");
-  setList(".site-footer .f-btns a",[["اتصال بالمطعم","Call the Restaurant"],["مواقع الفروع","Branch Locations"]]);
-  setText(".site-footer .version","© 2026 بريسولا — جميع الحقوق محفوظة • منيو سريع — بريسولا","© 2026 Brisola — All rights reserved • Quick menu — Brisola");
-  var hint=document.getElementById("iosInstallHint");
-  if(hint&&hint.firstChild)hint.firstChild.textContent=en?"To install Brisola on iPhone or iPad: tap the Share button ⬆️ then “Add to Home Screen”. ":"لتثبيت بريسولا على آيفون أو آيباد: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». ";
-}
-window.brisolaApplyStaticI18n=applyStaticI18n;
-
-/* hook into language switch */
-if(typeof rzApply==="function"){
-  var _origRzApply=rzApply;
-  rzApply=function(){
-    _origRzApply();
-    applyStaticI18n();
-    renderOffers();
-    renderStatus();
-    if(typeof renderAds==="function")renderAds();
-  };
-}
-
-/* ================= admin panel additions ================= */
-var isAdminPage=!!document.getElementById("adminPanel");
-if(isAdminPage){
-  /* publish section EN/prep + offer EN fields */
-  if(typeof menuForOnline==="function"){
-    var _origMenuForOnline=menuForOnline;
-    menuForOnline=function(){
-      var out=_origMenuForOnline();
-      out.forEach(function(s,i){var src=MENU[i];if(!src)return;if(src.nameEn)s.nameEn=src.nameEn;if(src.approved2027)s.approved2027=src.approved2027;if(src.prep!=null&&src.prep!=="")s.prep=src.prep});
-      return out;
-    };
-  }
-  if(typeof offersForOnline==="function"){
-    var _origOffersForOnline=offersForOnline;
-    offersForOnline=function(){
-      var out=_origOffersForOnline();
-      out.forEach(function(o,i){var src=OFFERS[i];if(!src)return;if(src.titleEn)o.titleEn=src.titleEn;if(src.descEn)o.descEn=src.descEn});
-      return out;
-    };
-  }
-  /* write settings after a successful publish (never overwrite unseen settings) */
-  if(typeof publishOnline==="function"){
-    var _origPublishOnline=publishOnline;
-    publishOnline=async function(silent){
-      var ok=await _origPublishOnline(silent);
-      if(ok&&(settingsLoaded||settingsUserSaved)){
-        try{
-          if(!await ensureAnon())throw new Error("auth");
-          var now=firebase.firestore.FieldValue.serverTimestamp();
-          var batch=db.batch();
-          batch.set(db.collection("publishProofs").doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
-          batch.set(db.collection("brisolaImages").doc(encodeURIComponent("__settings__")),{name:"__settings__",img:JSON.stringify(SETTINGS),updatedAt:now});
-          await batch.commit();
-        }catch(e){if(!silent&&typeof toast==="function")toast("المنيو اتنشر، لكن إعدادات ساعات العمل لم تُنشر — جرّب النشر تاني")}
-      }
-      return ok;
-    };
-  }
-
-  /* Settings tab */
-  var tabs=document.querySelector(".panel-tabs");
-  var panel=document.getElementById("adminPanel");
-  var settingsDirty=false;
-  if(tabs&&panel&&!document.querySelector('[data-ptab="Settings"]')){
-    var btn=document.createElement("button");btn.type="button";btn.dataset.ptab="Settings";btn.textContent="⚙️ الإعدادات";
-    tabs.appendChild(btn);
-    var page=document.createElement("div");page.className="panel-page";page.id="pageSettings";page.style.display="none";
-    var order=[6,0,1,2,3,4,5]; /* Sat..Fri display, JS day index */
-    var rows=order.map(function(d){
-      return '<div class="hours-row"><b>'+DAY_AR[d]+'</b><input type="time" id="hoursOpen'+d+'" aria-label="وقت الفتح '+DAY_AR[d]+'"><input type="time" id="hoursClose'+d+'" aria-label="وقت الإغلاق '+DAY_AR[d]+'"><label><input type="checkbox" id="hoursClosed'+d+'"> مغلق</label></div>';
-    }).join("");
-    page.innerHTML=
-      '<h3 style="color:var(--gold2);margin-bottom:8px">🕐 ساعات العمل</h3>'+
-      '<p class="admin-note">بتوقيت السعودية. لو الإغلاق بعد منتصف الليل اكتبه زي ما هو (مثال: فتح 12:00 ظهرًا وإغلاق 02:00 فجرًا). لو «إظهار حالة الفتح» مش مفعّلة، المنيو يعرض رسالة محايدة بدون ادعاء إن المطعم مفتوح أو مغلق.</p>'+
-      '<label class="admin-check" style="margin:10px 0"><input type="checkbox" id="hoursEnabled"> إظهار حالة «مفتوح الآن / مغلق» في المنيو</label>'+
-      '<div style="display:grid;grid-template-columns:74px 1fr 1fr auto;gap:8px;font-size:12.5px;color:var(--muted)"><span>اليوم</span><span>الفتح</span><span>الإغلاق</span><span></span></div>'+
-      rows+
-      '<h3 style="color:var(--gold2);margin:22px 0 8px">🍽️ الأقسام: الاسم بالإنجليزي ووقت التحضير</h3>'+
-      '<p class="admin-note">وقت التحضير بالدقائق لكل قسم (تقريبي). سيبه فاضي لاستخدام الافتراضي، ووقت الصنف نفسه — لو اتكتب في نموذج الصنف — بيقدّم على وقت القسم.</p>'+
-      '<div id="secSettingsList"></div>'+
-      '<button type="button" class="btn btn-gold" id="settingsSave" style="width:100%;margin-top:18px">حفظ ونشر الإعدادات</button>';
-    var tools=document.getElementById("pageTools");
-    if(tools)panel.insertBefore(page,tools);else panel.appendChild(page);
-
-    document.querySelectorAll("[data-ptab]").forEach(function(b){
-      b.addEventListener("click",function(){
-        document.querySelectorAll("[data-ptab]").forEach(function(x){x.classList.toggle("on",x===b)});
-        ["Offers","Items","Ads","Tools","Settings"].forEach(function(k){var p=document.getElementById("page"+k);if(p)p.style.display=(b.dataset.ptab===k)?"block":"none"});
-        if(b.dataset.ptab==="Settings")populateSettings(false);
-      });
-    });
-    page.addEventListener("input",function(){settingsDirty=true});
-
-    function populateSettings(force){
-      if(settingsDirty&&!force)return;
-      var en=document.getElementById("hoursEnabled");if(en)en.checked=!!SETTINGS.hoursEnabled;
-      for(var d=0;d<7;d++){
-        var o=document.getElementById("hoursOpen"+d),c=document.getElementById("hoursClose"+d),cl=document.getElementById("hoursClosed"+d);
-        if(o)o.value=SETTINGS.days[d].open||"";if(c)c.value=SETTINGS.days[d].close||"";if(cl)cl.checked=!!SETTINGS.days[d].closed;
-      }
-      var list=document.getElementById("secSettingsList");
-      if(list&&typeof MENU!=="undefined"){
-        list.innerHTML=MENU.map(function(s){
-          return '<div class="sec-setting-row"><b>'+esc(s.name)+'</b><input class="admin-form" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-family:inherit" id="secNameEn-'+esc(s.id)+'" placeholder="English name" value="'+esc(s.nameEn||RZ_CAT_EN[s.id]||"")+'"><input type="number" min="1" max="240" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-family:inherit" id="secPrep-'+esc(s.id)+'" placeholder="دقائق" value="'+(s.prep!=null&&s.prep!==""?esc(s.prep):"")+'"></div>';
-        }).join("");
-      }
-      settingsDirty=false;
-    }
-    window.brisolaPopulateSettings=function(){populateSettings(false)};
-
-    document.getElementById("settingsSave").onclick=function(){
-      var next={hoursEnabled:document.getElementById("hoursEnabled").checked,days:emptyDays()};
-      for(var d=0;d<7;d++){
-        next.days[d]={
-          closed:document.getElementById("hoursClosed"+d).checked,
-          open:document.getElementById("hoursOpen"+d).value||"",
-          close:document.getElementById("hoursClose"+d).value||""
-        };
-      }
-      if(next.hoursEnabled){
-        var bad=next.days.some(function(x){return !x.closed&&(!x.open||!x.close)});
-        if(bad){toast("اكتب وقت الفتح والإغلاق لكل يوم، أو علّم اليوم «مغلق»");return}
-      }
-      MENU.forEach(function(s){
-        var ne=document.getElementById("secNameEn-"+s.id),pr=document.getElementById("secPrep-"+s.id);
-        if(ne){var v=ne.value.trim();if(v)s.nameEn=v;else delete s.nameEn}
-        if(pr){var pv=pr.value.trim();if(pv&&isFinite(+pv)&&+pv>0)s.prep=Math.round(+pv);else delete s.prep}
-      });
-      SETTINGS=sanitizeSettings(next);settingsUserSaved=true;settingsDirty=false;
-      try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(SETTINGS))}catch(e){}
-      renderStatus();
-      if(typeof saveMenu==="function")saveMenu();
-      toast("تم حفظ الإعدادات ونشرها");
-    };
-  }
-
-  /* quick available/sold-out toggle + EN/prep hint in admin list */
-  if(typeof renderAdmin==="function"){
-    var _origRenderAdmin=renderAdmin;
-    renderAdmin=function(){
-      _origRenderAdmin();
-      var rows=document.querySelectorAll("#adminList .admin-row"),flat=[];
-      MENU.forEach(function(s){s.items.forEach(function(it,i){flat.push({s:s,it:it,i:i})})});
-      rows.forEach(function(row,k){
-        var f=flat[k];if(!f||row.querySelector("[data-avail-toggle]"))return;
-        var sold=f.it.avail===false||f.it.avail===0;
-        var actions=row.querySelector(".admin-actions");
-        if(actions){
-          var b=document.createElement("button");b.type="button";b.dataset.availToggle=f.s.id+":"+f.i;
-          b.textContent=sold?"نافد 🔴":"متاح 🟢";
-          b.title="تبديل متاح / نافد";
-          actions.insertBefore(b,actions.firstChild);
-        }
-        var small=row.querySelector("small");
-        if(small)small.textContent+=" — ⏱ ~"+prepMins(f.it,f.s.id)+" دقيقة"+(sold?" — نافد":"");
-      });
-    };
-    var listEl=document.getElementById("adminList");
-    if(listEl)listEl.addEventListener("click",function(e){
-      var b=e.target.closest?e.target.closest("[data-avail-toggle]"):null;
-      if(!b)return;
-      var parts=b.dataset.availToggle.split(":"),s=MENU.find(function(x){return x.id===parts[0]});
-      if(!s)return;var it=s.items[+parts[1]];if(!it)return;
-      if(it.avail===false||it.avail===0)delete it.avail;else it.avail=false;
-      if(typeof saveMenu==="function")saveMenu();
-      toast(it.avail===false?("أصبح «"+it.n+"» نافدًا"):("أصبح «"+it.n+"» متاحًا"));
-    });
-  }
-}
-
-/* init */
-watchSettings();
-if(typeof rzApply==="function")rzApply();else{applyStaticI18n();renderStatus()}
-if(typeof renderOffers==="function")renderOffers();
-})();
-</script>
-
 </body>
 </html>
