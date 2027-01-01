@@ -947,5 +947,465 @@ rzApply();
   if(close)close.addEventListener('click',function(){hint.style.display='none';try{sessionStorage.setItem('brisola-ios-hint','1')}catch(e){}});
 })();
 </script>
+<style>/* brisola-features-20270101: open status, sold out, prep time, prominent offers */
+.open-status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 18px;border-radius:999px;font-size:14.5px;font-weight:900;position:relative;border:1.5px solid rgba(217,201,163,.55);background:rgba(0,0,0,.28);color:#f3ead8}
+.open-status .dot{width:10px;height:10px;border-radius:50%;background:#cfc7ae;flex:0 0 auto}
+.open-status.is-open{border-color:#2e9e5b;background:rgba(14,90,45,.35)}
+.open-status.is-open .dot{background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.22)}
+.open-status.is-closed{border-color:#b01e24;background:rgba(120,16,20,.35)}
+.open-status.is-closed .dot{background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.2)}
+.card.soldout{opacity:.82}
+.card.soldout h3{color:#8a8a7a!important}
+.card.soldout .card-imgwrap img{filter:grayscale(1);opacity:.5}
+.pill-soldout{background:#b01e24;color:#fff}
+.pill-prep{border:1px solid #d9c9a3;color:#6b5a1e;background:#f7f1e3}
+.offers-sec.prominent{max-width:980px;margin:0 auto;padding:34px 14px 8px;background:transparent}
+.offers-sec.prominent .sec-title h2{background:linear-gradient(180deg,#c93a3a,#b01e24);color:#fff;border-color:#b01e24;font-size:23px;padding:9px 26px}
+.offers-sec.prominent .offer-card{border:2px solid #e3c96a;background:linear-gradient(180deg,#fff8e6,#fff);box-shadow:0 10px 24px rgba(35,38,15,.14)}
+.offers-sec.prominent .offer-badge{display:inline-block;background:#b01e24;color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900;margin-bottom:7px}
+.hours-row{display:grid;grid-template-columns:74px 1fr 1fr auto;gap:8px;align-items:center;margin-top:8px}
+.hours-row b{color:var(--gold2);font-size:14px}
+.hours-row input[type="time"]{padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#123;font-family:inherit;font-size:14px;width:100%}
+.hours-row label{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--cream);white-space:nowrap}
+.sec-setting-row{display:grid;grid-template-columns:1fr 1fr 92px;gap:8px;margin-top:8px;align-items:center}
+.sec-setting-row b{color:var(--gold2);font-size:14px}
+@media(max-width:560px){.hours-row{grid-template-columns:62px 1fr 1fr}.hours-row label{grid-column:2/4}.sec-setting-row{grid-template-columns:1fr 92px}.sec-setting-row b{grid-column:1/3}}
+.panel-tabs{flex-wrap:wrap}
+.panel-tabs button{flex:1 1 30%}
+</style>
+<script>/* brisola-features-20270101 */
+(function(){
+"use strict";
+var esc=window.escOffer||function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function lang(){return (typeof RZ_LANG!=="undefined"&&RZ_LANG==="en")?"en":"ar"}
+
+/* ---------- settings (opening hours) stored in brisolaImages/__settings__ ---------- */
+var SETTINGS_KEY="brisola_settings_v1";
+function emptyDays(){return Array.from({length:7},function(){return{closed:false,open:"",close:""}})}
+function sanitizeSettings(s){
+  var out={hoursEnabled:!!(s&&s.hoursEnabled),days:emptyDays()};
+  if(s&&Array.isArray(s.days))for(var i=0;i<7;i++){var d=s.days[i];if(d)out.days[i]={closed:!!d.closed,open:/^\d{2}:\d{2}$/.test(d.open||"")?d.open:"",close:/^\d{2}:\d{2}$/.test(d.close||"")?d.close:""}}
+  return out;
+}
+var SETTINGS=sanitizeSettings(null),settingsLoaded=false,settingsUserSaved=false;
+try{var _cached=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(_cached)SETTINGS=sanitizeSettings(_cached)}catch(e){}
+window.brisolaSettings=function(){return SETTINGS};
+
+/* ---------- status pill ---------- */
+var pill=null;
+function ensurePill(){
+  if(pill&&document.body.contains(pill))return pill;
+  var anchor=document.querySelector(".hero-branch");
+  if(!anchor)return null;
+  pill=document.createElement("div");pill.id="openStatus";pill.className="open-status neutral";
+  pill.innerHTML='<span class="dot"></span><span class="open-status-text"></span>';
+  anchor.insertAdjacentElement("afterend",pill);
+  return pill;
+}
+function fmtTime(mins){
+  mins=((mins%1440)+1440)%1440;var h=Math.floor(mins/60),m=mins%60,h12=h%12;if(h12===0)h12=12;
+  var mm=String(m).padStart(2,"0");
+  return lang()==="en"?(h12+":"+mm+" "+(h<12?"AM":"PM")):(h12+":"+mm+" "+(h<12?"ص":"م"));
+}
+var DAY_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var DAY_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function riyadhNow(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    var wd="",h=0,m=0;
+    parts.forEach(function(p){if(p.type==="weekday")wd=p.value;if(p.type==="hour")h=+p.value;if(p.type==="minute")m=+p.value});
+    var day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(wd);
+    if(day<0)throw new Error("wd");
+    return{day:day,mins:(h%24)*60+m};
+  }catch(e){var d=new Date();return{day:d.getDay(),mins:d.getHours()*60+d.getMinutes()}}
+}
+function toMins(t){var p=String(t||"").split(":");return p.length===2?(+p[0])*60+(+p[1]):null}
+function dayInterval(d){ /* returns [open, close) close may exceed 1440 for overnight / 24h */
+  if(!d||d.closed)return null;
+  var o=toMins(d.open),c=toMins(d.close);
+  if(o==null||c==null)return null;
+  if(c<=o)c+=1440;
+  return[o,c];
+}
+function computeStatus(){
+  var en=lang()==="en";
+  if(!SETTINGS.hoursEnabled||!SETTINGS.days.some(function(d){return dayInterval(d)})){
+    return{cls:"neutral",text:en?"Opening hours: please contact us":"ساعات العمل: للاستفسار تواصل معنا"};
+  }
+  var now=riyadhNow();
+  for(var off=0;off>=-1;off--){
+    var idx=((now.day+off)%7+7)%7,iv=dayInterval(SETTINGS.days[idx]);
+    if(!iv)continue;
+    var cur=now.mins-off*1440;
+    if(cur>=iv[0]&&cur<iv[1]){
+      return{cls:"is-open",text:en?("Open now · closes "+fmtTime(iv[1])):("مفتوح الآن · يغلق "+fmtTime(iv[1]))};
+    }
+  }
+  var best=null;
+  for(var k=0;k<=7;k++){
+    var j=(now.day+k)%7,iv2=dayInterval(SETTINGS.days[j]);
+    if(!iv2)continue;
+    var delta=k*1440+iv2[0]-now.mins;
+    if(delta>0&&(!best||delta<best.delta))best={delta:delta,k:k,open:iv2[0],day:j};
+  }
+  if(!best)return{cls:"neutral",text:en?"Opening hours: please contact us":"ساعات العمل: للاستفسار تواصل معنا"};
+  var when;
+  if(best.k===0)when=en?"today":"اليوم";
+  else if(best.k===1)when=en?"tomorrow":"غدًا";
+  else when=en?DAY_EN[best.day]:("يوم "+DAY_AR[best.day]);
+  return{cls:"is-closed",text:en?("Closed · opens "+when+" "+fmtTime(best.open)):("مغلق · يفتح "+when+" "+fmtTime(best.open))};
+}
+function renderStatus(){
+  var p=ensurePill();if(!p)return;
+  var st=computeStatus();
+  p.className="open-status "+st.cls;
+  p.querySelector(".open-status-text").textContent="🕐 "+st.text;
+}
+window.brisolaRenderStatus=renderStatus;
+setInterval(renderStatus,60000);
+
+/* load settings live (same collection/pattern as ads-meta) */
+function watchSettings(){
+  try{
+    if(typeof db==="undefined"||!db)return;
+    db.collection("brisolaImages").doc(encodeURIComponent("__settings__")).onSnapshot(function(snap){
+      settingsLoaded=true;
+      if(snap.exists){
+        var v=snap.data();
+        if(v&&v.img){try{SETTINGS=sanitizeSettings(JSON.parse(v.img));localStorage.setItem(SETTINGS_KEY,JSON.stringify(SETTINGS))}catch(e){}}
+      }
+      renderStatus();
+      if(window.brisolaPopulateSettings)window.brisolaPopulateSettings();
+    },function(){});
+  }catch(e){}
+}
+
+/* ---------- EN names / descriptions / categories (panel-editable, defaults from RZ_EN) ---------- */
+if(typeof rzName==="function"){
+  rzName=function(it){return lang()==="en"?(it.nEn||RZ_EN[it.n]||it.n):it.n};
+}
+if(typeof rzSub==="function"){
+  var _origRzSub=rzSub;
+  rzSub=function(it){
+    if(lang()==="en"){
+      if(it.dEn)return it.dEn;
+      if(!it.d)return "";
+      if(it.d==="بيبسي، بيبسي لايت، سبرايت")return "Pepsi, Pepsi Light, Sprite";
+    }
+    return _origRzSub(it);
+  };
+}
+if(typeof rzCatLabel==="function"){
+  rzCatLabel=function(s){
+    var enName=s.nameEn||RZ_CAT_EN[s.id]||"";
+    return lang()==="en"?(enName||s.name):(s.name+(enName?" "+enName:""));
+  };
+}
+
+/* ---------- prep time + availability on cards ---------- */
+var PREP_DEFAULTS={breakfast:12,appetizers:10,salads:10,risotto:20,pasta:15,pizza:15,drinks:5};
+function prepMins(it,secId){
+  if(it&&it.prep!=null&&it.prep!==""&&isFinite(+it.prep)&&+it.prep>0)return Math.round(+it.prep);
+  var sec=(typeof MENU!=="undefined")?MENU.find(function(s){return s.id===secId}):null;
+  if(sec&&sec.prep!=null&&sec.prep!==""&&isFinite(+sec.prep)&&+sec.prep>0)return Math.round(+sec.prep);
+  return PREP_DEFAULTS[secId]||15;
+}
+window.brisolaPrepMins=prepMins;
+if(typeof cardHTML==="function"){
+  cardHTML=function(it,secId){
+    var en=lang()==="en",t=RZ_T[lang()];
+    var soldOut=it.avail===false||it.avail===0;
+    var price=it.p===null?'<div class="price-line">'+t.today+"</div>":'<div class="price-line">'+Number(it.p).toFixed(2)+" "+t.sar+"</div>";
+    var cal=it.c?'<span class="pill pill-cal">🔥 '+it.c+" "+t.kcal+"</span>":"";
+    var hot=it.hot?'<span class="pill" style="background:#b01e24;color:#fff">'+t.hot+"</span>":"";
+    var sold=soldOut?'<span class="pill pill-soldout">'+(en?"Sold out":"نافد")+"</span>":"";
+    var _pm=prepMins(it,secId),_pmUnit=(_pm%100>=3&&_pm%100<=10)?"دقائق":"دقيقة";
+    var prep='<span class="pill pill-prep">⏱ '+(en?("Prep ~"+_pm+" min"):("تحضير تقريبي "+_pm+" "+_pmUnit))+"</span>";
+    var imgBox='<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">'+(it.img?'<img src="'+esc(it.img)+'" alt="'+esc(it.n)+'" loading="lazy" onerror="this.remove()">':"")+"</div>";
+    var sub=rzSub(it);
+    var addons=(secId==="pasta"||secId==="pizza")?'<div class="addons-line" style="margin-top:6px;font-size:13px;opacity:.85">'+(en?"Add chicken +12 SAR · Add shrimp +14 SAR":"إضافة دجاج +12 ريال · إضافة جمبري +14 ريال")+"</div>":"";
+    var searchName=it.n+" "+(it.nEn||RZ_EN[it.n]||"");
+    return '<article class="card'+(soldOut?" soldout":"")+'" data-name="'+esc(searchName)+'">'+imgBox+'<div class="card-text"><h3>'+esc(rzName(it))+"</h3>"+(sub?"<p>"+esc(sub)+"</p>":"")+addons+'<div class="meta">'+sold+prep+cal+hot+'</div></div><div class="card-actions">'+price+"</div></article>";
+  };
+}
+
+/* ---------- prominent offers above the menu (empty = hidden) ---------- */
+function placeOffers(){
+  var sec=document.getElementById("offersSec");
+  if(!sec)return;
+  sec.classList.add("prominent");
+  var preview=document.getElementById("menuPreview"),menuSec=document.getElementById("menuSec");
+  var anchor=(preview&&getComputedStyle(preview).display!=="none")?preview:menuSec;
+  if(anchor&&sec.parentNode!==anchor.parentNode||anchor&&sec.nextElementSibling!==anchor){
+    if(anchor)anchor.parentNode.insertBefore(sec,anchor);
+  }
+}
+if(typeof renderOffers==="function"){
+  renderOffers=function(){
+    var sec=document.getElementById("offersSec"),grid=document.getElementById("offersGrid");
+    if(!sec||!grid)return;
+    placeOffers();
+    var en=lang()==="en";
+    var list=(typeof OFFERS!=="undefined"?OFFERS:[]).filter(function(o){return o&&o.title});
+    var h=sec.querySelector(".sec-title h2");if(h)h.textContent=en?"🔥 Special Offers":"🔥 العروض";
+    if(!list.length){sec.style.display="none";grid.innerHTML="";return}
+    sec.style.display="block";
+    grid.innerHTML=list.map(function(o){
+      var img=offerImg(o);
+      var title=en?(o.titleEn||o.title):o.title;
+      var desc=en?(o.descEn||o.desc||""):(o.desc||"");
+      var price=(o.price===""||o.price==null)?"":'<div class="offer-price">'+Number(o.price)+" "+(en?"SAR":"ريال")+"</div>";
+      return '<article class="offer-card">'+(img?'<img class="offer-img" src="'+esc(img)+'" alt="'+esc(title)+'" loading="lazy" onerror="this.remove()">':"")+'<div><span class="offer-badge">'+(en?"Special offer":"عرض خاص")+"</span><h3>"+esc(title)+"</h3>"+(desc?"<p>"+esc(desc)+"</p>":"")+price+"</div></article>";
+    }).join("");
+  };
+}
+var _rzOffersBtn=document.getElementById("rzOffers");
+if(_rzOffersBtn)_rzOffersBtn.onclick=function(){
+  var list=(typeof OFFERS!=="undefined"?OFFERS:[]).filter(function(o){return o&&o.title});
+  if(list.length){renderOffers();var sec=document.getElementById("offersSec");if(sec)sec.scrollIntoView({behavior:"smooth"})}
+  else if(typeof toast==="function")toast(RZ_T[lang()].nooffers);
+};
+
+/* ---------- full static UI translation ---------- */
+function setText(sel,ar,en){
+  document.querySelectorAll(sel).forEach(function(el){el.textContent=lang()==="en"?en:ar});
+}
+function setHTML(sel,ar,en){
+  document.querySelectorAll(sel).forEach(function(el){el.innerHTML=lang()==="en"?en:ar});
+}
+function setList(sel,pairs){
+  var els=document.querySelectorAll(sel);
+  pairs.forEach(function(pair,i){if(els[i])els[i].textContent=lang()==="en"?pair[1]:pair[0]});
+}
+function applyStaticI18n(){
+  var en=lang()==="en";
+  document.title=en?"Brisola | Italian Restaurant":"بريسولا | Brisola — مطعم إيطالي";
+  setText(".brand b","بريسولا","Brisola");
+  setText(".brand small","BRISOLA • أبها","BRISOLA • ABHA");
+  var navPairs=[["الرئيسية","Home"],["القائمة","Menu"],["من نحن","About"],["الفروع","Branches"],["اتصل بنا","Contact"]];
+  ["#mainNav a","#mobileNav a",".site-footer nav a"].forEach(function(sel){setList(sel,navPairs)});
+  setText(".hero h1.sr-only","بريسولا — مطعم إيطالي","Brisola — Italian Restaurant");
+  setText(".hero-badge","مطعم إيطالي • أبها — لافندا بارك","Italian Restaurant • Abha — Lavanda Park");
+  setHTML(".hero h1:not(.sr-only)","مذاق إيطاليا<br><span>في أبها</span>","The Taste of Italy<br><span>in Abha</span>");
+  setText(".hero-sub","بريسولا — باستا وبيتزا وريزوتو وسلطات على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية. تصفح المنيو والأسعار.","Brisola — pasta, pizza, risotto and salads the Italian way, with fresh ingredients and authentic recipes. Browse the menu and prices.");
+  setText('.hero-actions a[href="#menuSec"]',"تفقد القائمة","Browse the Menu");
+  setText('.hero-actions a[href="breakfast.html"]',"🌅 منيو الفطار","🌅 Breakfast Menu");
+  setText(".hero-link","من نحن ←","About us →");
+  setText("#installBtn","تثبيت التطبيق","Install App");
+  setHTML(".hero-phone",'للاستفسار: <a href="tel:+966579818202">0579 818 202</a>','For inquiries: <a href="tel:+966579818202">0579 818 202</a>');
+  setText(".hero-branch","📍 فرع أبها .. لافندا بارك","📍 Abha Branch .. Lavanda Park");
+  setText("#menuPreview .sec-h","قائمة الطعام","Our Menu");
+  setText("#menuPreview .pv-sub","مختارات من أشهر أطباقنا","A selection of our most popular dishes");
+  setText("#menuPreview .pv-more","شاهد القائمة الكاملة","See the Full Menu");
+  var catArEn={"البيتزا":"Pizza","الباستا":"Pasta","ريزوتو":"Risotto","الشوربة والمقبلات":"Soups & Appetizers","السلطات":"Salads","المشروبات":"Drinks","قائمة الفطور":"Breakfast Menu"};
+  document.querySelectorAll(".pv-card").forEach(function(card){
+    var cat=card.querySelector(".pv-cat"),name=card.querySelector("h3"),price=card.querySelector(".pv-price");
+    if(cat){if(!cat.dataset.ar)cat.dataset.ar=cat.textContent.trim();cat.textContent=en?(catArEn[cat.dataset.ar]||cat.dataset.ar):cat.dataset.ar}
+    if(name){if(!name.dataset.ar)name.dataset.ar=name.textContent.trim();name.textContent=en?(RZ_EN[name.dataset.ar]||name.dataset.ar):name.dataset.ar}
+    if(price){if(!price.dataset.ar)price.dataset.ar=price.textContent.trim();price.textContent=en?price.dataset.ar.replace("ريال","SAR"):price.dataset.ar}
+  });
+  var search=document.getElementById("search");
+  if(search)search.placeholder=en?"Search for an item… e.g. pizza, pasta, risotto":"ابحث عن صنف… مثال: بيتزا، باستا، ريزوتو";
+  setText("#noresult","لا توجد نتائج مطابقة لبحثك — جرّب كلمة أخرى.","No results match your search — try another word.");
+  setText(".dark-band p","باستا • بيتزا • ريزوتو • سلطات","Pasta • Pizza • Risotto • Salads");
+  setText("#branches h2","الفروع","Branches");
+  setText("#branches .br-sub","زورنا في فروعنا","Visit us at our branches");
+  setList(".branch-card h3",[["📍 فرع أبها .. لافندا بارك","📍 Abha Branch .. Lavanda Park"],["📍 فرع خميس مشيط","📍 Khamis Mushait Branch"],["📍 فرع جازان .. كادي مول","📍 Jazan Branch .. Kadi Mall"]]);
+  setList(".branch-card p",[["طريق الملك فهد، حي الموظفين، أبها","King Fahd Road, Al-Muwazzafin, Abha"],["طريق الميه، قرى آل غليظ، خميس مشيط","Al-Miyah Road, Qura Al Ghaliz, Khamis Mushait"],["كادي مول — بوابة 2، جازان","Kadi Mall — Gate 2, Jazan"]]);
+  setList(".branch-card .bc-btns a",[["موقع فرع أبها","Abha Branch Location"],["موقع فرع خميس مشيط","Khamis Mushait Branch Location"],["موقع فرع جازان","Jazan Branch Location"]]);
+  setText("#gallerySec h2","من أطباقنا","From Our Dishes");
+  setText("#gallerySec .gal-sub","أطباق حقيقية من منيو بريسولا","Real dishes from the Brisola menu");
+  document.querySelectorAll(".gal-tile").forEach(function(tile){
+    var ar=tile.getAttribute("data-tile")||"";
+    var name=tile.querySelector("h3"),price=tile.querySelector(".gt-price");
+    if(name)name.textContent=en?(RZ_EN[ar]||ar):ar;
+    if(price){if(!price.dataset.ar)price.dataset.ar=price.textContent.trim();price.textContent=en?price.dataset.ar.replace("ريال","SAR"):price.dataset.ar}
+  });
+  setText("#about h2","من نحن","About Us");
+  setText("#about p","بريسولا مطعم إيطالي في أبها — لافندا بارك، طريق الملك فهد، حي الموظفين. نقدّم الباستا والبيتزا والريزوتو والسلطات على الطريقة الإيطالية، بمكونات طازجة ووصفات أصلية.","Brisola is an Italian restaurant in Abha — Lavanda Park, King Fahd Road, Al-Muwazzafin. We serve pasta, pizza, risotto and salads the Italian way, with fresh ingredients and authentic recipes.");
+  setList(".about-chips span",[["باستا إيطالية","Italian Pasta"],["بيتزا نابولية","Neapolitan Pizza"],["ريزوتو","Risotto"],["سلطات طازجة","Fresh Salads"]]);
+  setText("#locTitle","موقعنا","Our Location");
+  var addr=document.getElementById("locAddr");
+  if(addr)addr.textContent=en?"Abha: Lavanda Park, King Fahd Road, Al-Muwazzafin\nKhamis Mushait: Al-Miyah Road, Qura Al Ghaliz\nJazan: Kadi Mall — Gate 2":"فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين\nفرع خميس مشيط: طريق الميه، قرى آل غليظ\nفرع جازان: كادي مول — بوابة 2";
+  setList(".rz-loc-btns a",[["موقع فرع أبها","Abha Branch Location"],["موقع فرع خميس مشيط","Khamis Mushait Branch Location"],["موقع فرع جازان","Jazan Branch Location"]]);
+  setText(".rz-social a","تيك توك · إنستجرام · سناب شات","TikTok · Instagram · Snapchat");
+  setText(".site-footer h2","بريسولا","Brisola");
+  setHTML(".site-footer .f-note","بريسولا — مطعم إيطالي<br>فرع أبها: لافندا بارك، طريق الملك فهد، حي الموظفين · فرع خميس مشيط: طريق الميه، قرى آل غليظ · فرع جازان: كادي مول — بوابة 2<br>الأسعار بالريال السعودي<br>مسببات الحساسية: قمح، حليب، بيض، أسماك، قشريات، سمسم","Brisola — Italian Restaurant<br>Abha: Lavanda Park, King Fahd Road, Al-Muwazzafin · Khamis Mushait: Al-Miyah Road, Qura Al Ghaliz · Jazan: Kadi Mall — Gate 2<br>Prices in Saudi Riyals (SAR)<br>Allergens: wheat, milk, eggs, fish, crustaceans, sesame");
+  setList(".site-footer .f-btns a",[["اتصال بالمطعم","Call the Restaurant"],["مواقع الفروع","Branch Locations"]]);
+  setText(".site-footer .version","© 2026 بريسولا — جميع الحقوق محفوظة • منيو سريع — بريسولا","© 2026 Brisola — All rights reserved • Quick menu — Brisola");
+  var hint=document.getElementById("iosInstallHint");
+  if(hint&&hint.firstChild)hint.firstChild.textContent=en?"To install Brisola on iPhone or iPad: tap the Share button ⬆️ then “Add to Home Screen”. ":"لتثبيت بريسولا على آيفون أو آيباد: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». ";
+}
+window.brisolaApplyStaticI18n=applyStaticI18n;
+
+/* hook into language switch */
+if(typeof rzApply==="function"){
+  var _origRzApply=rzApply;
+  rzApply=function(){
+    _origRzApply();
+    applyStaticI18n();
+    renderOffers();
+    renderStatus();
+    if(typeof renderAds==="function")renderAds();
+  };
+}
+
+/* ================= admin panel additions ================= */
+var isAdminPage=!!document.getElementById("adminPanel");
+if(isAdminPage){
+  /* publish section EN/prep + offer EN fields */
+  if(typeof menuForOnline==="function"){
+    var _origMenuForOnline=menuForOnline;
+    menuForOnline=function(){
+      var out=_origMenuForOnline();
+      out.forEach(function(s,i){var src=MENU[i];if(!src)return;if(src.nameEn)s.nameEn=src.nameEn;if(src.prep!=null&&src.prep!=="")s.prep=src.prep});
+      return out;
+    };
+  }
+  if(typeof offersForOnline==="function"){
+    var _origOffersForOnline=offersForOnline;
+    offersForOnline=function(){
+      var out=_origOffersForOnline();
+      out.forEach(function(o,i){var src=OFFERS[i];if(!src)return;if(src.titleEn)o.titleEn=src.titleEn;if(src.descEn)o.descEn=src.descEn});
+      return out;
+    };
+  }
+  /* write settings after a successful publish (never overwrite unseen settings) */
+  if(typeof publishOnline==="function"){
+    var _origPublishOnline=publishOnline;
+    publishOnline=async function(silent){
+      var ok=await _origPublishOnline(silent);
+      if(ok&&(settingsLoaded||settingsUserSaved)){
+        try{
+          if(!await ensureAnon())throw new Error("auth");
+          var now=firebase.firestore.FieldValue.serverTimestamp();
+          var batch=db.batch();
+          batch.set(db.collection("publishProofs").doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
+          batch.set(db.collection("brisolaImages").doc(encodeURIComponent("__settings__")),{name:"__settings__",img:JSON.stringify(SETTINGS),updatedAt:now});
+          await batch.commit();
+        }catch(e){if(!silent&&typeof toast==="function")toast("المنيو اتنشر، لكن إعدادات ساعات العمل لم تُنشر — جرّب النشر تاني")}
+      }
+      return ok;
+    };
+  }
+
+  /* Settings tab */
+  var tabs=document.querySelector(".panel-tabs");
+  var panel=document.getElementById("adminPanel");
+  var settingsDirty=false;
+  if(tabs&&panel&&!document.querySelector('[data-ptab="Settings"]')){
+    var btn=document.createElement("button");btn.type="button";btn.dataset.ptab="Settings";btn.textContent="⚙️ الإعدادات";
+    tabs.appendChild(btn);
+    var page=document.createElement("div");page.className="panel-page";page.id="pageSettings";page.style.display="none";
+    var order=[6,0,1,2,3,4,5]; /* Sat..Fri display, JS day index */
+    var rows=order.map(function(d){
+      return '<div class="hours-row"><b>'+DAY_AR[d]+'</b><input type="time" id="hoursOpen'+d+'" aria-label="وقت الفتح '+DAY_AR[d]+'"><input type="time" id="hoursClose'+d+'" aria-label="وقت الإغلاق '+DAY_AR[d]+'"><label><input type="checkbox" id="hoursClosed'+d+'"> مغلق</label></div>';
+    }).join("");
+    page.innerHTML=
+      '<h3 style="color:var(--gold2);margin-bottom:8px">🕐 ساعات العمل</h3>'+
+      '<p class="admin-note">بتوقيت السعودية. لو الإغلاق بعد منتصف الليل اكتبه زي ما هو (مثال: فتح 12:00 ظهرًا وإغلاق 02:00 فجرًا). لو «إظهار حالة الفتح» مش مفعّلة، المنيو يعرض رسالة محايدة بدون ادعاء إن المطعم مفتوح أو مغلق.</p>'+
+      '<label class="admin-check" style="margin:10px 0"><input type="checkbox" id="hoursEnabled"> إظهار حالة «مفتوح الآن / مغلق» في المنيو</label>'+
+      '<div style="display:grid;grid-template-columns:74px 1fr 1fr auto;gap:8px;font-size:12.5px;color:var(--muted)"><span>اليوم</span><span>الفتح</span><span>الإغلاق</span><span></span></div>'+
+      rows+
+      '<h3 style="color:var(--gold2);margin:22px 0 8px">🍽️ الأقسام: الاسم بالإنجليزي ووقت التحضير</h3>'+
+      '<p class="admin-note">وقت التحضير بالدقائق لكل قسم (تقريبي). سيبه فاضي لاستخدام الافتراضي، ووقت الصنف نفسه — لو اتكتب في نموذج الصنف — بيقدّم على وقت القسم.</p>'+
+      '<div id="secSettingsList"></div>'+
+      '<button type="button" class="btn btn-gold" id="settingsSave" style="width:100%;margin-top:18px">حفظ ونشر الإعدادات</button>';
+    var tools=document.getElementById("pageTools");
+    if(tools)panel.insertBefore(page,tools);else panel.appendChild(page);
+
+    document.querySelectorAll("[data-ptab]").forEach(function(b){
+      b.addEventListener("click",function(){
+        document.querySelectorAll("[data-ptab]").forEach(function(x){x.classList.toggle("on",x===b)});
+        ["Offers","Items","Ads","Tools","Settings"].forEach(function(k){var p=document.getElementById("page"+k);if(p)p.style.display=(b.dataset.ptab===k)?"block":"none"});
+        if(b.dataset.ptab==="Settings")populateSettings(false);
+      });
+    });
+    page.addEventListener("input",function(){settingsDirty=true});
+
+    function populateSettings(force){
+      if(settingsDirty&&!force)return;
+      var en=document.getElementById("hoursEnabled");if(en)en.checked=!!SETTINGS.hoursEnabled;
+      for(var d=0;d<7;d++){
+        var o=document.getElementById("hoursOpen"+d),c=document.getElementById("hoursClose"+d),cl=document.getElementById("hoursClosed"+d);
+        if(o)o.value=SETTINGS.days[d].open||"";if(c)c.value=SETTINGS.days[d].close||"";if(cl)cl.checked=!!SETTINGS.days[d].closed;
+      }
+      var list=document.getElementById("secSettingsList");
+      if(list&&typeof MENU!=="undefined"){
+        list.innerHTML=MENU.map(function(s){
+          return '<div class="sec-setting-row"><b>'+esc(s.name)+'</b><input class="admin-form" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-family:inherit" id="secNameEn-'+esc(s.id)+'" placeholder="English name" value="'+esc(s.nameEn||RZ_CAT_EN[s.id]||"")+'"><input type="number" min="1" max="240" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-family:inherit" id="secPrep-'+esc(s.id)+'" placeholder="دقائق" value="'+(s.prep!=null&&s.prep!==""?esc(s.prep):"")+'"></div>';
+        }).join("");
+      }
+      settingsDirty=false;
+    }
+    window.brisolaPopulateSettings=function(){populateSettings(false)};
+
+    document.getElementById("settingsSave").onclick=function(){
+      var next={hoursEnabled:document.getElementById("hoursEnabled").checked,days:emptyDays()};
+      for(var d=0;d<7;d++){
+        next.days[d]={
+          closed:document.getElementById("hoursClosed"+d).checked,
+          open:document.getElementById("hoursOpen"+d).value||"",
+          close:document.getElementById("hoursClose"+d).value||""
+        };
+      }
+      if(next.hoursEnabled){
+        var bad=next.days.some(function(x){return !x.closed&&(!x.open||!x.close)});
+        if(bad){toast("اكتب وقت الفتح والإغلاق لكل يوم، أو علّم اليوم «مغلق»");return}
+      }
+      MENU.forEach(function(s){
+        var ne=document.getElementById("secNameEn-"+s.id),pr=document.getElementById("secPrep-"+s.id);
+        if(ne){var v=ne.value.trim();if(v)s.nameEn=v;else delete s.nameEn}
+        if(pr){var pv=pr.value.trim();if(pv&&isFinite(+pv)&&+pv>0)s.prep=Math.round(+pv);else delete s.prep}
+      });
+      SETTINGS=sanitizeSettings(next);settingsUserSaved=true;settingsDirty=false;
+      try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(SETTINGS))}catch(e){}
+      renderStatus();
+      if(typeof saveMenu==="function")saveMenu();
+      toast("تم حفظ الإعدادات ونشرها");
+    };
+  }
+
+  /* quick available/sold-out toggle + EN/prep hint in admin list */
+  if(typeof renderAdmin==="function"){
+    var _origRenderAdmin=renderAdmin;
+    renderAdmin=function(){
+      _origRenderAdmin();
+      var rows=document.querySelectorAll("#adminList .admin-row"),flat=[];
+      MENU.forEach(function(s){s.items.forEach(function(it,i){flat.push({s:s,it:it,i:i})})});
+      rows.forEach(function(row,k){
+        var f=flat[k];if(!f||row.querySelector("[data-avail-toggle]"))return;
+        var sold=f.it.avail===false||f.it.avail===0;
+        var actions=row.querySelector(".admin-actions");
+        if(actions){
+          var b=document.createElement("button");b.type="button";b.dataset.availToggle=f.s.id+":"+f.i;
+          b.textContent=sold?"نافد 🔴":"متاح 🟢";
+          b.title="تبديل متاح / نافد";
+          actions.insertBefore(b,actions.firstChild);
+        }
+        var small=row.querySelector("small");
+        if(small)small.textContent+=" — ⏱ ~"+prepMins(f.it,f.s.id)+" دقيقة"+(sold?" — نافد":"");
+      });
+    };
+    var listEl=document.getElementById("adminList");
+    if(listEl)listEl.addEventListener("click",function(e){
+      var b=e.target.closest?e.target.closest("[data-avail-toggle]"):null;
+      if(!b)return;
+      var parts=b.dataset.availToggle.split(":"),s=MENU.find(function(x){return x.id===parts[0]});
+      if(!s)return;var it=s.items[+parts[1]];if(!it)return;
+      if(it.avail===false||it.avail===0)delete it.avail;else it.avail=false;
+      if(typeof saveMenu==="function")saveMenu();
+      toast(it.avail===false?("أصبح «"+it.n+"» نافدًا"):("أصبح «"+it.n+"» متاحًا"));
+    });
+  }
+}
+
+/* init */
+watchSettings();
+if(typeof rzApply==="function")rzApply();else{applyStaticI18n();renderStatus()}
+if(typeof renderOffers==="function")renderOffers();
+})();
+</script>
+
 </body>
 </html>
